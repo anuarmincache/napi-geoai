@@ -68,25 +68,24 @@ def test_home_shows_napi_branding(_streamlit_paths: None) -> None:
     )
 
 
-def test_explorer_search_ux_no_false_fallback(_streamlit_paths: None) -> None:
-    """Busca sem resultado não reinstaura silenciosamente os 399."""
+def test_explorer_lista_todos_os_municipios(_streamlit_paths: None) -> None:
+    """O seletor do Explorador alcança qualquer um dos 399, sem filtro antes."""
 
     explorer = REPO / "app" / "pages" / "5_Explorador_Territorial.py"
     at = AppTest.from_file(str(explorer), default_timeout=90)
     at.run()
     assert not at.exception, at.exception
 
-    # Campo de busca (primeiro text_input da página)
-    assert at.text_input
-    at.text_input[0].set_value("cidade-inexistente-xyz")
-    at.run()
-    assert not at.exception, at.exception
-    warning_text = "\n".join(str(w.value) for w in at.warning)
-    assert "Nenhum município encontrado" in warning_text
+    assert not at.text_input, "a página voltou a ter campo de busca"
+    assert not at.radio, "a página voltou a ter seletor de nível didático"
 
-    # Contagem visível não deve alegar 399 resultados para essa consulta
-    md = "\n".join(str(m.value) for m in at.markdown)
-    assert "0 de 399" in md.replace("**", "")
+    municipios = next(
+        (box for box in at.selectbox if len(list(box.options)) >= 399), None
+    )
+    assert municipios is not None, "nenhum seletor lista os 399 municípios"
+    opcoes = [str(o) for o in municipios.options]
+    assert any(o.startswith("Virmond") for o in opcoes)
+    assert any("4115200" in o for o in opcoes), "Maringá pelo código IBGE"
 
 
 def test_explorer_starts_without_forced_city(_streamlit_paths: None) -> None:
@@ -270,7 +269,7 @@ def test_energy_page_searches_any_municipality(_streamlit_paths: None) -> None:
     at = AppTest.from_file(str(page), default_timeout=120)
     at.run()
     assert not at.exception, at.exception
-    assert at.text_input
+    assert not at.text_input, "a página voltou a ter campo de busca"
     labels = [str(metric.label) for metric in at.metric]
     assert "Usinas associadas" in labels
     assert "Potência fiscalizada (MW)" in labels
@@ -281,15 +280,8 @@ def test_energy_page_searches_any_municipality(_streamlit_paths: None) -> None:
     assert "MWh" in warnings
     assert "ANEEL" in captions and "SIGA" in captions
     assert "IBGE" in captions
-    assert any(len(list(box.options)) == 399 for box in at.selectbox)
-    at.text_input[0].set_value("Virmond")
-    at.run()
-    assert not at.exception, at.exception
     city = next(
-        box
-        for box in at.selectbox
-        if any(str(option).startswith("Virmond") for option in box.options)
-        and len(list(box.options)) < 10
+        box for box in at.selectbox if len(list(box.options)) == 399
     )
     choice = next(
         option for option in city.options if str(option).startswith("Virmond")
