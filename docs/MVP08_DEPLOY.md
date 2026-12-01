@@ -7,7 +7,7 @@
 ## Objetivo
 
 Disponibilizar caminho reproduzível para a **primeira versão demonstrativa
-institucional** do NAPI GeoAI, reutilizando artefatos do MVP 07, sem banco
+institucional** do Napi EZC GeoAI, reutilizando artefatos do MVP 07, sem banco
 remoto e sem inventar camadas temáticas.
 
 ## Pré-requisitos auditados
