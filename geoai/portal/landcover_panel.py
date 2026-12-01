@@ -16,6 +16,7 @@ from geoai.portal.paths import (
     landcover_quality_path,
     repo_root_from_here,
 )
+from geoai.portal.textos_legados import atualizar_lista
 
 __all__ = [
     "LandcoverBundle",
@@ -163,7 +164,7 @@ def landcover_attribution_lines(bundle: LandcoverBundle) -> tuple[str, ...]:
         return ()
     prov, quality = bundle.provenance, bundle.quality
     delta = quality.get("area_delta_vs_ibge") or {}
-    return (
+    return tuple(atualizar_lista((
         str(prov.get("citation_pt") or ""),
         f"{prov.get('product')}. {prov.get('release')}. Sensor "
         f"{prov.get('sensor')}, {prov.get('resolution_m')} m, hectares.",
@@ -176,8 +177,7 @@ def landcover_attribution_lines(bundle: LandcoverBundle) -> tuple[str, ...]:
         "Nenhum valor foi reescalado.",
         str(prov.get("license_note") or ""),
         str(bundle.panel.get("year_rule_pt") or ""),
-    )
-
+    )))
 
 def landcover_map_html(
     mun_bundle: MunicipalityLayerBundle,

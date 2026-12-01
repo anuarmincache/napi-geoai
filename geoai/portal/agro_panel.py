@@ -23,6 +23,7 @@ from geoai.portal.paths import (
     agro_quality_path,
     repo_root_from_here,
 )
+from geoai.portal.textos_legados import atualizar_lista
 
 __all__ = [
     "AgroIndicator",
@@ -245,7 +246,7 @@ def agro_attribution_lines(bundle: AgroPanelBundle) -> tuple[str, ...]:
         f"{prov.get('license_note') or ''}",
         str(panel["pam"].get("crop_selection_rule_pt") or ""),
     ]
-    return tuple(line for line in lines if line.strip())
+    return tuple(atualizar_lista(line for line in lines if line.strip()))
 
 
 def agro_map_html(

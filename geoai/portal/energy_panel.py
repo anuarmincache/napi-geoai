@@ -15,6 +15,7 @@ from geoai.energy.siga_aggregate import (
 from geoai.portal.formatos import data_br, numero_br
 from geoai.portal.municipal_explorer import MunicipalityLayerBundle
 from geoai.portal.paths import derived_dir, repo_root_from_here
+from geoai.portal.textos_legados import atualizar_lista
 
 __all__ = [
     "PHASE_OPERACAO",
@@ -43,14 +44,15 @@ def energy_attribution_lines(bundle: EnergyPanelBundle) -> tuple[str, ...]:
         "Fonte: ANEEL — SIGA (Sistema de Informações de Geração)",
         f"Licença: {prov.get('license_note') or 'ODbL (Dados Abertos ANEEL)'}",
         f"Arquivo baixado em {data_br(prov.get('retrieved_at'))}",
-        f"DatGeracaoConjuntoDados (amostra): {dat}",
+        f"Conjunto de dados gerado pela ANEEL em {data_br(dat)}",
         "O número somado é a potência fiscalizada, em MW. Registro sem "
-        "potência declarada fica fora da soma e não vira zero. "
-        "não é geração em MWh.",
-        "Escopo: geração centralizada SIGA. MMGD é pipeline/painel "
-        "separado — não misturar métricas.",
-        f"Fase padrão: {PHASE_OPERACAO}",
-        f"Referência espacial: {bundle.panel.get('spatial_reference') or 'qgis'}",
+        "potência declarada fica fora da soma e não vira zero. Potência "
+        "não é geração, que se mede em MWh.",
+        "Escopo: usinas de grande porte do cadastro SIGA. A geração "
+        "distribuída vem de outro cadastro da ANEEL e não se soma a esta.",
+        f"Fase considerada: {PHASE_OPERACAO}",
+        "Cada usina foi associada ao seu município pela coordenada do "
+        "cadastro, sobre a Malha Municipal do IBGE, no QGIS.",
         f"Municípios no painel: {bundle.panel.get('municipality_count')} "
         f"(esperado {EXPECTED_PR_MUNICIPALITY_COUNT})",
         f"Cobertura da soma MW: {totals.get('soma_cobertura', 'n/d')}",
@@ -62,7 +64,7 @@ def energy_attribution_lines(bundle: EnergyPanelBundle) -> tuple[str, ...]:
     if bundle.qgis_report:
         eng = bundle.qgis_report.get("engine") or {}
         lines.append(
-            "Join espacial QGIS: "
+            "Programas usados na associação ao município: QGIS "
             f"{eng.get('qgis_version', '?')} / GDAL {eng.get('gdal_version', '?')} "
             f"/ PROJ {eng.get('proj_version', '?')}"
         )
@@ -80,7 +82,7 @@ def energy_attribution_lines(bundle: EnergyPanelBundle) -> tuple[str, ...]:
                 )
             )
         )
-    return tuple(lines)
+    return tuple(atualizar_lista(lines))
 
 
 def _tipo_metrics(row: dict[str, Any], tipo: str) -> dict[str, Any] | None:

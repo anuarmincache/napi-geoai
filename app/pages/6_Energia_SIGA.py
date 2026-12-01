@@ -144,14 +144,12 @@ else:
 
 if tipo_filter:
     st.info(
-        f"Escopo ativo: tecnologia **{tipo_filter}** "
-        f"(`{scope['metric_scope']}`). "
+        f"Escopo ativo: tecnologia **{tipo_filter}**. "
         "Indicadores, lista, comparação e mapa referem-se só a este tipo."
     )
 else:
     st.caption(
-        "Escopo ativo: **todas as tecnologias** na fase Operação "
-        f"(`{scope['metric_scope']}`)."
+        "Escopo ativo: **todas as tecnologias** na fase Operação."
     )
 
 notice = energy_public_notice(energy)

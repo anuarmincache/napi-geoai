@@ -27,7 +27,7 @@ from geoai.portal.paths import (
     mmgd_quality_path,
     repo_root_from_here,
 )
-from geoai.portal.textos_legados import atualizar
+from geoai.portal.textos_legados import atualizar, atualizar_lista
 
 __all__ = [
     "MmgdPanelBundle",
@@ -511,7 +511,7 @@ def mmgd_attribution_lines(bundle: MmgdPanelBundle) -> tuple[str, ...]:
             "Campos pessoais excluídos dos artefatos públicos: "
             + ", ".join(str(x) for x in excluded)
         )
-    return tuple(line for line in lines if line)
+    return tuple(atualizar_lista(line for line in lines if line))
 
 
 def mmgd_public_notice(bundle: MmgdPanelBundle) -> dict[str, Any]:
