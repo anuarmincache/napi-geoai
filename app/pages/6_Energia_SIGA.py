@@ -418,15 +418,6 @@ else:
             casas=1,
         )
         + _barras_comparacao(
-            "Potência outorgada (MW)",
-            [
-                (cmp["a"]["NM_MUN"], cmp["a"].get("display_outorgada_mw"), COR_A),
-                (cmp["b"]["NM_MUN"], cmp["b"].get("display_outorgada_mw"), COR_B),
-            ],
-            sufixo=" MW",
-            casas=1,
-        )
-        + _barras_comparacao(
             "Usinas associadas",
             [
                 (cmp["a"]["NM_MUN"], cmp["a"].get("display_n"), COR_A),
