@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-from html import escape as _escapa
 
 import streamlit as st
 from geoai.connectors.ibge import EXPECTED_PR_MUNICIPALITY_COUNT
@@ -26,6 +25,7 @@ from geoai.portal.formatos import data_br, rotulo_tecnologia
 from geoai.portal.textos_legados import atualizar
 
 from _bootstrap import (
+    barras_html,
     br_num,
     cached_energy_panel,
     cached_municipality_layer,
@@ -266,51 +266,6 @@ COR_B = "#b8430a"
 COR_COMPOSICAO = "#5b8a3a"
 
 
-def _barras_comparacao(
-    titulo: str,
-    itens: list[tuple],
-    *,
-    sufixo: str,
-    casas: int,
-) -> str:
-    """Barras lado a lado, uma cor por município, com o número ao lado.
-
-    A razão entre dois municípios chega a mil vezes neste painel, então uma
-    barra sozinha não informa: o valor vai escrito em todas elas, e a menor
-    recebe uma largura mínima para não sumir.
-    """
-
-    valores = [
-        float(item[1]) for item in itens if isinstance(item[1], (int, float))
-    ]
-    maior = max(valores) if valores else 0.0
-    linhas = []
-    for item in itens:
-        nome, valor, cor = item[0], item[1], item[2]
-        extra = item[3] if len(item) > 3 else ""
-        if isinstance(valor, (int, float)):
-            largura = (float(valor) / maior * 100) if maior > 0 else 0.0
-            texto = f"{br_num(valor, casas)}{sufixo}{extra}"
-        else:
-            largura = 0.0
-            texto = f"não informada{extra}"
-        linhas.append(
-            '<div class="linha">'
-            f'<div class="nome" title="{_escapa(nome)}">'
-            f"{_escapa(nome)}</div>"
-            '<div class="trilho">'
-            f'<div class="preenche" style="width:{largura:.2f}%;'
-            f'background:{cor};"></div></div>'
-            f'<div class="valor">{_escapa(texto)}</div>'
-            "</div>"
-        )
-    return (
-        f'<div class="napi-barras"><div class="titulo">{_escapa(titulo)}</div>'
-        + "".join(linhas)
-        + "</div>"
-    )
-
-
 st.subheader("Município em foco")
 code = st.session_state.energy_code
 by_code = {
@@ -353,7 +308,7 @@ if row:
             reverse=True,
         )
         st.markdown(
-            _barras_comparacao(
+            barras_html(
                 "Potência fiscalizada (MW)",
                 [
                     (
@@ -412,7 +367,7 @@ if not cmp.get("ok"):
     st.warning(cmp.get("message"))
 else:
     st.markdown(
-        _barras_comparacao(
+        barras_html(
             "Potência fiscalizada (MW)",
             [
                 (cmp["a"]["NM_MUN"], cmp["a"].get("display_mw"), COR_A),
@@ -421,7 +376,7 @@ else:
             sufixo=" MW",
             casas=1,
         )
-        + _barras_comparacao(
+        + barras_html(
             "Usinas associadas",
             [
                 (cmp["a"]["NM_MUN"], cmp["a"].get("display_n"), COR_A),
