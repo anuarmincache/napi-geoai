@@ -19,7 +19,6 @@ from geoai.portal.agro_panel import (
 from geoai.portal.municipal_profile import (
     compare_municipal_profiles,
     population_attribution_lines,
-    population_map_html,
     profile_for_code,
 )
 from geoai.portal.similaridade import (
@@ -41,7 +40,6 @@ from _bootstrap import (
     date_br,
     page_header,
     render_footer,
-    render_html_map,
     sidebar_brand,
 )
 
@@ -99,20 +97,6 @@ if labels_all:
 
 code = st.session_state.ficha_code
 profile = profile_for_code(pop, code) if code else None
-
-metric_choice = st.selectbox(
-    "Mapa temático",
-    options=[
-        "populacao_estimada_2026_hab",
-        "densidade_demografica_estimada_2026_hab_km2",
-        "potencia_fiscalizada_conhecida_kw_por_habitante",
-    ],
-    format_func={
-        "populacao_estimada_2026_hab": "População estimada 2026 (hab)",
-        "densidade_demografica_estimada_2026_hab_km2": "Densidade estimada (hab/km²)",
-        "potencia_fiscalizada_conhecida_kw_por_habitante": ("kW/hab SIGA conhecida"),
-    }.__getitem__,
-)
 
 SIGA_STATUS_PT = {
     "com_empreendimento": "com usinas associadas",
@@ -259,38 +243,18 @@ if profile:
                 f"{agro.panel['ppm']['year_rebanho']}. Efetivo de rebanho não é "
                 "resíduo disponível para biogás."
             )
-left, right = st.columns([2.2, 1], gap="medium")
-with right:
-    st.markdown("#### Mapa temático")
-    st.caption(
-        "O mapa ao lado compara os 399 municípios no indicador escolhido "
-        "acima. O município selecionado fica destacado."
-    )
-    with st.expander("Fonte e metodologia", expanded=False):
-        metodo = [
-            *population_attribution_lines(pop),
-            "A ligação com a malha municipal é feita pelo código de sete "
-            "dígitos do município, sem correspondência por nome, e a malha "
-            "foi validada polígono a polígono no QGIS. O relatório dessa "
-            "validação está na página de fontes e qualidade.",
-        ]
-        if profile and profile.get("kw_por_habitante_note_pt"):
-            metodo.append(str(atualizar(profile["kw_por_habitante_note_pt"])))
-        for line in metodo:
-            st.markdown(f'<p class="napi-meta">{line}</p>', unsafe_allow_html=True)
-
-with left:
-    with st.spinner("Renderizando mapa temático…"):
-        try:
-            html = population_map_html(
-                mun,
-                pop,
-                metric=metric_choice,
-                selected_code=code,
-            )
-            render_html_map(html, height=620)
-        except Exception as exc:  # noqa: BLE001
-            st.error(f"Falha no mapa: {exc}")
+with st.expander("Fonte e metodologia", expanded=False):
+    metodo = [
+        *population_attribution_lines(pop),
+        "A ligação com a malha municipal é feita pelo código de sete "
+        "dígitos do município, sem correspondência por nome, e a malha "
+        "foi validada polígono a polígono no QGIS. O relatório dessa "
+        "validação está na página de fontes e qualidade.",
+    ]
+    if profile and profile.get("kw_por_habitante_note_pt"):
+        metodo.append(str(atualizar(profile["kw_por_habitante_note_pt"])))
+    for line in metodo:
+        st.markdown(f'<p class="napi-meta">{line}</p>', unsafe_allow_html=True)
 
 st.subheader("Municípios parecidos")
 indice = cached_similaridade()
