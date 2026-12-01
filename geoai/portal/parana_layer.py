@@ -14,13 +14,14 @@ from typing import Any
 
 import geopandas as gpd
 
-from geoai.portal.formatos import data_br
+from geoai.portal.formatos import data_br, edicao_da_malha
 from geoai.portal.paths import (
     parana_geojson_path,
     parana_provenance_path,
     parana_validation_path,
     repo_root_from_here,
 )
+from geoai.portal.textos_legados import atualizar_lista
 from geoai.presentation import (
     AudienceLevel,
     DidacticMetadata,
@@ -278,7 +279,7 @@ def attribution_lines(bundle: ParanaLayerBundle) -> tuple[str, ...]:
     ]
     edition = bundle.provenance.get("edition") or d.extra.get("edition")
     if edition:
-        lines.append(f"Edição: {edition}")
+        lines.append(f"Edição: {edicao_da_malha(edition)}")
     else:
         lines.append("Edição: indisponível na proveniência")
     if d.updated_at:
@@ -291,7 +292,7 @@ def attribution_lines(bundle: ParanaLayerBundle) -> tuple[str, ...]:
     license_note = bundle.provenance.get("license_note")
     if license_note:
         lines.append(f"Licença / uso: {license_note}")
-    return tuple(lines)
+    return tuple(atualizar_lista(lines))
 
 
 def quality_snapshot_for_demo(bundle: ParanaLayerBundle) -> dict[str, Any]:

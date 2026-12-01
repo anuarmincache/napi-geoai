@@ -12,6 +12,7 @@ from geoai.population.panel import (
 )
 from geoai.portal.formatos import data_br
 from geoai.portal.municipal_explorer import MunicipalityLayerBundle
+from geoai.portal.textos_legados import atualizar_lista
 
 __all__ = [
     "PopulationPanelBundle",
@@ -36,12 +37,13 @@ def population_attribution_lines(bundle: PopulationPanelBundle) -> tuple[str, ..
         f"Municípios: {bundle.panel.get('municipality_count')}/"
         f"{EXPECTED_PR_MUNICIPALITY_COUNT}",
         "Área: valor oficial da Malha Municipal do IBGE de 2025",
-        "Energia: SIGA/ANEEL MW fiscalizada conhecida (centralizada, Operação); "
-        "não MMGD; não MWh",
+        "Energia: potência fiscalizada das usinas de grande porte em "
+        "operação, no cadastro SIGA da ANEEL, medida em MW. Não inclui a "
+        "geração distribuída, e potência não é energia gerada em MWh.",
     ]
     if bundle.panel.get("nao_associados_limitation_pt"):
         lines.append(str(bundle.panel["nao_associados_limitation_pt"]))
-    return tuple(lines)
+    return tuple(atualizar_lista(lines))
 
 
 def profile_for_code(

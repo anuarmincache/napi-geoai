@@ -20,6 +20,7 @@ from geoai.portal.paths import (
     municipalities_validation_path,
     repo_root_from_here,
 )
+from geoai.portal.textos_legados import atualizar_lista
 from geoai.qgis.municipal_report import (
     cross_check_qgis_report,
     load_qgis_municipal_report,
@@ -533,4 +534,4 @@ def explorer_attribution_lines(bundle: MunicipalityLayerBundle) -> tuple[str, ..
     license_note = bundle.provenance.get("license_note")
     if license_note:
         lines.append(f"Licença / uso: {license_note}")
-    return tuple(lines)
+    return tuple(atualizar_lista(lines))

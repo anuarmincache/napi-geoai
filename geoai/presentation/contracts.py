@@ -198,8 +198,8 @@ def didactic_metadata_for_territorial_pr(
         source_attribution_pt="IBGE — Malhas territoriais",
         updated_at=resolved_updated,
         update_policy=(
-            "Atualizar quando houver nova edição da malha IBGE; "
-            "consultar ingestion_runs / data_artifacts para carimbo operacional."
+            "Atualizar quando o IBGE publicar uma nova edição da malha "
+            "municipal. A data de cada carga fica registrada junto do arquivo."
         ),
         uncertainty_pt=(
             "Limites administrativos mudam com novas edições IBGE; "
