@@ -27,8 +27,7 @@ from geoai.portal.mmgd_panel import (
     mmgd_scope_totals,
     project_mmgd_metrics,
 )
-from geoai.portal.textos_legados import atualizar, atualizar_lista
-from geoai.presentation import AudienceLevel
+from geoai.portal.textos_legados import atualizar_lista
 
 from _bootstrap import (
     br_num,
@@ -79,28 +78,15 @@ if not mmgd.available:
     st.stop()
 
 
-level = st.radio(
-    "Nível didático",
-    options=[
-        AudienceLevel.BASIC,
-        AudienceLevel.INTERMEDIATE,
-        AudienceLevel.TECHNICAL,
-    ],
-    format_func={
-        AudienceLevel.BASIC: "Básico",
-        AudienceLevel.INTERMEDIATE: "Intermediário",
-        AudienceLevel.TECHNICAL: "Técnico",
-    }.__getitem__,
-    horizontal=True,
-)
 
 opts = list_mmgd_filter_options(mmgd)
 none = "(todas)"
 f1, f2, f3 = st.columns(3)
 with f1:
+    tipos = [t for t in opts["tipo"] if str(t).strip() not in ("", "(vazio)")]
     tipo_sel = st.selectbox(
         "Tecnologia de geração",
-        options=[none, *opts["tipo"]],
+        options=[none, *tipos],
         format_func=lambda v: v if v == none else rotulo_tecnologia(v),
         help=(
             "Um filtro por vez. A sigla entre parênteses é a que a ANEEL usa "
@@ -140,32 +126,17 @@ st.caption(
     f"recuperado {notice['retrieved_at']} · painel {notice['prepared_at']} · "
     "licença ODbL."
 )
-if level != AudienceLevel.BASIC:
-    st.info(
-        "Redistribuição/derivação sujeitas aos termos ODbL "
-        "(atribuição e share-alike quando aplicável). "
-        "Detalhes em Fonte e metodologia."
-    )
-
-if level == AudienceLevel.BASIC:
-    st.warning(
-        "MMGD é a geração distribuída: sistemas pequenos, quase todos solares, "
-        "instalados em casas, comércios e propriedades rurais. Os números são "
-        "de potência instalada (MW), não de energia gerada (MWh), e não se "
-        "somam aos das usinas da página de geração centralizada."
-    )
-    st.caption(
-        "O retrato é de um mês específico. A data de atualização do cadastro "
-        "não é a data em que a instalação foi ligada, então esta página não "
-        "mostra crescimento ao longo do tempo."
-    )
-else:
-    st.warning(notice["notice_pt"])
-    st.warning(
-        str(atualizar(notice.get("temporal_note_pt")) or "")
-        + " O ano de atualização do cadastro não é apresentado como "
-        "crescimento de conexões."
-    )
+st.warning(
+    "MMGD é a geração distribuída: sistemas pequenos, quase todos solares, "
+    "instalados em casas, comércios e propriedades rurais. Os números são "
+    "de potência instalada (MW), não de energia gerada (MWh), e não se "
+    "somam aos das usinas da página de geração centralizada."
+)
+st.caption(
+    "O retrato é de um mês específico. A data de atualização do cadastro "
+    "não é a data em que a instalação foi ligada, então esta página não "
+    "mostra crescimento ao longo do tempo."
+)
 
 if not scope.get("filter_ok", True):
     st.error(scope.get("kpi_caption_pt") or "Filtros incompatíveis.")
@@ -307,11 +278,6 @@ with left:
                 porte=porte_filter,
             )
             render_html_map(html, height=620)
-            if level == AudienceLevel.TECHNICAL:
-                st.caption(
-                    f"Artefatos carregados em {t_load * 1000:.0f} ms · mapa "
-                    f"gerado em {(time.perf_counter() - t_map0) * 1000:.0f} ms"
-                )
         except Exception as exc:  # noqa: BLE001
             st.error(f"Falha no mapa MMGD: {exc}")
 
@@ -355,7 +321,7 @@ else:
             else "n/d no filtro"
         ),
     )
-    if level == AudienceLevel.TECHNICAL:
+    with st.expander("Detalhamento do município", expanded=False):
         # O detalhamento já saiu daqui como JSON cru uma vez. Chave em inglês e
         # valor nulo na tela não ajudam nem o leitor técnico: ele quer o
         # recorte, com o rótulo por extenso, e o arquivo está na página de
@@ -401,6 +367,22 @@ else:
             )
 
 with st.expander("Fonte e metodologia", expanded=False):
+    sem_tecnologia = int(((mmgd.panel.get("totals") or {}).get("by_tipo") or {}).get(
+        "(vazio)", 0
+    ))
+    if sem_tecnologia:
+        uma = sem_tecnologia == 1
+        st.markdown(
+            '<p class="napi-meta">'
+            f"{numero_br(sem_tecnologia)} "
+            + ("instalação não tem" if uma else "instalações não têm")
+            + " a tecnologia preenchida no cadastro da ANEEL. "
+            + ("Ela entra" if uma else "Elas entram")
+            + " nos totais e não "
+            + ("aparece" if uma else "aparecem")
+            + " no filtro por tecnologia.</p>",
+            unsafe_allow_html=True,
+        )
     for line in mmgd_attribution_lines(mmgd):
         st.markdown(f"- {line}")
     for note in atualizar_lista(mmgd.panel.get("notices_pt")):
