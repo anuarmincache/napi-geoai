@@ -8,7 +8,7 @@ from typing import Any
 
 
 class DomainId(StrEnum):
-    """Identificadores estáveis dos domínios de negócio do NAPI GeoAI."""
+    """Identificadores estáveis dos domínios de negócio do Napi EZC GeoAI."""
 
     ENERGY = "energy"
     ENVIRONMENT = "environment"

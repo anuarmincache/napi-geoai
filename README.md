@@ -1,10 +1,10 @@
-# NAPI GeoAI
+# Napi EZC GeoAI
 
 <div align="center">
 
 <img src="assets/napi-ezc-logo.png" alt="NAPI Energia Zero-Carbono" width="360"/>
 
-![NAPI GeoAI: inteligência geoespacial para planejamento energético sustentável](assets/napi-geoai-banner.svg)
+![Napi EZC GeoAI: inteligência geoespacial para planejamento energético sustentável](assets/napi-geoai-banner.svg)
 
 [![Status: Em desenvolvimento](https://img.shields.io/badge/Status-Em%20desenvolvimento-F0B429?style=for-the-badge)](ROADMAP.md)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](docs/ARQUITETURA.md)
@@ -25,7 +25,7 @@
 
 ## Visão geral
 
-O NAPI GeoAI é uma iniciativa de pesquisa e desenvolvimento liderada por **Anuar Mincache**, no contexto do **NAPI Energia Zero-Carbono (NAPI EZC)**, com a Universidade Estadual de Maringá (UEM) e a Fundação Araucária.
+O Napi EZC GeoAI é uma iniciativa de pesquisa e desenvolvimento liderada por **Anuar Mincache**, no contexto do **NAPI Energia Zero-Carbono (NAPI EZC)**, com a Universidade Estadual de Maringá (UEM) e a Fundação Araucária.
 
 A plataforma reúne dados públicos que ficam espalhados em vários órgãos e os apresenta por município. O objetivo é ajudar pesquisadores, empreendedores, cooperativas e gestores públicos a conhecer o território e a escolher o que merece um estudo mais profundo.
 

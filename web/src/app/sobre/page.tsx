@@ -28,7 +28,7 @@ export default function Sobre() {
       <CabecalhoPagina
         secao="Transparência"
         titulo="Sobre o projeto"
-        descricao="O NAPI GeoAI reúne dados públicos que ficam espalhados em vários órgãos e os apresenta por município, para ajudar quem precisa decidir onde investigar."
+        descricao="O Napi EZC GeoAI reúne dados públicos que ficam espalhados em vários órgãos e os apresenta por município, para ajudar quem precisa decidir onde investigar."
       >
         <div className="flex flex-wrap gap-2">
           <Badge variant="escuro">NAPI Energia Zero-Carbono</Badge>

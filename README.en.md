@@ -1,4 +1,4 @@
-# NAPI GeoAI
+# Napi EZC GeoAI
 
 **Geospatial intelligence platform for sustainable energy planning.**
 
@@ -8,7 +8,7 @@
 
 ## Overview
 
-NAPI GeoAI is a research and development initiative led by **Anuar Mincache**, a member of **NAPI Energia Zero Carbono (NAPI EZC)**. Its goal is to build a reproducible platform that integrates public geospatial datasets, explores energy-planning scenarios, and provides maps, indicators, and scientific reports.
+Napi EZC GeoAI is a research and development initiative led by **Anuar Mincache**, a member of **NAPI Energia Zero Carbono (NAPI EZC)**. Its goal is to build a reproducible platform that integrates public geospatial datasets, explores energy-planning scenarios, and provides maps, indicators, and scientific reports.
 
 The initial use case is a **preliminary land-suitability assessment for photovoltaic systems in Paraná, Brazil**. Suitability scores are not equivalent to technical, economic, environmental, or regulatory feasibility.
 
