@@ -18,6 +18,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from geoai.portal.formatos import rotulo_combustivel
 from geoai.portal.municipal_explorer import MunicipalityLayerBundle
 from geoai.portal.paths import repo_root_from_here
 
@@ -230,7 +231,7 @@ def termeletricas_map_html(
         colors=["#ffffff", cor],
         vmin=0.0,
         vmax=vmax if vmax > 0 else 1.0,
-        caption=f"{fonte} ({unidade_texto})",
+        caption=f"{rotulo_combustivel(fonte)} ({unidade_texto})",
     )
 
     minx, miny, maxx, maxy = gdf.total_bounds
@@ -261,11 +262,11 @@ def termeletricas_map_html(
 
     folium.GeoJson(
         data=json.loads(gdf.to_json()),
-        name=fonte,
+        name=rotulo_combustivel(fonte),
         style_function=estilo,
         tooltip=folium.GeoJsonTooltip(
             fields=["NM_MUN", "CD_MUN", "texto"],
-            aliases=["Município", "Código IBGE", fonte],
+            aliases=["Município", "Código IBGE", rotulo_combustivel(fonte)],
         ),
     ).add_to(fmap)
     cmap.add_to(fmap)

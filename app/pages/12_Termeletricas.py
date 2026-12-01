@@ -3,7 +3,11 @@
 from __future__ import annotations
 
 import streamlit as st
-from geoai.portal.formatos import numero_br
+from geoai.portal.formatos import (
+    explicacao_do_combustivel,
+    numero_br,
+    rotulo_combustivel,
+)
 from geoai.portal.termeletricas import (
     COR_GRUPO,
     ROTULO_CADASTRO,
@@ -34,6 +38,12 @@ page_header(
     "O que cada térmica do Paraná queima, onde ela está e quanto ela instala.",
     art_kind="map",
     eyebrow="Energia",
+    banner="banner-termeletricas.webp",
+    banner_alt=(
+        "Usina térmica ao pôr do sol sobre o mapa do Paraná, com "
+        "biodigestores de cúpula verde, tanques e uma pilha de resíduo de "
+        "madeira em primeiro plano"
+    ),
     chips=("Biomassa", "Biogás", "Fóssil", "Rede", "Consumo próprio"),
 )
 
@@ -104,7 +114,12 @@ st.markdown(
     barras_html(
         f"Potência instalada ({un})",
         [
-            (f, p, cor, f" · {n} unidade" + ("" if n == 1 else "s"))
+            (
+                rotulo_combustivel(f),
+                p,
+                cor,
+                f" · {n} unidade" + ("" if n == 1 else "s"),
+            )
             for f, n, p in fontes
         ],
         sufixo=f" {un}",
@@ -116,9 +131,13 @@ st.markdown(
 fonte = st.radio(
     "Ver no mapa",
     options=[f for f, _n, _p in fontes],
+    format_func=rotulo_combustivel,
     horizontal=True,
     key=f"termo_fonte_{cadastro}_{grupo}",
 )
+explicacao = explicacao_do_combustivel(fonte)
+if explicacao:
+    st.info(f"**{rotulo_combustivel(fonte)}.** {explicacao}")
 
 dados = municipios_da_fonte(termo, cadastro, fonte)
 nomes = termo.panel.get("municipios") or {}
@@ -149,7 +168,8 @@ with dir_:
         )
         total = sum(d["potencia"] for d in dados.values())
         st.caption(
-            f"**{fonte}** aparece em **{len(dados)}** dos 399 municípios, "
+            f"**{rotulo_combustivel(fonte)}** aparece em "
+            f"**{len(dados)}** dos 399 municípios, "
             f"somando **{numero_br(total, 2)} {un}**. "
             "Município em cinza tracejado não tem nenhuma unidade deste "
             "combustível registrada, o que não é o mesmo que ter zero potência."

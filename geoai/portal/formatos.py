@@ -85,6 +85,58 @@ PORTES: dict[str, str] = {
     "Minigeracao": "Minigeração (acima de 75 kW)",
 }
 
+#: Combustíveis da termelétrica, como a ANEEL os escreve, e o que eles são
+#: em português corrente. A sigla fica entre parênteses porque é por ela que
+#: o dado é encontrado na fonte, mas ela sozinha não diz nada a quem não é do
+#: setor: RA, AGR e RU não são autoexplicativas.
+COMBUSTIVEIS: dict[str, str] = {
+    "Biogás - RA": "Biogás de dejeto animal (RA)",
+    "Biogás-AGR": "Biogás de resíduo agroindustrial (AGR)",
+    "Biogás - RU": "Biogás de lixo urbano e esgoto (RU)",
+    "Biogás - Floresta": "Biogás de resíduo florestal",
+    "Bagaço de Cana de Açúcar": "Bagaço de cana de açúcar",
+    "Licor Negro": "Licor negro (resíduo da fábrica de celulose)",
+    "Resíduos Florestais": "Resíduos florestais (serragem, casca, cavaco)",
+    "Lenha": "Lenha",
+    "Gás Natural": "Gás natural",
+    "Gás de Refinaria": "Gás de refinaria",
+    "Óleo Diesel": "Óleo diesel",
+    "Óleo Combustível": "Óleo combustível",
+    "Outros Energéticos de Petróleo": "Outros derivados de petróleo",
+    "Carvão Mineral": "Carvão mineral",
+}
+
+#: O que cada combustível é, em uma frase, para a legenda da tela.
+EXPLICACAO_DO_COMBUSTIVEL: dict[str, str] = {
+    "Biogás - RA": (
+        "Gás do biodigestor que trata esterco de suíno, de ave ou de gado. "
+        "É o biogás típico da granja e da propriedade rural."
+    ),
+    "Biogás-AGR": (
+        "Gás do biodigestor que trata resíduo de agroindústria, como "
+        "abatedouro, laticínio, fecularia e cervejaria."
+    ),
+    "Biogás - RU": (
+        "Gás captado em aterro sanitário ou em estação de tratamento de "
+        "esgoto, onde a matéria orgânica se decompõe."
+    ),
+    "Biogás - Floresta": (
+        "Gás obtido de resíduo de origem florestal processado em biodigestor."
+    ),
+    "Licor Negro": (
+        "Líquido que sobra do cozimento da madeira na fábrica de celulose. "
+        "É queimado na própria fábrica e recupera os reagentes do processo."
+    ),
+    "Bagaço de Cana de Açúcar": (
+        "O que sobra da cana depois de moída. Queimado na própria usina, "
+        "principalmente durante a safra."
+    ),
+    "Resíduos Florestais": (
+        "Serragem, casca e cavaco que sobram da madeira serrada."
+    ),
+}
+
+
 #: Valor que o cadastro traz em branco.
 SEM_INFORMACAO = "Não informada no cadastro"
 
@@ -161,6 +213,26 @@ def rotulo_tecnologia(sigla: object) -> str:
         return SEM_INFORMACAO
     nome = TECNOLOGIAS.get(bruto.upper())
     return f"{nome} ({bruto.upper()})" if nome else bruto
+
+
+def rotulo_combustivel(valor: object) -> str:
+    """«Biogás - RA» vira «Biogás de dejeto animal (RA)».
+
+    A sigla da ANEEL fica entre parênteses, porque é por ela que o dado é
+    encontrado na fonte, mas ela sozinha não comunica nada a quem não é do
+    setor elétrico.
+    """
+
+    bruto = str(valor or "").strip()
+    if not bruto or bruto == "(vazio)":
+        return SEM_INFORMACAO
+    return COMBUSTIVEIS.get(bruto, bruto)
+
+
+def explicacao_do_combustivel(valor: object) -> str:
+    """Uma frase dizendo o que aquele combustível é. Vazia quando não há."""
+
+    return EXPLICACAO_DO_COMBUSTIVEL.get(str(valor or "").strip(), "")
 
 
 def rotulo_classe_consumo(valor: object) -> str:
