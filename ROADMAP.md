@@ -1,4 +1,4 @@
-# Roteiro de desenvolvimento — NAPI GeoAI
+# Roteiro de desenvolvimento — Napi EZC GeoAI
 
 > O roteiro descreve metas futuras, não funcionalidades já entregues.
 

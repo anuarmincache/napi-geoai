@@ -157,7 +157,7 @@ function RodapeInstitucional() {
       <div className="flex flex-wrap items-center gap-5">
         <MarcaNapi className="h-12 w-12 shrink-0" />
         <div className="min-w-[18rem] flex-1 text-sm leading-relaxed text-muted">
-          <strong className="text-forest">NAPI GeoAI</strong> é uma iniciativa do
+          <strong className="text-forest">Napi EZC GeoAI</strong> é uma iniciativa do
           NAPI Energia Zero-Carbono. Os indicadores apoiam a investigação e não
           substituem estudos de viabilidade técnica, ambiental ou econômica.
           <div className="mt-2 flex flex-wrap gap-2">

@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Persistência espacial versionada para o NAPI GeoAI: fontes, corridas de ingestão,
+Persistência espacial versionada para o Napi EZC GeoAI: fontes, corridas de ingestão,
 artefatos com SHA-256 e unidades territoriais em **EPSG:4674** (SIRGAS 2000).
 
 Este MVP **não** conecta nem altera a conta Supabase remota. O alvo de

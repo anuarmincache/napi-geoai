@@ -1,4 +1,4 @@
-"""Camada de acesso PostgreSQL/PostGIS do NAPI GeoAI."""
+"""Camada de acesso PostgreSQL/PostGIS do Napi EZC GeoAI."""
 
 from geoai.db.backup import create_backup, verify_restore
 from geoai.db.config import DatabaseConfig, load_dotenv_file, require_database_url

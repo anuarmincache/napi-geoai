@@ -1,4 +1,4 @@
-"""Catálogo estático das fontes oficiais candidatas ao NAPI GeoAI."""
+"""Catálogo estático das fontes oficiais candidatas ao Napi EZC GeoAI."""
 
 from __future__ import annotations
 

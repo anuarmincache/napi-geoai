@@ -1,4 +1,4 @@
-# NAPI GeoAI — protótipo de interface web
+# Napi EZC GeoAI — protótipo de interface web
 
 Protótipo de front-end para o portal, construído com Next.js, Tailwind CSS,
 shadcn/ui, MapLibre GL JS, deck.gl, Apache ECharts e Motion.
