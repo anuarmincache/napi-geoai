@@ -326,11 +326,13 @@ with st.expander("Fonte e metodologia", expanded=True):
     for line in energy_attribution_lines(energy):
         st.markdown(f'<p class="napi-meta">{line}</p>', unsafe_allow_html=True)
 
-# Duas cores conferidas no validador de paleta: separação para daltonismo e
-# contraste contra o fundo claro passam nos dois sentidos. O verde é o mesmo
-# --ezc-moss do tema.
-COR_A = "#5b8a3a"
-COR_B = "#6a4ce2"
+# Duas cores conferidas no validador de paleta, nos seis testes. O amarelo é
+# fechado, puxado para o ouro, porque amarelo claro some em fundo claro: o
+# --ezc-sun do tema tem contraste de 1,57 contra o branco e reprova. O laranja
+# é escuro pelo mesmo motivo e para abrir distância do amarelo, já que os dois
+# são vizinhos no círculo de cores. Separação para deuteranopia: ΔE 24,0.
+COR_A = "#e0b020"
+COR_B = "#b8430a"
 
 
 def _barras_comparacao(
@@ -411,15 +413,6 @@ else:
             [
                 (cmp["a"]["NM_MUN"], cmp["a"].get("display_mw"), COR_A),
                 (cmp["b"]["NM_MUN"], cmp["b"].get("display_mw"), COR_B),
-            ],
-            sufixo=" MW",
-            casas=1,
-        )
-        + _barras_comparacao(
-            "Potência outorgada (MW)",
-            [
-                (cmp["a"]["NM_MUN"], cmp["a"].get("display_outorgada_mw"), COR_A),
-                (cmp["b"]["NM_MUN"], cmp["b"].get("display_outorgada_mw"), COR_B),
             ],
             sufixo=" MW",
             casas=1,
