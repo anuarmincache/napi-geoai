@@ -5,10 +5,8 @@ from __future__ import annotations
 import json
 from html import escape as _escapa
 
-import pandas as pd
 import streamlit as st
 from geoai.connectors.ibge import EXPECTED_PR_MUNICIPALITY_COUNT
-from geoai.energy.siga_aggregate import PHASE_OPERACAO
 from geoai.portal import (
     compare_municipal_energy,
     energy_attribution_lines,
@@ -80,25 +78,16 @@ tipos = sorted(
         for t in (m.get("por_tipo") or {})
     }
 )
-f1, f2 = st.columns([2, 1])
-with f1:
-    tipo = st.selectbox(
-        "Tecnologia de geração",
-        options=["(todas)", *tipos],
-        format_func=lambda v: v if v == "(todas)" else rotulo_tecnologia(v),
-        help=(
-            "Os indicadores, a lista e o mapa passam a considerar só a "
-            "tecnologia escolhida. A lista de municípios continua com os 399. "
-            "A sigla entre parênteses é a que a ANEEL usa no cadastro."
-        ),
-    )
-with f2:
-    st.selectbox(
-        "Fase",
-        options=[PHASE_OPERACAO],
-        help="Esta página mostra só usinas em operação.",
-        disabled=True,
-    )
+tipo = st.selectbox(
+    "Tecnologia de geração",
+    options=["(todas)", *tipos],
+    format_func=lambda v: v if v == "(todas)" else rotulo_tecnologia(v),
+    help=(
+        "Os indicadores, a lista e o mapa passam a considerar só a "
+        "tecnologia escolhida. A lista de municípios continua com os 399. "
+        "A sigla entre parênteses é a que a ANEEL usa no cadastro."
+    ),
+)
 
 tipo_filter = None if tipo == "(todas)" else tipo
 scope = energy_scope_totals(energy, tipo=tipo_filter)
@@ -265,6 +254,63 @@ with left:
         except Exception as exc:  # noqa: BLE001
             st.error(f"Falha no mapa: {exc}")
 
+# Duas cores conferidas no validador de paleta, nos seis testes. O amarelo é
+# fechado, puxado para o ouro, porque amarelo claro some em fundo claro: o
+# --ezc-sun do tema tem contraste de 1,57 contra o branco e reprova. O laranja
+# é escuro pelo mesmo motivo e para abrir distância do amarelo, já que os dois
+# são vizinhos no círculo de cores. Separação para deuteranopia: ΔE 24,0.
+COR_A = "#e0b020"
+COR_B = "#b8430a"
+# A composição por tipo compara grandeza dentro de um município, não
+# identidade entre séries, então usa uma cor só. É o --ezc-moss do tema.
+COR_COMPOSICAO = "#5b8a3a"
+
+
+def _barras_comparacao(
+    titulo: str,
+    itens: list[tuple],
+    *,
+    sufixo: str,
+    casas: int,
+) -> str:
+    """Barras lado a lado, uma cor por município, com o número ao lado.
+
+    A razão entre dois municípios chega a mil vezes neste painel, então uma
+    barra sozinha não informa: o valor vai escrito em todas elas, e a menor
+    recebe uma largura mínima para não sumir.
+    """
+
+    valores = [
+        float(item[1]) for item in itens if isinstance(item[1], (int, float))
+    ]
+    maior = max(valores) if valores else 0.0
+    linhas = []
+    for item in itens:
+        nome, valor, cor = item[0], item[1], item[2]
+        extra = item[3] if len(item) > 3 else ""
+        if isinstance(valor, (int, float)):
+            largura = (float(valor) / maior * 100) if maior > 0 else 0.0
+            texto = f"{br_num(valor, casas)}{sufixo}{extra}"
+        else:
+            largura = 0.0
+            texto = f"não informada{extra}"
+        linhas.append(
+            '<div class="linha">'
+            f'<div class="nome" title="{_escapa(nome)}">'
+            f"{_escapa(nome)}</div>"
+            '<div class="trilho">'
+            f'<div class="preenche" style="width:{largura:.2f}%;'
+            f'background:{cor};"></div></div>'
+            f'<div class="valor">{_escapa(texto)}</div>'
+            "</div>"
+        )
+    return (
+        f'<div class="napi-barras"><div class="titulo">{_escapa(titulo)}</div>'
+        + "".join(linhas)
+        + "</div>"
+    )
+
+
 st.subheader("Município em foco")
 code = st.session_state.energy_code
 by_code = {
@@ -301,80 +347,38 @@ if row:
     if not mix:
         st.caption("Nenhuma usina associada neste escopo.")
     else:
-        chart = pd.DataFrame(mix)
-        chart["tipo"] = chart["tipo"].map(rotulo_tecnologia)
-        chart = chart.set_index("tipo")
-        st.bar_chart(
-            chart[["potencia_fiscalizada_mw"]].rename(
-                columns={"potencia_fiscalizada_mw": "Potência fiscalizada (MW)"}
-            )
+        ordenado = sorted(
+            mix,
+            key=lambda it: it.get("potencia_fiscalizada_mw") or 0,
+            reverse=True,
+        )
+        st.markdown(
+            _barras_comparacao(
+                "Potência fiscalizada (MW)",
+                [
+                    (
+                        rotulo_tecnologia(it["tipo"]),
+                        it.get("potencia_fiscalizada_mw"),
+                        COR_COMPOSICAO,
+                        f" · {it['n']} usina" + ("" if int(it["n"]) == 1 else "s"),
+                    )
+                    for it in ordenado
+                ],
+                sufixo=" MW",
+                casas=1,
+            ),
+            unsafe_allow_html=True,
         )
         st.caption(
-            "A barra mostra só a potência fiscalizada (MW) das usinas "
-            "associadas a este município."
+            "Só a potência fiscalizada das usinas associadas a este "
+            "município, da maior para a menor. Uma tecnologia pode ter "
+            "centenas de vezes a potência de outra, então a barra menor "
+            "aparece como um traço e o número vem escrito ao lado."
         )
-        for item in mix:
-            st.write(
-                f"- {item['tipo']}: {item['n']} usina(s) · "
-                "fiscalizada "
-                f"{_format_mw(item['potencia_fiscalizada_mw'])} · "
-                "outorgada "
-                f"{_format_mw(item['potencia_outorgada_mw'])}"
-            )
 
 with st.expander("Fonte e metodologia", expanded=True):
     for line in energy_attribution_lines(energy):
         st.markdown(f'<p class="napi-meta">{line}</p>', unsafe_allow_html=True)
-
-# Duas cores conferidas no validador de paleta, nos seis testes. O amarelo é
-# fechado, puxado para o ouro, porque amarelo claro some em fundo claro: o
-# --ezc-sun do tema tem contraste de 1,57 contra o branco e reprova. O laranja
-# é escuro pelo mesmo motivo e para abrir distância do amarelo, já que os dois
-# são vizinhos no círculo de cores. Separação para deuteranopia: ΔE 24,0.
-COR_A = "#e0b020"
-COR_B = "#b8430a"
-
-
-def _barras_comparacao(
-    titulo: str,
-    itens: list[tuple[str, object, str]],
-    *,
-    sufixo: str,
-    casas: int,
-) -> str:
-    """Barras lado a lado, uma cor por município, com o número ao lado.
-
-    A razão entre dois municípios chega a mil vezes neste painel, então uma
-    barra sozinha não informa: o valor vai escrito em todas elas, e a menor
-    recebe uma largura mínima para não sumir.
-    """
-
-    valores = [float(v) for _, v, _ in itens if isinstance(v, (int, float))]
-    maior = max(valores) if valores else 0.0
-    linhas = []
-    for nome, valor, cor in itens:
-        if isinstance(valor, (int, float)):
-            largura = (float(valor) / maior * 100) if maior > 0 else 0.0
-            texto = f"{br_num(valor, casas)}{sufixo}"
-        else:
-            largura = 0.0
-            texto = "não informada"
-        linhas.append(
-            '<div class="linha">'
-            f'<div class="nome" title="{_escapa(nome)}">'
-            f"{_escapa(nome)}</div>"
-            '<div class="trilho">'
-            f'<div class="preenche" style="width:{largura:.2f}%;'
-            f'background:{cor};"></div></div>'
-            f'<div class="valor">{_escapa(texto)}</div>'
-            "</div>"
-        )
-    return (
-        f'<div class="napi-barras"><div class="titulo">{_escapa(titulo)}</div>'
-        + "".join(linhas)
-        + "</div>"
-    )
-
 
 st.subheader("Comparação municipal (capacidade fiscalizada no escopo)")
 if st.session_state.energy_code and st.session_state.energy_code in code_to_label:
