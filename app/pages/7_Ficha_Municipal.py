@@ -5,11 +5,9 @@ from __future__ import annotations
 import json
 
 import streamlit as st
-from geoai.connectors.ibge import EXPECTED_PR_MUNICIPALITY_COUNT
 from geoai.portal import (
     list_municipalities,
     municipality_label,
-    search_municipalities,
 )
 from geoai.portal.agro_panel import (
     PPM_LABELS_PT,
@@ -31,7 +29,6 @@ from geoai.portal.similaridade import (
     nota_isolamento_pt,
 )
 from geoai.portal.textos_legados import atualizar
-from geoai.presentation import AudienceLevel
 
 from _bootstrap import (
     br_num,
@@ -80,63 +77,25 @@ if not pop.available:
     render_footer()
     st.stop()
 
-level = st.radio(
-    "Nível didático",
-    options=[
-        AudienceLevel.BASIC,
-        AudienceLevel.INTERMEDIATE,
-        AudienceLevel.TECHNICAL,
-    ],
-    format_func={
-        AudienceLevel.BASIC: "Básico",
-        AudienceLevel.INTERMEDIATE: "Intermediário",
-        AudienceLevel.TECHNICAL: "Técnico",
-    }.__getitem__,
-    horizontal=True,
-)
-if level is AudienceLevel.INTERMEDIATE:
-    st.info(
-        "A densidade combina população de 2026 com área de 2025. Os "
-        "indicadores por habitante dividem a potência pela população "
-        "estimada. Há usinas da ANEEL que não puderam ser associadas a um "
-        "município."
-    )
-elif level is AudienceLevel.TECHNICAL:
-    st.info(
-        "Os números vêm do painel populacional preparado a partir das "
-        "estimativas do IBGE, com a proveniência e a verificação de qualidade "
-        "gravadas ao lado do arquivo. A ligação com a malha municipal é feita "
-        "pelo código de sete dígitos do município, sem correspondência por "
-        "nome, e a malha foi validada polígono a polígono no QGIS. O "
-        "relatório dessa validação está na página de fontes e qualidade."
-    )
-
 all_recs = list_municipalities(mun)
 label_to_code = {municipality_label(r): r.code for r in all_recs}
 code_to_label = {c: lab for lab, c in label_to_code.items()}
 labels_all = list(label_to_code.keys())
 
-if "ficha_query" not in st.session_state:
-    st.session_state.ficha_query = ""
 if "ficha_code" not in st.session_state:
     st.session_state.ficha_code = all_recs[0].code if all_recs else None
 
-q = st.text_input(
-    "Buscar município (nome ou código IBGE)",
-    key="ficha_query",
-    placeholder="Ex.: Londrina / 4113700",
-)
-hits = search_municipalities(mun, q, limit=None)
-st.caption(f"{len(hits)} de {EXPECTED_PR_MUNICIPALITY_COUNT} municípios")
-if q.strip() and not hits:
-    st.warning("Nenhum município encontrado")
-else:
-    opts = [municipality_label(r) for r in hits] or labels_all
-    preferred = code_to_label.get(st.session_state.ficha_code, opts[0])
-    if preferred not in opts:
-        preferred = opts[0]
-    choice = st.selectbox("Município", options=opts, index=opts.index(preferred))
-    st.session_state.ficha_code = label_to_code[choice]
+if labels_all:
+    preferido = code_to_label.get(st.session_state.ficha_code, labels_all[0])
+    if preferido not in labels_all:
+        preferido = labels_all[0]
+    escolha = st.selectbox(
+        "Município",
+        options=labels_all,
+        index=labels_all.index(preferido),
+        help="Digite para filtrar pelo nome ou pelo código IBGE.",
+    )
+    st.session_state.ficha_code = label_to_code[escolha]
 
 code = st.session_state.ficha_code
 profile = profile_for_code(pop, code) if code else None
@@ -207,11 +166,6 @@ if profile:
                 "está ausente ou inválida e por isso ficam fora do mapa."
             )
         st.caption(atualizar(profile.get("energy_scope_pt")) or "")
-        if level != AudienceLevel.BASIC:
-            st.caption(atualizar(profile.get("kw_por_habitante_note_pt")) or "")
-            st.caption(
-                atualizar(profile.get("unassociated_plants_limitation_pt")) or ""
-            )
 
     card_m, card_a = st.columns(2, gap="medium")
     with card_m.container(border=True):
@@ -313,7 +267,16 @@ with right:
         "acima. O município selecionado fica destacado."
     )
     with st.expander("Fonte e metodologia", expanded=False):
-        for line in population_attribution_lines(pop):
+        metodo = [
+            *population_attribution_lines(pop),
+            "A ligação com a malha municipal é feita pelo código de sete "
+            "dígitos do município, sem correspondência por nome, e a malha "
+            "foi validada polígono a polígono no QGIS. O relatório dessa "
+            "validação está na página de fontes e qualidade.",
+        ]
+        if profile and profile.get("kw_por_habitante_note_pt"):
+            metodo.append(str(atualizar(profile["kw_por_habitante_note_pt"])))
+        for line in metodo:
             st.markdown(f'<p class="napi-meta">{line}</p>', unsafe_allow_html=True)
 
 with left:

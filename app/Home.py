@@ -234,7 +234,6 @@ with side_col:
             width="stretch",
         ):
             st.session_state["ficha_code"] = label_to_code[choice]
-            st.session_state["ficha_query"] = ""
             st.switch_page("pages/7_Ficha_Municipal.py")
     else:
         st.caption("Busca indisponível sem a malha municipal.")
