@@ -17,7 +17,6 @@ from geoai.portal import (
     municipalities_ranked,
     municipality_generation_mix,
     municipality_label,
-    search_municipalities,
 )
 from geoai.portal.energy_panel import (
     energy_scope_totals,
@@ -234,24 +233,14 @@ def _on_rank_change() -> None:
         _select_municipality(rank_codes[rank_labels.index(label)])
 
 
-def _clear_energy_search() -> None:
-    st.session_state.energy_query = ""
-
-
 def _format_mw(value: object) -> str:
     if value is None:
         return "não informada"
     return f"{br_num(value, 1)} MW"
 
 
-query = str(st.session_state.energy_query or "")
-hits = search_municipalities(mun, query, limit=None)
-hit_labels = [municipality_label(rec) for rec in hits]
 current_label = code_to_label.get(str(st.session_state.energy_code))
-if current_label and current_label not in hit_labels:
-    city_options = [current_label, *hit_labels]
-else:
-    city_options = hit_labels or labels_all
+city_options = labels_all
 if "energy_city" not in st.session_state or (
     st.session_state.energy_city not in city_options and current_label
 ):
@@ -261,21 +250,13 @@ if st.session_state.energy_city in label_to_code:
 
 left, right = st.columns([2.2, 1], gap="medium")
 with right:
-    st.markdown("#### Buscar município")
-    st.text_input(
-        "Nome ou código IBGE",
-        key="energy_query",
-        placeholder="Ex.: Maringá ou 4115200",
-    )
-    st.button("Limpar busca", on_click=_clear_energy_search)
-    st.markdown(f"**{len(hits)} de {EXPECTED_PR_MUNICIPALITY_COUNT}** municípios")
-    if query.strip() and not hits:
-        st.warning("Nenhum município encontrado para esta busca.")
+    st.markdown("#### Município")
     st.selectbox(
         "Município no mapa",
         options=city_options,
         key="energy_city",
         on_change=_on_city_change,
+        help="Digite para filtrar pelo nome ou pelo código IBGE.",
     )
 
     st.markdown("#### Ranking (MW fiscalizada no escopo)")

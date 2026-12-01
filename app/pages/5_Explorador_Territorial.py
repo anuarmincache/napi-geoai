@@ -14,10 +14,8 @@ from geoai.portal import (
     municipality_label,
     municipality_map_html,
     polo_city_records,
-    search_municipalities,
 )
 from geoai.portal.textos_legados import atualizar
-from geoai.presentation import AudienceLevel
 
 from _bootstrap import (
     br_num,
@@ -65,39 +63,6 @@ if not bundle.validated_for_map:
     render_footer()
     st.stop()
 
-level = st.radio(
-    "Nível didático",
-    options=[
-        AudienceLevel.BASIC,
-        AudienceLevel.INTERMEDIATE,
-        AudienceLevel.TECHNICAL,
-    ],
-    format_func={
-        AudienceLevel.BASIC: "Básico",
-        AudienceLevel.INTERMEDIATE: "Intermediário",
-        AudienceLevel.TECHNICAL: "Técnico",
-    }.__getitem__,
-    horizontal=True,
-)
-if level is AudienceLevel.BASIC:
-    st.info(
-        f"Busque por nome ou código IBGE entre os "
-        f"{EXPECTED_PR_MUNICIPALITY_COUNT} municípios. "
-        "Os 20 atalhos de cidades-polo só aceleram a escolha — "
-        "não são um ranking. A comparação usa nome, código e área oficial."
-    )
-elif level is AudienceLevel.INTERMEDIATE:
-    st.info(
-        "Os contornos do mapa são simplificados para carregar rápido. A área "
-        "exibida é a oficial do IBGE, não uma medida feita sobre o desenho."
-    )
-else:
-    st.info(
-        "Proveniência/SHA/CRS/contagem em `data/derived/parana_municipios_2025.*`. "
-        "Alta fidelidade: ZIP IBGE regenerável. Evidência QGIS Desktop "
-        "(`*_qgis_report.json`) é local — não embutida no Streamlit Cloud."
-    )
-
 all_recs = list_municipalities(bundle)
 label_to_code = {municipality_label(r): r.code for r in all_recs}
 labels_all = list(label_to_code.keys())
@@ -108,8 +73,6 @@ polo_labels = {municipality_label(r): r.code for r in polos}
 if "explorer_code" not in st.session_state:
     # Primeira visita: mapa geral, sem município pré-selecionado.
     st.session_state.explorer_code = None
-if "explorer_query" not in st.session_state:
-    st.session_state.explorer_query = ""
 if "polo_choice" not in st.session_state:
     st.session_state.polo_choice = "(nenhum)"
 if "explorer_select_label" not in st.session_state:
@@ -121,15 +84,10 @@ def _on_polo_change() -> None:
     if choice and choice != "(nenhum)":
         code = polo_labels[choice]
         st.session_state.explorer_code = code
-        st.session_state.explorer_query = ""
         st.session_state.explorer_select_label = code_to_label[code]
         st.session_state.polo_choice = "(nenhum)"
         if code in code_to_label:
             st.session_state.cmp_a = code_to_label[code]
-
-
-def _clear_search() -> None:
-    st.session_state.explorer_query = ""
 
 
 def _on_select_change() -> None:
@@ -141,76 +99,28 @@ def _on_select_change() -> None:
         st.session_state.cmp_a = lab
 
 
-st.markdown("### Buscar município")
+st.markdown("### Escolher município")
 
 c_search, c_polo = st.columns([2, 1], gap="medium")
 with c_search:
-    st.text_input(
-        "Busca por nome ou código IBGE",
-        key="explorer_query",
-        placeholder="Digite cidade ou código IBGE, ex.: Maringá / 4115200",
+    options = [NONE_SELECTION, *labels_all]
+    if st.session_state.explorer_select_label not in options:
+        st.session_state.explorer_select_label = NONE_SELECTION
+    st.selectbox(
+        "Município selecionado",
+        options=options,
+        key="explorer_select_label",
+        on_change=_on_select_change,
         help=(
-            "Acentos são ignorados. Com o campo limpo, o seletor lista "
-            f"todos os {EXPECTED_PR_MUNICIPALITY_COUNT} municípios."
+            "Digite para filtrar pelo nome ou pelo código IBGE. Escolha o "
+            "mapa geral para ver o Paraná sem destaque."
         ),
     )
-    clear_col, _ = st.columns([1, 3])
-    with clear_col:
-        st.button(
-            "Limpar busca",
-            on_click=_clear_search,
-            width="stretch",
-            help="Remove o filtro e volta a listar os 399 municípios.",
-        )
-
-    query = str(st.session_state.explorer_query or "")
-    hits = search_municipalities(bundle, query, limit=None)
-    hit_count = len(hits)
-    st.markdown(
-        f"**{hit_count} de {EXPECTED_PR_MUNICIPALITY_COUNT}** municípios"
-    )
-
-    query_active = bool(query.strip())
-    if query_active and hit_count == 0:
-        st.warning("Nenhum município encontrado")
-        st.caption(
-            "A seleção e o mapa atuais foram mantidos. "
-            "Ajuste a busca ou use Limpar busca."
-        )
-    else:
-        options = [NONE_SELECTION, *[municipality_label(r) for r in hits]]
-        # Um único resultado na busca → seleciona automaticamente (sync mapa).
-        if query_active and hit_count == 1:
-            only = municipality_label(hits[0])
-            st.session_state.explorer_select_label = only
-            st.session_state.explorer_code = hits[0].code
-            st.session_state.cmp_a = only
-        code = st.session_state.explorer_code
-        sticky = code_to_label.get(code) if code else None
-        if sticky and sticky not in options:
-            # Mantém a seleção atual visível mesmo fora do filtro parcial.
-            options = [NONE_SELECTION, sticky, *options[1:]]
-        if st.session_state.explorer_select_label not in options:
-            st.session_state.explorer_select_label = (
-                sticky if sticky in options else NONE_SELECTION
-            )
-
-        st.selectbox(
-            "Município selecionado",
-            options=options,
-            key="explorer_select_label",
-            on_change=_on_select_change,
-            help=(
-                "Lista filtrada pela busca. Campo limpo = todos os "
-                f"{EXPECTED_PR_MUNICIPALITY_COUNT}. "
-                "Escolha o mapa geral para ver o Paraná sem destaque."
-            ),
-        )
-        lab = st.session_state.explorer_select_label
-        if lab == NONE_SELECTION:
-            st.session_state.explorer_code = None
-        elif lab in label_to_code:
-            st.session_state.explorer_code = label_to_code[lab]
+    lab = st.session_state.explorer_select_label
+    if lab == NONE_SELECTION:
+        st.session_state.explorer_code = None
+    elif lab in label_to_code:
+        st.session_state.explorer_code = label_to_code[lab]
 
 with c_polo:
     st.markdown("#### Cidades-polo (atalhos)")
