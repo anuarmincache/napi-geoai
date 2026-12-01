@@ -236,7 +236,7 @@ def sidebar_brand() -> None:
             unsafe_allow_html=True,
         )
     sb.markdown(
-        '<p class="napi-side-brand">NAPI Geo<em>AI</em>'
+        '<p class="napi-side-brand">Napi EZC Geo<em>AI</em>'
         f'<span class="napi-beta" title="{VERSAO_PUBLICA}">beta</span></p>'
         '<p class="napi-side-tag">Inteligência territorial e energética '
         "do Paraná</p>",

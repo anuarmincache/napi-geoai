@@ -426,3 +426,44 @@ def test_texto_do_menu_na_home_bate_com_a_navegacao() -> None:
     for citado in re.findall(r"\*\*([^*]+)\*\*", trecho):
         nome = citado.split(" (")[0].strip()
         assert nome in rotulos, f"«{nome}» aparece no texto da Home e não está no menu"
+
+
+def test_marca_sem_nome_antigo_em_nenhuma_pagina(_streamlit_paths: None) -> None:
+    """O nome público aparece inteiro na lateral, e o antigo não sobra em lugar nenhum.
+
+    O nome na barra lateral é montado em pedaços, com uma tag no meio
+    (``Napi EZC Geo<em>AI</em>``). Uma busca por texto literal não enxerga
+    isso, então uma renomeação pode passar batido ali. Este teste tira as
+    tags antes de procurar, e olha a lateral junto com o corpo da página.
+    """
+    from _bootstrap import NOME_PUBLICO
+
+    tag = re.compile(r"<[^>]+>")
+    estilo = re.compile(r"<style>.*?</style>", re.S)
+    antigo = re.compile(r"NAPI\s+Geo|Napi\s+Geo(?!AI)")
+
+    def visivel(bloco) -> list[str]:
+        saida: list[str] = []
+        for attr in ("markdown", "caption", "info", "warning", "error", "title"):
+            for item in getattr(bloco, attr, []) or []:
+                valor = getattr(item, "value", None)
+                if isinstance(valor, str) and valor.strip():
+                    limpo = " ".join(tag.sub("", estilo.sub("", valor)).split())
+                    if limpo:
+                        saida.append(limpo)
+        return saida
+
+    for pagina in (HOME, *PAGES):
+        at = AppTest.from_file(str(pagina), default_timeout=120)
+        at.run()
+        assert not at.exception, f"{pagina.name}: {at.exception}"
+
+        lateral = visivel(at.sidebar)
+        assert any(NOME_PUBLICO in linha for linha in lateral), (
+            f"{pagina.name}: a barra lateral não mostra «{NOME_PUBLICO}»"
+        )
+        for linha in (*lateral, *visivel(at)):
+            achado = antigo.search(linha)
+            assert not achado, (
+                f"{pagina.name}: nome antigo «{achado.group()}» em «{linha[:90]}»"
+            )
