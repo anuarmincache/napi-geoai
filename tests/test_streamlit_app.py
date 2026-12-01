@@ -352,15 +352,20 @@ def test_agriculture_page_withholds_invented_indicators(
     assert "indisponíve" in text.lower()
     assert "não catalogada" in text
     metrics = {str(item.label): str(item.value) for item in at.metric}
-    labels = ("Produção agrícola", "Área plantada", "Rendimento", "Pecuária")
+    somaveis = ("Produção agrícola", "Área plantada", "Pecuária")
     from geoai.portal.agro_panel import load_agro_panel_bundle
 
     if load_agro_panel_bundle(REPO).available:
         # Com artefato IBGE validado: valores vêm do painel, com fonte citada.
-        assert all(metrics[label] != "indisponível" for label in labels)
+        assert all(metrics[label] != "indisponível" for label in somaveis)
+        # Sem município escolhido o recorte é o Paraná. Rendimento é kg/ha,
+        # não se soma entre municípios, então a métrica não aparece.
+        assert "Rendimento" not in metrics
+        assert "rendimento em" not in text
         assert "IBGE" in text
         assert "biogás" in text
     else:
+        labels = (*somaveis, "Rendimento")
         assert all(metrics[label] == "indisponível" for label in labels)
 
 

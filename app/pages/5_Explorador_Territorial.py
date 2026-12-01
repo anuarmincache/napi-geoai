@@ -142,10 +142,6 @@ def _on_select_change() -> None:
 
 
 st.markdown("### Buscar município")
-st.caption(
-    f"Catálogo completo: **{EXPECTED_PR_MUNICIPALITY_COUNT}** municípios do Paraná. "
-    "Os 20 atalhos ao lado apenas aceleram a navegação."
-)
 
 c_search, c_polo = st.columns([2, 1], gap="medium")
 with c_search:

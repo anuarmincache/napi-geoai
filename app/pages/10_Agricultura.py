@@ -198,10 +198,6 @@ if agro.available:
 left, right = st.columns([2.2, 1], gap="medium")
 with right:
     st.markdown("#### Município")
-    st.caption(
-        f"Catálogo IBGE: **{EXPECTED_PR_MUNICIPALITY_COUNT}** municípios. "
-        "A área exibida é o atributo oficial da malha, não área plantada."
-    )
     st.text_input(
         "Nome ou código IBGE",
         key="agro_query",
@@ -252,8 +248,8 @@ else:
         "A área é o valor oficial da Malha Municipal do IBGE de 2025. "
         "Não representa lavoura, rendimento nem rebanho."
     )
-p1, p2, p3, p4 = st.columns(4)
 if not agro.available:
+    p1, p2, p3, p4 = st.columns(4)
     p1.metric("Produção agrícola", "indisponível")
     p2.metric("Área plantada", "indisponível")
     p3.metric("Rendimento", "indisponível")
@@ -269,21 +265,26 @@ else:
         if selected is not None:
             return agro_format_cell(*agro_cell(agro, selected.code, ind), "").strip()
         if not ind.summable:
-            return "ver por município"
+            return "—"
         total = agro_state_summary(agro, ind)["soma_publicada"]
         return agro_format_cell(float(total), "valor", "").strip()
 
     crop_label = crop_names[crop_id]
-    p1.metric("Produção agrícola", _shown(ind_prod), help=ind_prod.label_pt)
-    p2.metric("Área plantada", _shown(ind_area), help=ind_area.label_pt)
-    p3.metric("Rendimento", _shown(ind_rend), help=ind_rend.label_pt)
-    p4.metric("Pecuária", _shown(ind_herd), help=ind_herd.label_pt)
+    mostra_rendimento = selected is not None
+    cols = st.columns(4 if mostra_rendimento else 3)
+    cols[0].metric("Produção agrícola", _shown(ind_prod), help=ind_prod.label_pt)
+    cols[1].metric("Área plantada", _shown(ind_area), help=ind_area.label_pt)
+    if mostra_rendimento:
+        cols[2].metric("Rendimento", _shown(ind_rend), help=ind_rend.label_pt)
+    cols[-1].metric("Pecuária", _shown(ind_herd), help=ind_herd.label_pt)
+    unidades = f"produção em {ind_prod.unit}, área em {ind_area.unit}"
+    if mostra_rendimento:
+        unidades += f", rendimento em {ind_rend.unit}"
+    unidades += f", pecuária em {ind_herd.unit}"
     st.caption(
         f"Recorte: **{scope}**. Lavoura: **{crop_label}**, PAM "
         f"{ind_prod.year}. Pecuária: **{PPM_LABELS_PT[herd_key]}**, PPM "
-        f"{ind_herd.year}. Unidades: produção em {ind_prod.unit}, área em "
-        f"{ind_area.unit}, rendimento em {ind_rend.unit}, pecuária em "
-        f"{ind_herd.unit}. "
+        f"{ind_herd.year}. Unidades: {unidades}. "
         + (
             "No Paraná, a soma considera apenas valores municipais publicados."
             if selected is None

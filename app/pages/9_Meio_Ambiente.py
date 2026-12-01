@@ -179,7 +179,6 @@ left, right = st.columns([2.2, 1], gap="medium")
 with right:
     st.markdown("#### Município")
     st.caption(
-        f"Catálogo IBGE: **{EXPECTED_PR_MUNICIPALITY_COUNT}** municípios. "
         "A área exibida é o atributo oficial da malha, não um indicador ambiental."
     )
     st.text_input(
