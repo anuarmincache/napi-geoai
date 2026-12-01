@@ -69,12 +69,6 @@ page_header(
         "Municípios parecidos",
     ),
 )
-st.caption(
-    "Território, população, energia e agropecuária de um município em um só "
-    "lugar. Estimativa IBGE **01/07/2026** (não é Censo), malha **2025**, "
-    "ANEEL SIGA e MMGD, IBGE PAM e PPM. Potência não é energia gerada (MWh)."
-)
-
 mun = cached_municipality_layer()
 pop = cached_population_panel()
 if not mun.validated_for_map:
@@ -100,19 +94,14 @@ level = st.radio(
     }.__getitem__,
     horizontal=True,
 )
-if level is AudienceLevel.BASIC:
-    st.info(
-        "A ficha reúne população, usinas, geração distribuída, lavouras "
-        "e pecuária, cada dado com a sua fonte e o seu ano."
-    )
-elif level is AudienceLevel.INTERMEDIATE:
+if level is AudienceLevel.INTERMEDIATE:
     st.info(
         "A densidade combina população de 2026 com área de 2025. Os "
         "indicadores por habitante dividem a potência pela população "
         "estimada. Há usinas da ANEEL que não puderam ser associadas a um "
         "município."
     )
-else:
+elif level is AudienceLevel.TECHNICAL:
     st.info(
         "Os números vêm do painel populacional preparado a partir das "
         "estimativas do IBGE, com a proveniência e a verificação de qualidade "
@@ -121,8 +110,6 @@ else:
         "nome, e a malha foi validada polígono a polígono no QGIS. O "
         "relatório dessa validação está na página de fontes e qualidade."
     )
-
-st.warning(atualizar(pop.panel.get("nao_associados_limitation_pt")) or "")
 
 all_recs = list_municipalities(mun)
 label_to_code = {municipality_label(r): r.code for r in all_recs}
@@ -214,8 +201,10 @@ if profile:
         st.metric("Status energia SIGA", SIGA_STATUS_PT.get(status, status))
         if profile.get("zero_vinculado"):
             st.info(
-                "Nenhuma usina localizada e vinculada a este município no "
-                "não interpretar como ausência absoluta de empreendimentos."
+                "Nenhuma usina deste município aparece localizada e "
+                "vinculada no cadastro da ANEEL. Isso não prova que o "
+                "município não tenha usina: há registros cuja coordenada "
+                "está ausente ou inválida e por isso ficam fora do mapa."
             )
         st.caption(atualizar(profile.get("energy_scope_pt")) or "")
         if level != AudienceLevel.BASIC:
