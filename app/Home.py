@@ -1,4 +1,4 @@
-"""Entrada Streamlit — Portal NAPI GeoAI."""
+"""Entrada Streamlit — Portal Napi EZC GeoAI."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ from geoai.portal import (
 )
 
 from _bootstrap import (
+    NOME_PUBLICO,
     REPOSITORIO_URL,
     VERSAO_PUBLICA,
     asset_data_uri,
@@ -79,7 +80,8 @@ st.markdown(
 <div class="napi-hero-xl" role="banner">
   <div class="copy">
     <p class="eyebrow">NAPI Energia Zero-Carbono · Paraná</p>
-    <h1>NAPI GeoAI: onde investigar <em>energia limpa</em> no Paraná</h1>
+    <h1>{NOME_PUBLICO}: <em>energia sustentável</em>, território e
+    oportunidades no Paraná</h1>
     <p class="lead">
       Território, população, energia, lavouras e cobertura da terra dos 399
       municípios, reunidos em um só lugar. Explore, compare e descubra quais

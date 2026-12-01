@@ -102,9 +102,8 @@ level = st.radio(
 )
 if level is AudienceLevel.BASIC:
     st.info(
-        "Escolha um município entre os 399. A ficha reúne população, "
-        "usinas, geração distribuída, lavouras e pecuária, cada dado com a "
-        "sua fonte e o seu ano."
+        "A ficha reúne população, usinas, geração distribuída, lavouras "
+        "e pecuária, cada dado com a sua fonte e o seu ano."
     )
 elif level is AudienceLevel.INTERMEDIATE:
     st.info(

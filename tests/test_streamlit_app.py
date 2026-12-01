@@ -63,8 +63,8 @@ def test_home_shows_napi_branding(_streamlit_paths: None) -> None:
     assert not at.exception
     blobs = [str(x.value) for x in at.markdown]
     joined = "\n".join(blobs)
-    assert "NAPI GeoAI" in joined or any(
-        "NAPI" in str(getattr(t, "value", t)) for t in at.title
+    assert "Napi EZC GeoAI" in joined or any(
+        "Napi EZC GeoAI" in str(getattr(t, "value", t)) for t in at.title
     )
 
 
