@@ -1,0 +1,13 @@
+{
+ "product": "termeletricas_pr_quality",
+ "generated_at": "2026-12-01T20:22:24.315291+00:00",
+ "uf": "PR",
+ "siga_linhas_uf": 330,
+ "siga_termeletricas_operacao": 109,
+ "siga_com_municipio": 106,
+ "siga_nao_associadas": 3,
+ "siga_sem_potencia_declarada": 0,
+ "mmgd_instalacoes": 108,
+ "mmgd_municipios": 54,
+ "fontes_sem_grupo": []
+}

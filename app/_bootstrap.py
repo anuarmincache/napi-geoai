@@ -36,6 +36,59 @@ from ui.theme import CUSTOM_CSS  # noqa: E402
 #: data de coleta de cada fonte, que fica em Fontes e qualidade.
 VERSAO_PUBLICA = "beta · novembro de 2026"
 NOME_PUBLICO = "Napi EZC GeoAI"
+
+
+def barras_html(
+    titulo: str,
+    itens: list[tuple],
+    *,
+    sufixo: str = "",
+    casas: int = 1,
+) -> str:
+    """Barras horizontais, uma cor por item, com o número escrito ao lado.
+
+    Cada item é ``(nome, valor, cor)``, e um quarto elemento opcional entra
+    como texto extra depois do valor.
+
+    O valor vai escrito em todas as barras, não só na maior. As razões neste
+    portal chegam a mil vezes entre dois municípios, então a barra menor vira
+    um traço e sozinha não informa nada. Ela também recebe largura mínima,
+    para não desaparecer e ser confundida com ausência.
+    """
+
+    from html import escape
+
+    from geoai.portal.formatos import numero_br
+
+    valores = [
+        float(item[1]) for item in itens if isinstance(item[1], int | float)
+    ]
+    maior = max(valores) if valores else 0.0
+    linhas = []
+    for item in itens:
+        nome, valor, cor = item[0], item[1], item[2]
+        extra = item[3] if len(item) > 3 else ""
+        if isinstance(valor, int | float):
+            largura = (float(valor) / maior * 100) if maior > 0 else 0.0
+            texto = f"{numero_br(valor, casas)}{sufixo}{extra}"
+        else:
+            largura = 0.0
+            texto = f"não informada{extra}"
+        linhas.append(
+            '<div class="linha">'
+            f'<div class="nome" title="{escape(str(nome))}">'
+            f"{escape(str(nome))}</div>"
+            '<div class="trilho">'
+            f'<div class="preenche" style="width:{largura:.2f}%;'
+            f'background:{cor};"></div></div>'
+            f'<div class="valor">{escape(texto)}</div>'
+            "</div>"
+        )
+    return (
+        f'<div class="napi-barras"><div class="titulo">{escape(titulo)}</div>'
+        + "".join(linhas)
+        + "</div>"
+    )
 REPOSITORIO_URL = "https://github.com/anuarmincache/napi-geoai"
 
 LOGO_PATH = REPO_ROOT / "assets" / "napi-ezc-logo.png"
@@ -198,6 +251,7 @@ NAV_GROUPS: tuple[tuple[str, tuple[tuple[str, str, str], ...]], ...] = (
         (
             ("pages/8_Energia_MMGD.py", "Solar e geração distribuída", "☀️"),
             ("pages/6_Energia_SIGA.py", "Usinas e geração centralizada", "⚡"),
+            ("pages/12_Termeletricas.py", "Termelétricas por combustível", "🔥"),
             ("pages/11_Ferramentas.py", "Calculadoras", "🧮"),
         ),
     ),

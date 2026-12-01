@@ -1,0 +1,1029 @@
+{
+ "schema_version": 1,
+ "uf": "PR",
+ "fase": "Operação",
+ "grupo_por_fonte": {
+  "Bagaço de Cana de Açúcar": "Biomassa",
+  "Licor Negro": "Biomassa",
+  "Resíduos Florestais": "Biomassa",
+  "Lenha": "Biomassa",
+  "Capim Elefante": "Biomassa",
+  "Casca de Arroz": "Biomassa",
+  "Carvão Vegetal": "Biomassa",
+  "Biogás-AGR": "Biogás",
+  "Biogás - RA": "Biogás",
+  "Biogás - RU": "Biogás",
+  "Biogás - Floresta": "Biogás",
+  "Gás Natural": "Fóssil",
+  "Óleo Diesel": "Fóssil",
+  "Óleo Combustível": "Fóssil",
+  "Gás de Refinaria": "Fóssil",
+  "Outros Energéticos de Petróleo": "Fóssil",
+  "Carvão Mineral": "Fóssil"
+ },
+ "municipios": {
+  "4101804": "Araucária",
+  "4127106": "Telêmaco Borba",
+  "4122602": "Rondon",
+  "4113007": "Jussara",
+  "4118105": "Paranacity",
+  "4111555": "Ivaté",
+  "4118857": "Perobal",
+  "4125803": "São Pedro do Ivaí",
+  "4124608": "São Carlos do Ivaí",
+  "4126801": "Tapejara",
+  "4116109": "Moreira Sales",
+  "4107504": "Engenheiro Beltrão",
+  "4115200": "Maringá",
+  "4111803": "Jacarezinho",
+  "4109708": "Ibaiti",
+  "4108007": "Florestópolis",
+  "4112108": "Jandaia do Sul",
+  "4108502": "General Carneiro",
+  "4109401": "Guarapuava",
+  "4122305": "Rio Negro",
+  "4127700": "Toledo",
+  "4105607": "Cidade Gaúcha",
+  "4126108": "São Tomé",
+  "4119400": "Piraí do Sul",
+  "4108304": "Foz do Iguaçu",
+  "4113700": "Londrina",
+  "4125506": "São José dos Pinhais",
+  "4124509": "Santo Inácio",
+  "4104659": "Carambeí",
+  "4125605": "São Mateus do Sul",
+  "4127304": "Terra Rica",
+  "4101408": "Apucarana",
+  "4104808": "Cascavel",
+  "4118204": "Paranaguá",
+  "4108601": "Goioerê",
+  "4105508": "Cianorte",
+  "4126678": "Tamarana",
+  "4115606": "Matelândia",
+  "4110953": "Itaipulândia",
+  "4105300": "Céu Azul",
+  "4105805": "Colombo",
+  "4125001": "São João do Ivaí",
+  "4128104": "Umuarama",
+  "4101705": "Araruna",
+  "4106902": "Curitiba",
+  "4114609": "Marechal Cândido Rondon",
+  "4126702": "Tamboara",
+  "4117305": "Ortigueira",
+  "4119905": "Ponta Grossa",
+  "4128203": "União da Vitória",
+  "4101507": "Arapongas",
+  "4103701": "Cambé",
+  "4102406": "Bandeirantes",
+  "4104907": "Castro",
+  "4118501": "Pato Branco",
+  "4107652": "Fazenda Rio Grande",
+  "4119608": "Pitanga",
+  "4126306": "Sengés",
+  "4117909": "Palotina",
+  "4117107": "Nova Londrina",
+  "4105904": "Colorado",
+  "4125704": "São Miguel do Iguaçu",
+  "4113734": "Luiziana",
+  "4121505": "Rebouças",
+  "4116901": "Nova Esperança",
+  "4119202": "Pinhalão",
+  "4103024": "Boa Esperança do Iguaçu",
+  "4115002": "Marilena",
+  "4107538": "Entre Rios do Oeste",
+  "4111308": "Itaúna do Sul",
+  "4108205": "Formosa do Oeste",
+  "4123709": "Santa Isabel do Ivaí",
+  "4101606": "Arapoti",
+  "4117453": "Ouro Verde do Oeste",
+  "4107553": "Farol",
+  "4117222": "Nova Santa Rosa",
+  "4125209": "São Jorge D'Oeste",
+  "4115358": "Maripá",
+  "4123501": "Santa Helena",
+  "4123808": "Santa Izabel do Oeste",
+  "4107207": "Dois Vizinhos",
+  "4105003": "Catanduvas",
+  "4118451": "Pato Bragado",
+  "4102000": "Assis Chateaubriand",
+  "4119657": "Pitangueiras",
+  "4107405": "Enéas Marques",
+  "4116059": "Missal",
+  "4112751": "Jesuítas",
+  "4103107": "Bocaiúva do Sul",
+  "4105706": "Clevelândia",
+  "4120408": "Presidente Castelo Branco",
+  "4114005": "Mamborê",
+  "4115853": "Mercedes",
+  "4109658": "Honório Serpa",
+  "4114401": "Mangueirinha",
+  "4108403": "Francisco Beltrão",
+  "4125753": "São Pedro do Iguaçu",
+  "4107801": "Floraí",
+  "4122800": "Salgado Filho",
+  "4127882": "Tunas do Paraná",
+  "4123006": "Salto do Lontra",
+  "4103479": "Cafezal do Sul",
+  "4103453": "Cafelândia",
+  "4128559": "Vera Cruz do Oeste",
+  "4106308": "Corbélia"
+ },
+ "rede": {
+  "cadastro": "ANEEL SIGA, geração centralizada",
+  "unidade": "MW",
+  "nota_pt": "Potência fiscalizada das usinas de grande porte em operação. A energia vai para a rede.",
+  "por_fonte": {
+   "Gás de Refinaria": {
+    "grupo": "Fóssil",
+    "n": 1,
+    "mw": 52.0,
+    "n_sem_potencia": 0
+   },
+   "Gás Natural": {
+    "grupo": "Fóssil",
+    "n": 5,
+    "mw": 505.88899999999995,
+    "n_sem_potencia": 0
+   },
+   "Licor Negro": {
+    "grupo": "Biomassa",
+    "n": 3,
+    "mw": 578.05,
+    "n_sem_potencia": 0
+   },
+   "Bagaço de Cana de Açúcar": {
+    "grupo": "Biomassa",
+    "n": 30,
+    "mw": 628.6400000000001,
+    "n_sem_potencia": 0
+   },
+   "Resíduos Florestais": {
+    "grupo": "Biomassa",
+    "n": 8,
+    "mw": 67.33,
+    "n_sem_potencia": 0
+   },
+   "Óleo Diesel": {
+    "grupo": "Fóssil",
+    "n": 48,
+    "mw": 61.60999999999999,
+    "n_sem_potencia": 0
+   },
+   "Outros Energéticos de Petróleo": {
+    "grupo": "Fóssil",
+    "n": 2,
+    "mw": 9.0,
+    "n_sem_potencia": 0
+   },
+   "Biogás - RA": {
+    "grupo": "Biogás",
+    "n": 6,
+    "mw": 1.19,
+    "n_sem_potencia": 0
+   },
+   "Biogás-AGR": {
+    "grupo": "Biogás",
+    "n": 2,
+    "mw": 10.774,
+    "n_sem_potencia": 0
+   },
+   "Óleo Combustível": {
+    "grupo": "Fóssil",
+    "n": 1,
+    "mw": 1.24,
+    "n_sem_potencia": 0
+   },
+   "Biogás - RU": {
+    "grupo": "Biogás",
+    "n": 1,
+    "mw": 9.982,
+    "n_sem_potencia": 0
+   },
+   "Lenha": {
+    "grupo": "Biomassa",
+    "n": 2,
+    "mw": 5.952,
+    "n_sem_potencia": 0
+   }
+  },
+  "por_municipio": {
+   "4101804": {
+    "Gás de Refinaria": {
+     "n": 1,
+     "mw": 52.0
+    },
+    "Gás Natural": {
+     "n": 3,
+     "mw": 491.66999999999996
+    },
+    "Resíduos Florestais": {
+     "n": 1,
+     "mw": 13.6
+    }
+   },
+   "4127106": {
+    "Licor Negro": {
+     "n": 1,
+     "mw": 113.25
+    }
+   },
+   "4122602": {
+    "Bagaço de Cana de Açúcar": {
+     "n": 1,
+     "mw": 10.0
+    }
+   },
+   "4113007": {
+    "Bagaço de Cana de Açúcar": {
+     "n": 1,
+     "mw": 40.0
+    }
+   },
+   "4118105": {
+    "Bagaço de Cana de Açúcar": {
+     "n": 1,
+     "mw": 36.0
+    }
+   },
+   "4111555": {
+    "Bagaço de Cana de Açúcar": {
+     "n": 1,
+     "mw": 9.0
+    }
+   },
+   "4118857": {
+    "Bagaço de Cana de Açúcar": {
+     "n": 1,
+     "mw": 2.4
+    }
+   },
+   "4125803": {
+    "Bagaço de Cana de Açúcar": {
+     "n": 1,
+     "mw": 18.4
+    }
+   },
+   "4124608": {
+    "Bagaço de Cana de Açúcar": {
+     "n": 2,
+     "mw": 59.5
+    }
+   },
+   "4126801": {
+    "Bagaço de Cana de Açúcar": {
+     "n": 1,
+     "mw": 50.5
+    }
+   },
+   "4116109": {
+    "Bagaço de Cana de Açúcar": {
+     "n": 1,
+     "mw": 15.0
+    }
+   },
+   "4107504": {
+    "Bagaço de Cana de Açúcar": {
+     "n": 1,
+     "mw": 4.365
+    }
+   },
+   "4115200": {
+    "Bagaço de Cana de Açúcar": {
+     "n": 2,
+     "mw": 16.4
+    },
+    "Óleo Diesel": {
+     "n": 4,
+     "mw": 3.372
+    }
+   },
+   "4111803": {
+    "Bagaço de Cana de Açúcar": {
+     "n": 2,
+     "mw": 26.0
+    }
+   },
+   "4109708": {
+    "Bagaço de Cana de Açúcar": {
+     "n": 1,
+     "mw": 3.6
+    }
+   },
+   "4108007": {
+    "Bagaço de Cana de Açúcar": {
+     "n": 2,
+     "mw": 46.0
+    }
+   },
+   "4112108": {
+    "Bagaço de Cana de Açúcar": {
+     "n": 1,
+     "mw": 4.0
+    }
+   },
+   "4108502": {
+    "Resíduos Florestais": {
+     "n": 1,
+     "mw": 2.0
+    }
+   },
+   "4109401": {
+    "Resíduos Florestais": {
+     "n": 2,
+     "mw": 18.73
+    },
+    "Óleo Diesel": {
+     "n": 1,
+     "mw": 0.41
+    }
+   },
+   "4122305": {
+    "Óleo Diesel": {
+     "n": 1,
+     "mw": 0.9
+    }
+   },
+   "4127700": {
+    "Resíduos Florestais": {
+     "n": 1,
+     "mw": 3.0
+    }
+   },
+   "4105607": {
+    "Bagaço de Cana de Açúcar": {
+     "n": 1,
+     "mw": 40.0
+    }
+   },
+   "4126108": {
+    "Bagaço de Cana de Açúcar": {
+     "n": 1,
+     "mw": 5.775
+    }
+   },
+   "4119400": {
+    "Resíduos Florestais": {
+     "n": 1,
+     "mw": 9.0
+    }
+   },
+   "4108304": {
+    "Óleo Diesel": {
+     "n": 1,
+     "mw": 0.4
+    },
+    "Biogás - RA": {
+     "n": 1,
+     "mw": 0.02
+    }
+   },
+   "4113700": {
+    "Óleo Diesel": {
+     "n": 4,
+     "mw": 6.475
+    }
+   },
+   "4125506": {
+    "Óleo Diesel": {
+     "n": 2,
+     "mw": 3.016
+    },
+    "Gás Natural": {
+     "n": 1,
+     "mw": 3.9
+    }
+   },
+   "4124509": {
+    "Bagaço de Cana de Açúcar": {
+     "n": 2,
+     "mw": 78.0
+    }
+   },
+   "4104659": {
+    "Resíduos Florestais": {
+     "n": 1,
+     "mw": 5.0
+    }
+   },
+   "4125605": {
+    "Óleo Diesel": {
+     "n": 1,
+     "mw": 0.168
+    }
+   },
+   "4127304": {
+    "Bagaço de Cana de Açúcar": {
+     "n": 1,
+     "mw": 16.5
+    }
+   },
+   "4101408": {
+    "Óleo Diesel": {
+     "n": 3,
+     "mw": 1.7550000000000001
+    }
+   },
+   "4104808": {
+    "Óleo Diesel": {
+     "n": 4,
+     "mw": 1.5670000000000002
+    }
+   },
+   "4118204": {
+    "Outros Energéticos de Petróleo": {
+     "n": 1,
+     "mw": 6.0
+    },
+    "Óleo Diesel": {
+     "n": 1,
+     "mw": 0.48
+    }
+   },
+   "4108601": {
+    "Óleo Diesel": {
+     "n": 1,
+     "mw": 0.24
+    },
+    "Biogás-AGR": {
+     "n": 1,
+     "mw": 0.748
+    }
+   },
+   "4105508": {
+    "Óleo Diesel": {
+     "n": 1,
+     "mw": 0.728
+    }
+   },
+   "4126678": {
+    "Óleo Diesel": {
+     "n": 1,
+     "mw": 0.456
+    }
+   },
+   "4115606": {
+    "Biogás - RA": {
+     "n": 1,
+     "mw": 0.16
+    },
+    "Óleo Diesel": {
+     "n": 1,
+     "mw": 10.8
+    }
+   },
+   "4110953": {
+    "Biogás - RA": {
+     "n": 1,
+     "mw": 0.04
+    }
+   },
+   "4105300": {
+    "Biogás - RA": {
+     "n": 1,
+     "mw": 0.11
+    }
+   },
+   "4105805": {
+    "Óleo Diesel": {
+     "n": 2,
+     "mw": 3.32
+    }
+   },
+   "4125001": {
+    "Bagaço de Cana de Açúcar": {
+     "n": 1,
+     "mw": 3.6
+    }
+   },
+   "4128104": {
+    "Óleo Diesel": {
+     "n": 1,
+     "mw": 1.0
+    },
+    "Bagaço de Cana de Açúcar": {
+     "n": 1,
+     "mw": 15.0
+    }
+   },
+   "4101705": {
+    "Óleo Diesel": {
+     "n": 3,
+     "mw": 3.1790000000000003
+    }
+   },
+   "4106902": {
+    "Outros Energéticos de Petróleo": {
+     "n": 1,
+     "mw": 3.0
+    },
+    "Óleo Diesel": {
+     "n": 7,
+     "mw": 9.762
+    },
+    "Óleo Combustível": {
+     "n": 1,
+     "mw": 1.24
+    }
+   },
+   "4114609": {
+    "Biogás - RA": {
+     "n": 1,
+     "mw": 0.08
+    },
+    "Óleo Diesel": {
+     "n": 1,
+     "mw": 5.44
+    }
+   },
+   "4126702": {
+    "Biogás-AGR": {
+     "n": 1,
+     "mw": 10.026
+    }
+   },
+   "4117305": {
+    "Licor Negro": {
+     "n": 2,
+     "mw": 464.8
+    }
+   },
+   "4119905": {
+    "Óleo Diesel": {
+     "n": 2,
+     "mw": 0.584
+    },
+    "Lenha": {
+     "n": 1,
+     "mw": 2.752
+    }
+   },
+   "4128203": {
+    "Óleo Diesel": {
+     "n": 1,
+     "mw": 0.168
+    }
+   },
+   "4101507": {
+    "Óleo Diesel": {
+     "n": 1,
+     "mw": 0.365
+    }
+   },
+   "4103701": {
+    "Óleo Diesel": {
+     "n": 1,
+     "mw": 0.8
+    }
+   },
+   "4102406": {
+    "Óleo Diesel": {
+     "n": 1,
+     "mw": 0.8
+    }
+   },
+   "4104907": {
+    "Óleo Diesel": {
+     "n": 1,
+     "mw": 1.801
+    }
+   },
+   "4118501": {
+    "Óleo Diesel": {
+     "n": 1,
+     "mw": 3.624
+    }
+   },
+   "4107652": {
+    "Biogás - RU": {
+     "n": 1,
+     "mw": 9.982
+    }
+   },
+   "4119608": {
+    "Gás Natural": {
+     "n": 1,
+     "mw": 10.319
+    }
+   },
+   "4126306": {
+    "Lenha": {
+     "n": 1,
+     "mw": 3.2
+    }
+   },
+   "4117909": {
+    "Biogás - RA": {
+     "n": 1,
+     "mw": 0.78
+    }
+   },
+   "4117107": {
+    "Bagaço de Cana de Açúcar": {
+     "n": 1,
+     "mw": 10.4
+    }
+   },
+   "4105904": {
+    "Bagaço de Cana de Açúcar": {
+     "n": 1,
+     "mw": 85.0
+    }
+   }
+  },
+  "nao_associadas": [
+   {
+    "nome": "Miguel Forte",
+    "fonte": "Resíduos Florestais",
+    "municipio_declarado": "União da Vitória - PR"
+   },
+   {
+    "nome": "Usiban (Antiga Açúcar e Álcool Bandeirantes)",
+    "fonte": "Bagaço de Cana de Açúcar",
+    "municipio_declarado": "Bandeirantes - PR"
+   },
+   {
+    "nome": "JACAREZINHO 2",
+    "fonte": "Bagaço de Cana de Açúcar",
+    "municipio_declarado": "Jacarezinho - PR"
+   }
+  ]
+ },
+ "consumo_proprio": {
+  "cadastro": "ANEEL MMGD, geração distribuída",
+  "unidade": "kW",
+  "nota_pt": "Potência instalada das unidades de micro e minigeração. A energia é consumida na própria unidade, com crédito.",
+  "por_fonte": {
+   "Biogás - RA": {
+    "grupo": "Biogás",
+    "n": 93,
+    "kw": 12839.96
+   },
+   "Biogás - RU": {
+    "grupo": "Biogás",
+    "n": 5,
+    "kw": 2112.0
+   },
+   "Biogás - Floresta": {
+    "grupo": "Biogás",
+    "n": 3,
+    "kw": 5335.0
+   },
+   "Biogás-AGR": {
+    "grupo": "Biogás",
+    "n": 7,
+    "kw": 2847.1
+   }
+  },
+  "por_municipio": {
+   "4125704": {
+    "Biogás - RA": {
+     "n": 4,
+     "kw": 285.0
+    }
+   },
+   "4114609": {
+    "Biogás - RA": {
+     "n": 6,
+     "kw": 335.74
+    },
+    "Biogás - Floresta": {
+     "n": 1,
+     "kw": 260.0
+    }
+   },
+   "4117909": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 75.0
+    }
+   },
+   "4113734": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 64.8
+    }
+   },
+   "4121505": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 75.0
+    }
+   },
+   "4116901": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 500.0
+    }
+   },
+   "4104808": {
+    "Biogás - RA": {
+     "n": 3,
+     "kw": 675.0
+    }
+   },
+   "4119202": {
+    "Biogás - RU": {
+     "n": 1,
+     "kw": 59.2
+    }
+   },
+   "4103024": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 75.0
+    }
+   },
+   "4115002": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 288.0
+    }
+   },
+   "4104907": {
+    "Biogás - RA": {
+     "n": 3,
+     "kw": 243.0
+    },
+    "Biogás-AGR": {
+     "n": 3,
+     "kw": 1368.0
+    }
+   },
+   "4107538": {
+    "Biogás - Floresta": {
+     "n": 1,
+     "kw": 75.0
+    },
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 75.0
+    }
+   },
+   "4111308": {
+    "Biogás-AGR": {
+     "n": 1,
+     "kw": 750.0
+    }
+   },
+   "4108205": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 75.0
+    }
+   },
+   "4123709": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 235.0
+    }
+   },
+   "4101606": {
+    "Biogás - RA": {
+     "n": 3,
+     "kw": 370.56
+    }
+   },
+   "4127700": {
+    "Biogás - RA": {
+     "n": 15,
+     "kw": 1075.75
+    },
+    "Biogás - RU": {
+     "n": 1,
+     "kw": 500.0
+    }
+   },
+   "4108304": {
+    "Biogás - RU": {
+     "n": 1,
+     "kw": 32.0
+    }
+   },
+   "4117453": {
+    "Biogás - RA": {
+     "n": 2,
+     "kw": 115.0
+    },
+    "Biogás - RU": {
+     "n": 1,
+     "kw": 1000.0
+    }
+   },
+   "4107553": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 74.12
+    }
+   },
+   "4117222": {
+    "Biogás - RA": {
+     "n": 3,
+     "kw": 224.12
+    }
+   },
+   "4125209": {
+    "Biogás - RA": {
+     "n": 2,
+     "kw": 148.0
+    }
+   },
+   "4115358": {
+    "Biogás - RA": {
+     "n": 2,
+     "kw": 150.0
+    }
+   },
+   "4123501": {
+    "Biogás - RA": {
+     "n": 9,
+     "kw": 668.3
+    }
+   },
+   "4123808": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 57.0
+    }
+   },
+   "4107207": {
+    "Biogás - RA": {
+     "n": 2,
+     "kw": 150.0
+    }
+   },
+   "4105003": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 75.0
+    }
+   },
+   "4118451": {
+    "Biogás - RA": {
+     "n": 4,
+     "kw": 299.57
+    }
+   },
+   "4102000": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 75.0
+    }
+   },
+   "4119657": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 75.0
+    }
+   },
+   "4107405": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 75.0
+    }
+   },
+   "4116059": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 75.0
+    }
+   },
+   "4110953": {
+    "Biogás - RA": {
+     "n": 2,
+     "kw": 150.0
+    }
+   },
+   "4112751": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 1000.0
+    }
+   },
+   "4103107": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 1000.0
+    }
+   },
+   "4105706": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 192.0
+    }
+   },
+   "4106902": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 1770.0
+    }
+   },
+   "4120408": {
+    "Biogás-AGR": {
+     "n": 1,
+     "kw": 422.1
+    }
+   },
+   "4114005": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 154.0
+    }
+   },
+   "4119400": {
+    "Biogás-AGR": {
+     "n": 1,
+     "kw": 233.0
+    }
+   },
+   "4119905": {
+    "Biogás - RU": {
+     "n": 1,
+     "kw": 520.8
+    }
+   },
+   "4115853": {
+    "Biogás - RA": {
+     "n": 2,
+     "kw": 150.0
+    }
+   },
+   "4109658": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 75.0
+    }
+   },
+   "4114401": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 75.0
+    }
+   },
+   "4108403": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 75.0
+    }
+   },
+   "4125753": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 75.0
+    }
+   },
+   "4107801": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 75.0
+    }
+   },
+   "4122800": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 1040.0
+    }
+   },
+   "4127882": {
+    "Biogás - Floresta": {
+     "n": 1,
+     "kw": 5000.0
+    }
+   },
+   "4123006": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 75.0
+    }
+   },
+   "4103479": {
+    "Biogás-AGR": {
+     "n": 1,
+     "kw": 74.0
+    }
+   },
+   "4103453": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 75.0
+    }
+   },
+   "4128559": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 75.0
+    }
+   },
+   "4106308": {
+    "Biogás - RA": {
+     "n": 1,
+     "kw": 75.0
+    }
+   }
+  }
+ },
+ "notices_pt": [
+  "Os dois cadastros da ANEEL são separados e não se somam: um é geração centralizada em MW, o outro é geração distribuída em kW.",
+  "Potência instalada não é energia gerada. Energia se mede em MWh e não está neste painel.",
+  "Biodigestor que não gera eletricidade não aparece em nenhum dos dois cadastros. Gás queimado para calor ou purificado para biometano veicular fica fora deste retrato."
+ ]
+}

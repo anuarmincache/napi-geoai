@@ -451,7 +451,8 @@ st.info(
     "Todas as áreas ficam no menu lateral (☰ em telas estreitas): "
     "**Ficha do município**, **Explorar o mapa**, **Solar e geração "
     "distribuída** (Energia, MMGD), **Usinas e geração centralizada** "
-    "(Energia, SIGA), **Calculadoras**, **Agricultura e pecuária**, "
+    "(Energia, SIGA), **Termelétricas por combustível**, "
+    "**Calculadoras**, **Agricultura e pecuária**, "
     "**Cobertura da terra** (Meio Ambiente), **Fontes e qualidade** e "
     "**Sobre o projeto**."
 )
