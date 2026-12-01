@@ -5,6 +5,7 @@ from __future__ import annotations
 import streamlit as st
 
 from _bootstrap import (
+    NOME_PUBLICO,
     configure_page,
     page_header,
     page_link,
@@ -17,7 +18,7 @@ sidebar_brand()
 
 page_header(
     "Sobre o projeto",
-    "O que é o NAPI GeoAI, quem faz e como a plataforma é construída.",
+    f"O que é o {NOME_PUBLICO}, quem faz e como a plataforma é construída.",
     art_kind="docs",
     eyebrow="Transparência",
     banner="banner-sobre.webp",
@@ -33,7 +34,7 @@ st.markdown(
     """
 ### O que é
 
-O **NAPI GeoAI** reúne dados públicos que normalmente ficam espalhados em
+O **Napi EZC GeoAI** reúne dados públicos que normalmente ficam espalhados em
 vários órgãos e os apresenta por município: território, população, energia,
 agropecuária e cobertura da terra. A ideia é ajudar pesquisadores,
 empreendedores, cooperativas e gestores públicos a conhecer o território do

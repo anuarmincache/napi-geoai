@@ -35,6 +35,7 @@ from ui.theme import CUSTOM_CSS  # noqa: E402
 #: Versão pública da plataforma. A data acompanha a rodada de trabalho, não a
 #: data de coleta de cada fonte, que fica em Fontes e qualidade.
 VERSAO_PUBLICA = "beta · novembro de 2026"
+NOME_PUBLICO = "Napi EZC GeoAI"
 REPOSITORIO_URL = "https://github.com/anuarmincache/napi-geoai"
 
 LOGO_PATH = REPO_ROOT / "assets" / "napi-ezc-logo.png"
@@ -110,7 +111,7 @@ def page_header(
     lead: str | None = None,
     *,
     art_kind: str = "map",
-    eyebrow: str = "NAPI GeoAI",
+    eyebrow: str = NOME_PUBLICO,
     banner: str | None = None,
     banner_alt: str = "",
     banner_pos: str = "center right",
@@ -161,7 +162,7 @@ def page_header(
 
 def configure_page(title: str, *, icon: str = "🌱") -> None:
     st.set_page_config(
-        page_title=f"NAPI GeoAI — {title}",
+        page_title=f"{NOME_PUBLICO} — {title}",
         page_icon=icon,
         layout="wide",
         initial_sidebar_state="auto",
@@ -279,7 +280,8 @@ def render_footer() -> None:
 <div class="napi-footer" role="contentinfo">
   {logo_html}
   <div class="who">
-    <strong>NAPI GeoAI</strong> é uma iniciativa do NAPI Energia Zero-Carbono.
+    <strong>{NOME_PUBLICO}</strong> é uma iniciativa do NAPI Energia
+    Zero-Carbono.
     Dados oficiais (IBGE, ANEEL, MapBiomas) em retratos datados, com fonte
     e data em cada número. Os indicadores apoiam a
     investigação e não substituem estudos de viabilidade técnica, ambiental

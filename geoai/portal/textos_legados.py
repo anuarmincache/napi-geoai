@@ -87,6 +87,15 @@ SUBSTITUICOES: tuple[tuple[str, str], ...] = (
         "Potência instalada (kW e MW) não é energia gerada (MWh).",
     ),
     (
+        # Nome de campo interno vazando para a tela do visitante.
+        "sem_empreendimento",
+        "{n} empreendimentos da ANEEL não puderam ser associados a um "
+        "município, porque a coordenada do cadastro está ausente, é "
+        "inválida ou cai fora da malha do Paraná. Município marcado como "
+        "sem usina significa nenhuma usina georreferenciada e vinculada "
+        "ao polígono, não ausência comprovada.",
+    ),
+    (
         "join QGIS",
         "{n} usinas da fase não têm município associado, porque a "
         "coordenada do cadastro está ausente, é inválida ou cai fora da malha "
