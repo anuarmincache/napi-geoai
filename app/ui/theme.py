@@ -264,6 +264,56 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
 
 .napi-meta { font-size: 0.92rem; color: var(--ezc-muted); line-height: 1.45; }
 
+/* ---------- Barras de comparação ----------
+   Duas cores conferidas no validador de paleta: separação para daltonismo
+   e contraste contra o fundo claro passam nos dois sentidos. O valor é
+   sempre escrito ao lado, porque a razão entre dois municípios chega a mil
+   vezes e uma barra minúscula sozinha não informa nada. */
+.napi-barras { margin: 0.2rem 0 0.4rem 0; }
+.napi-barras .linha {
+  display: grid;
+  grid-template-columns: minmax(7rem, 11rem) 1fr auto;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 2px;
+}
+.napi-barras .nome {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ezc-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.napi-barras .trilho {
+  background: rgba(47, 74, 51, 0.07);
+  border-radius: 4px;
+  height: 1.35rem;
+  overflow: hidden;
+}
+.napi-barras .preenche {
+  height: 100%;
+  min-width: 3px;
+  border-radius: 0 4px 4px 0;
+}
+.napi-barras .valor {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ezc-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.napi-barras .titulo {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ezc-muted);
+  margin: 0.6rem 0 0.25rem 0;
+}
+@media (max-width: 640px) {
+  .napi-barras .linha { grid-template-columns: 1fr auto; }
+  .napi-barras .trilho { grid-column: 1 / -1; }
+}
+
 /* ---------- Rodapé institucional ---------- */
 .napi-footer {
   margin-top: 2.6rem; padding: 1.3rem 1.5rem; border-radius: 18px;

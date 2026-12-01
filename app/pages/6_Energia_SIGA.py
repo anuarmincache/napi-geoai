@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from html import escape as _escapa
 
 import pandas as pd
 import streamlit as st
@@ -25,7 +26,6 @@ from geoai.portal.energy_panel import (
 )
 from geoai.portal.formatos import data_br, rotulo_tecnologia
 from geoai.portal.textos_legados import atualizar
-from geoai.presentation import AudienceLevel
 
 from _bootstrap import (
     br_num,
@@ -73,20 +73,6 @@ if not energy.available:
     render_footer()
     st.stop()
 
-level = st.radio(
-    "Nível didático",
-    options=[
-        AudienceLevel.BASIC,
-        AudienceLevel.INTERMEDIATE,
-        AudienceLevel.TECHNICAL,
-    ],
-    format_func={
-        AudienceLevel.BASIC: "Básico",
-        AudienceLevel.INTERMEDIATE: "Intermediário",
-        AudienceLevel.TECHNICAL: "Técnico",
-    }.__getitem__,
-    horizontal=True,
-)
 tipos = sorted(
     {
         t
@@ -118,28 +104,13 @@ tipo_filter = None if tipo == "(todas)" else tipo
 scope = energy_scope_totals(energy, tipo=tipo_filter)
 n_un = int(scope["n_empreendimentos_nao_associados"])
 
-if level is AudienceLevel.BASIC:
-    st.info(
-        "O mapa mostra a potência das usinas em operação em cada município, "
-        "segundo a ANEEL. Cinza claro significa que nenhuma usina com "
-        "localização conhecida foi associada ao município. Isso não prova que "
-        f"não exista usina ali: {n_un} usina(s) não puderam ser localizadas "
-        "em um município."
-    )
-elif level is AudienceLevel.INTERMEDIATE:
-    st.info(
-        "Potência fiscalizada, potência outorgada e energia gerada são "
-        f"coisas diferentes. Fase considerada: {PHASE_OPERACAO}. Cada usina "
-        "é associada ao município pelas coordenadas, com conferência por dois "
-        "métodos independentes. O filtro de tecnologia vale para indicadores, "
-        "lista e mapa."
-    )
-else:
-    st.info(
-        "Artefatos: `siga_pr_energy_panel.json`, proveniência/qualidade, "
-        "`siga_pr_qgis_join_report.json` (assignments). "
-        "MMGD: pipeline derivado separado — não misturar com SIGA."
-    )
+st.info(
+    "O mapa mostra a potência das usinas em operação em cada município, "
+    "segundo a ANEEL. Cinza claro significa que nenhuma usina com "
+    "localização conhecida foi associada ao município. Isso não prova que "
+    f"não exista usina ali: {n_un} usina(s) não puderam ser localizadas "
+    "em um município."
+)
 
 if tipo_filter:
     st.info(
@@ -318,8 +289,6 @@ if row:
             f"{row['display_ausente']} registro(s) sem potência "
             "fiscalizada válida neste escopo."
         )
-    if level == AudienceLevel.TECHNICAL:
-        st.caption(f"Escopo métrica: `{row.get('metric_scope')}`")
     if int(row["display_n"]) == 0:
         st.caption(
             "Nenhuma usina associada a este município no escopo. "
@@ -357,6 +326,54 @@ with st.expander("Fonte e metodologia", expanded=True):
     for line in energy_attribution_lines(energy):
         st.markdown(f'<p class="napi-meta">{line}</p>', unsafe_allow_html=True)
 
+# Duas cores conferidas no validador de paleta: separação para daltonismo e
+# contraste contra o fundo claro passam nos dois sentidos. O verde é o mesmo
+# --ezc-moss do tema.
+COR_A = "#5b8a3a"
+COR_B = "#6a4ce2"
+
+
+def _barras_comparacao(
+    titulo: str,
+    itens: list[tuple[str, object, str]],
+    *,
+    sufixo: str,
+    casas: int,
+) -> str:
+    """Barras lado a lado, uma cor por município, com o número ao lado.
+
+    A razão entre dois municípios chega a mil vezes neste painel, então uma
+    barra sozinha não informa: o valor vai escrito em todas elas, e a menor
+    recebe uma largura mínima para não sumir.
+    """
+
+    valores = [float(v) for _, v, _ in itens if isinstance(v, (int, float))]
+    maior = max(valores) if valores else 0.0
+    linhas = []
+    for nome, valor, cor in itens:
+        if isinstance(valor, (int, float)):
+            largura = (float(valor) / maior * 100) if maior > 0 else 0.0
+            texto = f"{br_num(valor, casas)}{sufixo}"
+        else:
+            largura = 0.0
+            texto = "não informada"
+        linhas.append(
+            '<div class="linha">'
+            f'<div class="nome" title="{_escapa(nome)}">'
+            f"{_escapa(nome)}</div>"
+            '<div class="trilho">'
+            f'<div class="preenche" style="width:{largura:.2f}%;'
+            f'background:{cor};"></div></div>'
+            f'<div class="valor">{_escapa(texto)}</div>'
+            "</div>"
+        )
+    return (
+        f'<div class="napi-barras"><div class="titulo">{_escapa(titulo)}</div>'
+        + "".join(linhas)
+        + "</div>"
+    )
+
+
 st.subheader("Comparação municipal (capacidade fiscalizada no escopo)")
 if st.session_state.energy_code and st.session_state.energy_code in code_to_label:
     preferred = code_to_label[st.session_state.energy_code]
@@ -388,21 +405,41 @@ cmp = compare_municipal_energy(
 if not cmp.get("ok"):
     st.warning(cmp.get("message"))
 else:
-    x, y = st.columns(2)
-    with x:
-        st.markdown(f"**{cmp['a']['NM_MUN']}** (`{cmp['a']['CD_MUN']}`)")
-        st.write(
-            f"Fiscalizada: **{_format_mw(cmp['a']['display_mw'])}** · "
-            f"Outorgada: **{_format_mw(cmp['a'].get('display_outorgada_mw'))}** · "
-            f"n={cmp['a']['display_n']} · {cmp['a']['status_dados']}"
+    st.markdown(
+        _barras_comparacao(
+            "Potência fiscalizada (MW)",
+            [
+                (cmp["a"]["NM_MUN"], cmp["a"].get("display_mw"), COR_A),
+                (cmp["b"]["NM_MUN"], cmp["b"].get("display_mw"), COR_B),
+            ],
+            sufixo=" MW",
+            casas=1,
         )
-    with y:
-        st.markdown(f"**{cmp['b']['NM_MUN']}** (`{cmp['b']['CD_MUN']}`)")
-        st.write(
-            f"Fiscalizada: **{_format_mw(cmp['b']['display_mw'])}** · "
-            f"Outorgada: **{_format_mw(cmp['b'].get('display_outorgada_mw'))}** · "
-            f"n={cmp['b']['display_n']} · {cmp['b']['status_dados']}"
+        + _barras_comparacao(
+            "Potência outorgada (MW)",
+            [
+                (cmp["a"]["NM_MUN"], cmp["a"].get("display_outorgada_mw"), COR_A),
+                (cmp["b"]["NM_MUN"], cmp["b"].get("display_outorgada_mw"), COR_B),
+            ],
+            sufixo=" MW",
+            casas=1,
         )
+        + _barras_comparacao(
+            "Usinas associadas",
+            [
+                (cmp["a"]["NM_MUN"], cmp["a"].get("display_n"), COR_A),
+                (cmp["b"]["NM_MUN"], cmp["b"].get("display_n"), COR_B),
+            ],
+            sufixo="",
+            casas=0,
+        ),
+        unsafe_allow_html=True,
+    )
+    st.caption(
+        "Cada barra é proporcional ao maior valor da sua linha. Quando a "
+        "diferença é muito grande, a barra menor aparece como um traço fino, "
+        "e por isso o número vem escrito ao lado."
+    )
     st.write(
         "Diferença do primeiro para o segundo: "
         f"**{br_num(cmp['delta_fiscalizada_mw_a_minus_b'], 1)} MW** e "
