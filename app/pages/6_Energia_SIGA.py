@@ -264,10 +264,6 @@ if st.session_state.energy_city in label_to_code:
 left, right = st.columns([2.2, 1], gap="medium")
 with right:
     st.markdown("#### Buscar município")
-    st.caption(
-        f"Os **{EXPECTED_PR_MUNICIPALITY_COUNT}** municípios do Paraná "
-        "podem ser escolhidos. O ranking abaixo só destaca os 20 maiores."
-    )
     st.text_input(
         "Nome ou código IBGE",
         key="energy_query",

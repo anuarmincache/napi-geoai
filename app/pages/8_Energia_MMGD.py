@@ -286,10 +286,7 @@ if st.session_state.mmgd_city in label_to_code:
 left, right = st.columns([2.2, 1], gap="medium")
 with right:
     st.markdown("#### Buscar município")
-    st.caption(
-        f"Os **{EXPECTED_PR_MUNICIPALITY_COUNT}** municípios do Paraná. "
-        "O ranking é descritivo (potência/quantidade), não de investimento."
-    )
+    st.caption("O ranking é descritivo (potência e quantidade), não de investimento.")
     st.text_input(
         "Nome ou código IBGE",
         key="mmgd_query",
