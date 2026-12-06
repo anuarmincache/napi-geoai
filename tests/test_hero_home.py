@@ -43,8 +43,8 @@ def test_titulo_do_topo_continua_sendo_texto() -> None:
     html = "\n".join(
         m.value for m in at.markdown if isinstance(getattr(m, "value", None), str)
     )
-    assert "<h1>Napi EZC GeoAI:" in html
-    assert "energia sustentável" in html
+    assert "<h1>Napi EZC:" in html
+    assert "EnergIA sustentável" in html
     assert "Território, população, energia, lavouras" in html
     assert 'class="scene"' in html
     assert "data:image/webp;base64," in html

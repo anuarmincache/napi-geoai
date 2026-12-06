@@ -34,7 +34,7 @@ st.markdown(
     """
 ### O que é
 
-O **Napi EZC GeoAI** reúne dados públicos que normalmente ficam espalhados em
+O **Napi EZC** reúne dados públicos que normalmente ficam espalhados em
 vários órgãos e os apresenta por município: território, população, energia,
 agropecuária e cobertura da terra. A ideia é ajudar pesquisadores,
 empreendedores, cooperativas e gestores públicos a conhecer o território do

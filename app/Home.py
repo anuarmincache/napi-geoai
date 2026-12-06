@@ -1,4 +1,4 @@
-"""Entrada Streamlit — Portal Napi EZC GeoAI."""
+"""Entrada Streamlit — Portal Napi EZC."""
 
 from __future__ import annotations
 
@@ -80,7 +80,7 @@ st.markdown(
 <div class="napi-hero-xl" role="banner">
   <div class="copy">
     <p class="eyebrow">NAPI Energia Zero-Carbono · Paraná</p>
-    <h1>{NOME_PUBLICO}: <em>energia sustentável</em>, território e
+    <h1>{NOME_PUBLICO}: <em>EnergIA sustentável</em>, território e
     oportunidades no Paraná</h1>
     <p class="lead">
       Território, população, energia, lavouras e cobertura da terra dos 399

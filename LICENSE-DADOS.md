@@ -35,7 +35,7 @@ data de coleta, a licença da fonte e a impressão digital SHA-256 do conteúdo.
 
 ## Como citar
 
-> MINCACHE, A. J. *Napi EZC GeoAI: plataforma de inteligência territorial e
+> MINCACHE, A. J. *Napi EZC: plataforma de inteligência territorial e
 > energética do Paraná*. Universidade Estadual de Maringá, no contexto do NAPI
 > Energia Zero-Carbono, 2026. Disponível em:
 > https://github.com/anuarmincache/napi-geoai

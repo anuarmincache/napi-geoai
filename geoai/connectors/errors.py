@@ -4,7 +4,7 @@ from __future__ import annotations
 
 
 class ConnectorError(Exception):
-    """Erro base dos conectores Napi EZC GeoAI."""
+    """Erro base dos conectores Napi EZC."""
 
 
 class NetworkConnectorError(ConnectorError):

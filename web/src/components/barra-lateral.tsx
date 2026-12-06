@@ -91,7 +91,7 @@ function Cabecalho() {
       <MarcaNapi className="h-10 w-10 shrink-0" />
       <div>
         <p className="font-display text-lg leading-none font-bold">
-          Napi EZC Geo<span className="text-lime">AI</span>
+          Napi <span className="text-lime">EZC</span>
         </p>
         <p className="mt-1 text-[11px] leading-tight text-white/55">
           Energia Zero-Carbono · Paraná

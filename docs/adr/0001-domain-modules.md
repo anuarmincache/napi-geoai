@@ -7,7 +7,7 @@
 ## Contexto
 
 Os MVPs 01–05 entregaram pacote Python, conectores/contratos, limite PR,
-PostGIS local (:5433) e operações (doctor/backup/restore). O Napi EZC GeoAI
+PostGIS local (:5433) e operações (doctor/backup/restore). O Napi EZC
 precisa crescer para energia, meio ambiente, agricultura e empreendedorismo
 sustentável **sem** duplicar banco, conectores ou infraestrutura.
 

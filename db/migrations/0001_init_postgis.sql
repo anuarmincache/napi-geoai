@@ -1,4 +1,4 @@
--- Napi EZC GeoAI — migração inicial PostGIS (MVP 04)
+-- Napi EZC — migração inicial PostGIS (MVP 04)
 -- Portátil: PostGIS pode estar em schema "public" (imagem Docker) ou
 -- "extensions" (instalação limpa / alinhamento Supabase). Não hardcode
 -- o tipo geometry com schema fixo — resolve-se no schema real da extensão.

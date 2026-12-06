@@ -1,4 +1,4 @@
-"""Pacote científico do Napi EZC GeoAI.
+"""Pacote científico do Napi EZC.
 
 Expõe metadados do pacote e submódulos de conectores/limites territoriais.
 Interfaces web e orquestração pesada ficam fora desta fase.
