@@ -112,40 +112,19 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
   border-left: 1px solid rgba(252,200,23,0.45);
 }
 
-/* ---------- Hero da Home ---------- */
-.napi-hero-xl {
-  position: relative; display: grid; grid-template-columns: 1.05fr 1fr;
-  align-items: stretch; border-radius: 24px; color: #f4f8ef; overflow: hidden;
-  margin-bottom: 1.2rem; min-height: 380px;
-  background:
-    radial-gradient(640px 320px at 78% 8%, rgba(252, 200, 23, 0.20), transparent 62%),
-    linear-gradient(125deg, #24402b 0%, #2f4a33 40%, #456b38 100%);
+/* ---------- Capa da Home ---------- */
+.napi-capa {
+  border-radius: 24px; overflow: hidden; margin-bottom: 1.2rem;
   box-shadow: 0 22px 46px -28px rgba(31, 60, 36, 0.9);
 }
-.napi-hero-xl .copy { padding: 2.5rem 1rem 2.3rem 2.5rem; z-index: 2; }
-.napi-hero-xl .scene {
-  position: relative; min-height: 260px;
-  background-repeat: no-repeat; background-position: 70% bottom;
-  background-size: cover;
-}
-.napi-hero-xl .eyebrow {
-  font-family: "Montserrat", sans-serif; font-size: 0.76rem; font-weight: 700;
-  letter-spacing: 0.16em; text-transform: uppercase; color: var(--ezc-sun);
-  margin: 0 0 0.8rem 0;
-}
-.napi-hero-xl h1 {
-  color: #ffffff; font-size: clamp(1.9rem, 3.3vw, 2.9rem); font-weight: 800;
-  line-height: 1.08; margin: 0 0 1rem 0; padding: 0; letter-spacing: -0.025em;
-}
-.napi-hero-xl h1 em { font-style: normal; color: var(--ezc-sun); }
-.napi-hero-xl p.lead {
-  color: #dfead6; font-size: 1.12rem; line-height: 1.55; margin: 0;
-  max-width: 34rem;
-}
-.napi-hero-xl .pill {
-  display: inline-block; margin-top: 1.2rem; padding: 0.32rem 0.85rem;
-  border-radius: 999px; font-size: 0.82rem; font-weight: 600; color: #eaf3e2;
-  background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.24);
+.napi-capa img { display: block; width: 100%; height: auto; }
+/* Texto que existe para leitor de tela e para a busca, não para a vista.
+   Não usa display:none nem visibility:hidden, porque esses dois também
+   escondem do leitor de tela, que é justamente quem precisa do texto. */
+.napi-fora-da-vista {
+  position: absolute !important; width: 1px; height: 1px; padding: 0;
+  margin: -1px; overflow: hidden; border: 0; white-space: nowrap;
+  clip: rect(0, 0, 0, 0); clip-path: inset(50%);
 }
 
 /* herói antigo (páginas que ainda o usam) */
@@ -322,6 +301,23 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
   color: var(--ezc-muted); font-size: 0.88rem; line-height: 1.5;
 }
 .napi-footer img.logo { height: 62px; width: auto; border-radius: 10px; }
+
+/* Faixa das instituições. No corpo da página os três ficam lado a lado e
+   alinhados pela altura. Na barra lateral não cabem em linha, então empilham
+   e passam a ser alinhados pela largura, que é o que mantém o peso parecido
+   entre marcas de proporções bem diferentes. */
+.napi-apoio {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 1.1rem 2rem; margin: 0.4rem 0 0.2rem 0;
+}
+.napi-apoio img { height: 58px; width: auto; }
+section[data-testid="stSidebar"] .napi-apoio {
+  flex-direction: column; align-items: center; gap: 1.1rem;
+  margin: 1.4rem 0 0.6rem 0;
+}
+section[data-testid="stSidebar"] .napi-apoio img {
+  height: auto; width: 100%; max-width: 138px;
+}
 .napi-footer .who { flex: 1 1 22rem; }
 .napi-footer .who strong { color: var(--ezc-forest); }
 .napi-footer .inst {
@@ -368,9 +364,7 @@ section[data-testid="stSidebar"] .napi-side-group {
 }
 
 @media (max-width: 900px) {
-  .napi-hero-xl { grid-template-columns: 1fr; min-height: 0; }
-  .napi-hero-xl .copy { padding: 1.7rem 1.3rem 1.2rem 1.3rem; }
-  .napi-hero-xl .scene { min-height: 190px; }
+  .napi-capa { border-radius: 16px; }
   .napi-card { min-height: 0; }
   .ezc-header { padding: 1.2rem 1.2rem; }
   .ezc-header img.art { display: none; }

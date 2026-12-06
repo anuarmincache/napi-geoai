@@ -22,7 +22,6 @@ from _bootstrap import (
     cached_municipality_layer,
     cached_population_panel,
     configure_page,
-    hero_image_data_uri,
     page_link,
     render_footer,
     render_html_map,
@@ -70,31 +69,24 @@ mmgd = cached_mmgd_panel()
 agro = cached_agro_panel()
 landcover = cached_landcover_panel()
 
-# ---------------------------------------------------------------- Hero
-# Se a imagem faltar, o desenho vetorial original entra no lugar, para a
-# página não abrir com um bloco vazio no topo.
-_hero_fundo = hero_image_data_uri() or art.data_uri(art.hero_landscape())
+# ---------------------------------------------------------------- Capa
+# A arte da capa traz o nome e a chamada desenhados dentro do arquivo. O mesmo
+# texto fica na página, fora da vista: leitor de tela e busca não leem palavra
+# desenhada em imagem, e quem enxerga já lê a frase na arte. A imagem entra sem
+# descrição justamente por isso, senão o leitor de tela diria tudo duas vezes.
+# Se o arquivo faltar, o texto aparece e a página não abre vazia.
+_capa = asset_data_uri("capa-energia.webp")
+_fora = "napi-fora-da-vista" if _capa else ""
+_arte = f'<img alt="" src="{_capa}"/>' if _capa else ""
 
 st.markdown(
     f"""
-<div class="napi-hero-xl" role="banner">
-  <div class="copy">
-    <p class="eyebrow">NAPI Energia Zero-Carbono · Paraná</p>
-    <h1>{NOME_PUBLICO}: <em>EnergIA sustentável</em>, território e
-    oportunidades no Paraná</h1>
-    <p class="lead">
-      Território, população, energia, lavouras e cobertura da terra dos 399
-      municípios, reunidos em um só lugar. Explore, compare e descubra quais
-      regiões merecem um estudo mais profundo, com a fonte e o limite de cada
-      número sempre à vista.
-    </p>
-    <span class="pill">Versão {VERSAO_PUBLICA} · dados oficiais em retratos
-    datados, não tempo real</span>
-  </div>
-  <div class="scene" role="img"
-       aria-label="Ilustração do Paraná com usinas eólicas, painéis solares e
-       lavouras, sob um sol nascente"
-       style="background-image:url('{_hero_fundo}')"></div>
+<div class="napi-capa" role="banner">
+  <h1 class="{_fora}">{NOME_PUBLICO} · EnergIA: plataforma de inteligência
+  para a transição energética</h1>
+  <p class="{_fora}">Dados, ciência e inteligência para orientar escolhas
+  energéticas sustentáveis.</p>
+  {_arte}
 </div>
 """,
     unsafe_allow_html=True,
