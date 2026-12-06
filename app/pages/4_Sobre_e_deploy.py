@@ -7,6 +7,7 @@ import streamlit as st
 from _bootstrap import (
     NOME_PUBLICO,
     configure_page,
+    institutional_logos_html,
     page_header,
     page_link,
     render_footer,
@@ -73,6 +74,11 @@ with c2.container(border=True):
     )
     page_link("pages/1_Dominios.py", "Domínios e roteiro", "🧩")
     page_link("pages/2_Mapa_Parana.py", "Mapa do Paraná", "🗺️")
+
+_apoio = institutional_logos_html()
+if _apoio:
+    st.markdown("##### Apoio institucional")
+    st.markdown(_apoio, unsafe_allow_html=True)
 
 with st.expander("Detalhes técnicos: arquitetura e publicação"):
     st.markdown(

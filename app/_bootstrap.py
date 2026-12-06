@@ -92,8 +92,18 @@ def barras_html(
 REPOSITORIO_URL = "https://github.com/anuarmincache/napi-geoai"
 
 LOGO_PATH = REPO_ROOT / "assets" / "energia-logo.webp"
-HERO_PATH = REPO_ROOT / "assets" / "hero-parana.webp"
 INSTITUTIONS = ("Universidade Estadual de Maringá (UEM)", "Fundação Araucária")
+# Logotipos das instituições, na ordem em que aparecem. O arquivo da Fundação
+# Araucária veio na versão para fundo escuro (traço branco); o asset guardado
+# aqui é a versão escura do mesmo desenho, porque o fundo do portal é claro.
+LOGOS_INSTITUCIONAIS: tuple[tuple[str, str], ...] = (
+    ("logo-fundacao-araucaria.png", "Fundação Araucária"),
+    (
+        "logo-seti-parana.png",
+        "Secretaria da Ciência, Tecnologia e Ensino Superior do Paraná",
+    ),
+    ("logo-uem.png", "Universidade Estadual de Maringá"),
+)
 _MAP_HTML_CACHE = Path(tempfile.gettempdir()) / "napi_geoai_streamlit_maps"
 
 def br_num(value: object, digits: int = 0, *, missing: str = "n/d") -> str:
@@ -126,7 +136,7 @@ def logo_data_uri() -> str | None:
     return "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
 
 
-@lru_cache(maxsize=8)
+@lru_cache(maxsize=16)
 def asset_data_uri(nome: str) -> str | None:
     """Imagem de ``assets/`` embutida na página, ou ``None`` se faltar.
 
@@ -141,22 +151,6 @@ def asset_data_uri(nome: str) -> str | None:
         return None
     tipo = "webp" if caminho.suffix == ".webp" else caminho.suffix.lstrip(".")
     return f"data:image/{tipo};base64," + base64.b64encode(raw).decode("ascii")
-
-
-@lru_cache(maxsize=1)
-def hero_image_data_uri() -> str | None:
-    """Ilustração do topo da página inicial, cedida pelo projeto.
-
-    A imagem traz só a paisagem. O título e o texto ao lado continuam sendo
-    texto de verdade na página, para serem lidos por leitor de tela, achados
-    pela busca e reorganizados no celular, o que não acontece quando a frase
-    está desenhada dentro do arquivo.
-    """
-    try:
-        raw = HERO_PATH.read_bytes()
-    except OSError:
-        return None
-    return "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
 
 
 def page_header(
@@ -272,6 +266,24 @@ NAV_GROUPS: tuple[tuple[str, tuple[tuple[str, str, str], ...]], ...] = (
 )
 
 
+def institutional_logos_html() -> str:
+    """Faixa com os logotipos das instituições, ou vazio se faltar arquivo.
+
+    Sai como HTML em vez de ``st.image`` porque os três precisam ficar na
+    mesma linha e alinhados pela altura, o que as colunas do Streamlit não
+    garantem quando a largura da tela muda.
+    """
+
+    pecas = []
+    for arquivo, nome in LOGOS_INSTITUCIONAIS:
+        uri = asset_data_uri(arquivo)
+        if uri:
+            pecas.append(f'<img src="{uri}" alt="{nome}" title="{nome}"/>')
+    if not pecas:
+        return ""
+    return '<div class="napi-apoio">' + "".join(pecas) + "</div>"
+
+
 def page_link(path: str, label: str, icon: str | None = None, **kwargs) -> None:
     """``st.page_link`` tolerante: fora do app multipágina vira texto."""
 
@@ -319,6 +331,9 @@ def sidebar_brand() -> None:
             f"alguém de fora do projeto. Se encontrar divergência, abra uma "
             f"questão em [{REPOSITORIO_URL.split('//')[1]}]({REPOSITORIO_URL})."
         )
+    apoio = institutional_logos_html()
+    if apoio:
+        sb.markdown(apoio, unsafe_allow_html=True)
 
 
 def render_footer() -> None:

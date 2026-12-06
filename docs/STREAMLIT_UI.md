@@ -90,6 +90,15 @@ Smoke CI: `tests/test_streamlit_app.py` + `tests/test_cloud_ready.py`.
   arte original na faixa do ícone e da palavra. O subtítulo ficou de fora
   porque some em tamanho de logotipo. Fundo verde-escuro próprio, por isso
   entra com canto arredondado na barra lateral e no rodapé.
+- `assets/capa-energia.webp`: arte da capa da Home, cedida pelo projeto. Traz
+  o nome e a chamada desenhados dentro do arquivo, então o mesmo texto fica na
+  página na classe `.napi-fora-da-vista`, para leitor de tela e busca, e a
+  imagem entra com `alt=""` para o leitor não repetir a frase.
+- `assets/logo-fundacao-araucaria.png`, `assets/logo-seti-parana.png` e
+  `assets/logo-uem.png`: logotipos das instituições, na faixa `.napi-apoio` do
+  fim da barra lateral e da página Sobre. O arquivo da Fundação Araucária veio
+  na versão para fundo escuro (traço branco sobre transparente), invisível no
+  branco do portal; o asset é o mesmo desenho com o traço na tinta escura.
 - `app/ui/theme.py`: folha de estilo. Paleta tirada do logotipo: verde-floresta
   `#2f4a33`, verde `#455b40`, verde-folha `#73a535`, amarelo-sol `#fcc817`.
   Títulos em Montserrat, texto em Source Sans 3.
