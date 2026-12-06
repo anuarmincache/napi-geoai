@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="assets/napi-ezc-logo.png" alt="NAPI Energia Zero-Carbono" width="360"/>
+<img src="assets/energia-logo.webp" alt="EnergIA" width="360"/>
 
 ![Napi EZC: inteligência geoespacial para planejamento energético sustentável](assets/napi-geoai-banner.svg)
 

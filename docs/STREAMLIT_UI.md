@@ -86,8 +86,10 @@ Smoke CI: `tests/test_streamlit_app.py` + `tests/test_cloud_ready.py`.
 
 ## Identidade visual NAPI Energia Zero-Carbono (2026-11-19)
 
-- `assets/napi-ezc-logo.png`: logotipo cedido pelo projeto. Fundo transparente
-  e traços brancos: usar só sobre fundo claro (barra lateral e rodapé).
+- `assets/energia-logo.webp`: marca EnergIA cedida pelo projeto, recortada da
+  arte original na faixa do ícone e da palavra. O subtítulo ficou de fora
+  porque some em tamanho de logotipo. Fundo verde-escuro próprio, por isso
+  entra com canto arredondado na barra lateral e no rodapé.
 - `app/ui/theme.py`: folha de estilo. Paleta tirada do logotipo: verde-floresta
   `#2f4a33`, verde `#455b40`, verde-folha `#73a535`, amarelo-sol `#fcc817`.
   Títulos em Montserrat, texto em Source Sans 3.
