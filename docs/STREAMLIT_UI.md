@@ -93,10 +93,13 @@ Smoke CI: `tests/test_streamlit_app.py` + `tests/test_cloud_ready.py`.
   arte original na faixa do ícone e da palavra. O subtítulo ficou de fora
   porque some em tamanho de logotipo. Hoje só o README a usa; no portal quem
   carrega a marca é a capa.
-- `assets/capa-energia.webp`: arte da capa da Home, cedida pelo projeto. Traz
-  o nome e a chamada desenhados dentro do arquivo, então o mesmo texto fica na
-  página na classe `.napi-fora-da-vista`, para leitor de tela e busca, e a
-  imagem entra com `alt=""` para o leitor não repetir a frase.
+- `assets/capa-energia.webp`: capa da Home, recortada da arte cedida pelo
+  projeto na faixa da marca, quase três e meio por um. A arte inteira é quase
+  três por dois e, em largura cheia, tomava a tela toda; nessa proporção ela
+  atravessa o conteúdo sem crescer em altura. O nome continua desenhado dentro
+  do arquivo, então o título e a chamada ficam na página na classe
+  `.napi-fora-da-vista`, para leitor de tela e busca, e a imagem entra com
+  `alt=""` para o leitor não repetir a frase.
 - `assets/logo-fundacao-araucaria.png`, `assets/logo-seti-parana.png` e
   `assets/logo-uem.png`: logotipos das instituições, na faixa `.napi-apoio` do
   fim da barra lateral e da página Sobre. O arquivo da Fundação Araucária veio
