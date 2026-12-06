@@ -39,7 +39,6 @@ from _bootstrap import (
     configure_page,
     date_br,
     page_header,
-    render_footer,
     sidebar_brand,
 )
 
@@ -68,11 +67,9 @@ mun = cached_municipality_layer()
 pop = cached_population_panel()
 if not mun.validated_for_map:
     st.error(atualizar(mun.missing_reason_pt) or "Malha municipal indisponível.")
-    render_footer()
     st.stop()
 if not pop.available:
     st.error(atualizar(pop.missing_reason_pt) or "Painel populacional indisponível.")
-    render_footer()
     st.stop()
 
 all_recs = list_municipalities(mun)
@@ -394,5 +391,3 @@ st.download_button(
     file_name="ibge_pr_population_2026_panel.json",
     mime="application/json",
 )
-
-render_footer()

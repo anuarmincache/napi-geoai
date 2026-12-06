@@ -37,7 +37,6 @@ from _bootstrap import (
     cached_municipality_layer,
     configure_page,
     page_header,
-    render_footer,
     render_html_map,
     sidebar_brand,
 )
@@ -106,7 +105,6 @@ else:
 bundle = cached_municipality_layer()
 if not bundle.validated_for_map:
     st.error(atualizar(bundle.missing_reason_pt) or "Malha municipal indisponível.")
-    render_footer()
     st.stop()
 
 records = list_municipalities(bundle)
@@ -397,5 +395,3 @@ else:
         "os 399. Cultura sem registro permanece sem registro. Série temporal "
         "só depois de dois anos validados no arquivo."
     )
-
-render_footer()

@@ -7,7 +7,7 @@ from pathlib import Path
 import streamlit as st
 from geoai.sentinel.catalog import load_pilot_catalog, show_ndvi
 
-from _bootstrap import configure_page, render_footer, sidebar_brand
+from _bootstrap import configure_page, sidebar_brand
 
 configure_page("Sentinel-2 piloto")
 sidebar_brand()
@@ -131,4 +131,3 @@ else:
         "A atualização é manual. O estado inteiro não foi processado. "
         "O processamento raster desta passagem não foi executado."
     )
-render_footer()

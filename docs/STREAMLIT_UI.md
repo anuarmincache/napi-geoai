@@ -86,10 +86,13 @@ Smoke CI: `tests/test_streamlit_app.py` + `tests/test_cloud_ready.py`.
 
 ## Identidade visual NAPI Energia Zero-Carbono (2026-11-19)
 
+- `assets/napi-ezc-logo.webp`: selo do NAPI Energia Zero-Carbono, cedido pelo
+  projeto. É o logotipo do topo da barra lateral. Quase quadrado, por isso
+  entra com largura menor que a faixa larga que havia ali antes.
 - `assets/energia-logo.webp`: marca EnergIA cedida pelo projeto, recortada da
   arte original na faixa do ícone e da palavra. O subtítulo ficou de fora
-  porque some em tamanho de logotipo. Fundo verde-escuro próprio, por isso
-  entra com canto arredondado na barra lateral e no rodapé.
+  porque some em tamanho de logotipo. Hoje só o README a usa; no portal quem
+  carrega a marca é a capa.
 - `assets/capa-energia.webp`: arte da capa da Home, cedida pelo projeto. Traz
   o nome e a chamada desenhados dentro do arquivo, então o mesmo texto fica na
   página na classe `.napi-fora-da-vista`, para leitor de tela e busca, e a
@@ -107,8 +110,10 @@ Smoke CI: `tests/test_streamlit_app.py` + `tests/test_cloud_ready.py`.
 - `page_header()` em `app/_bootstrap.py`: faixa de título de todas as páginas.
 - Menu: Domínios, Mapa do Paraná e o piloto Sentinel saíram do menu principal
   e continuam acessíveis por "Sobre o projeto".
-- UEM e Fundação Araucária aparecem por nome no rodapé. Os logotipos delas não
-  estão no repositório.
+- O rodapé institucional saiu de todas as páginas. O que ele dizia continua
+  em pé: o aviso sobre retratos datados está na página Sobre o projeto e no
+  que explica a versão beta, no menu, e as instituições agora aparecem por
+  logotipo na faixa `.napi-apoio`.
 
 ## Preparação para publicação (2026-11-19)
 

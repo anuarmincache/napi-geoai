@@ -293,15 +293,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
   .napi-barras .trilho { grid-column: 1 / -1; }
 }
 
-/* ---------- Rodapé institucional ---------- */
-.napi-footer {
-  margin-top: 2.6rem; padding: 1.3rem 1.5rem; border-radius: 18px;
-  background: #ffffff; border: 1px solid var(--ezc-line);
-  display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem;
-  color: var(--ezc-muted); font-size: 0.88rem; line-height: 1.5;
-}
-.napi-footer img.logo { height: 62px; width: auto; border-radius: 10px; }
-
 /* Faixa das instituições. No corpo da página os três ficam lado a lado e
    alinhados pela altura. Na barra lateral não cabem em linha, então empilham
    e passam a ser alinhados pela largura, que é o que mantém o peso parecido
@@ -318,24 +309,14 @@ section[data-testid="stSidebar"] .napi-apoio {
 section[data-testid="stSidebar"] .napi-apoio img {
   height: auto; width: 100%; max-width: 138px;
 }
-.napi-footer .who { flex: 1 1 22rem; }
-.napi-footer .who strong { color: var(--ezc-forest); }
-.napi-footer .inst {
-  display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;
-}
-.napi-footer .inst span {
-  border: 1px solid var(--ezc-line); border-radius: 999px;
-  padding: 0.18rem 0.75rem; color: var(--ezc-forest); font-weight: 600;
-  background: var(--ezc-paper);
-}
 
 /* ---------- Barra lateral ---------- */
 section[data-testid="stSidebar"] {
   background: #ffffff; border-right: 1px solid var(--ezc-line);
 }
 section[data-testid="stSidebar"] img.side-logo {
-  width: 100%; max-width: 210px; height: auto; display: block;
-  margin: 0.2rem 0 0.6rem 0; border-radius: 10px;
+  width: 100%; max-width: 132px; height: auto; display: block;
+  margin: 0.2rem 0 0.7rem 0;
 }
 section[data-testid="stSidebar"] .napi-side-brand {
   font-family: "Montserrat", sans-serif; font-size: 1.2rem; font-weight: 800;

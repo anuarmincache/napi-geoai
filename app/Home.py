@@ -23,7 +23,6 @@ from _bootstrap import (
     cached_population_panel,
     configure_page,
     page_link,
-    render_footer,
     render_html_map,
     sidebar_brand,
 )
@@ -448,4 +447,3 @@ st.info(
     "**Cobertura da terra** (Meio Ambiente), **Fontes e qualidade** e "
     "**Sobre o projeto**."
 )
-render_footer()

@@ -31,7 +31,6 @@ from _bootstrap import (
     cached_municipality_layer,
     configure_page,
     page_header,
-    render_footer,
     render_html_map,
     sidebar_brand,
 )
@@ -64,11 +63,9 @@ mun = cached_municipality_layer()
 energy = cached_energy_panel()
 if not mun.validated_for_map:
     st.error(mun.missing_reason_pt or "Malha municipal indisponível.")
-    render_footer()
     st.stop()
 if not energy.available:
     st.error(energy.missing_reason_pt or "Painel SIGA indisponível.")
-    render_footer()
     st.stop()
 
 tipos = sorted(
@@ -414,5 +411,3 @@ st.download_button(
     file_name="siga_pr_energy_panel.json",
     mime="application/json",
 )
-
-render_footer()

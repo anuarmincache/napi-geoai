@@ -25,7 +25,6 @@ from _bootstrap import (
     cached_municipality_layer,
     configure_page,
     page_header,
-    render_footer,
     render_html_map,
     sidebar_brand,
 )
@@ -57,7 +56,6 @@ mun = cached_municipality_layer()
 termo = load_termeletricas_bundle()
 if not termo.available:
     st.error(termo.missing_reason_pt or "Painel de termelétricas indisponível.")
-    render_footer()
     st.stop()
 
 cadastro = st.radio(
@@ -77,7 +75,6 @@ st.caption(str((termo.panel.get(cadastro) or {}).get("nota_pt") or ""))
 grupos = grupos_do_cadastro(termo, cadastro)
 if not grupos:
     st.warning("Nenhuma térmica registrada neste cadastro.")
-    render_footer()
     st.stop()
 
 st.markdown("#### Por grupo de combustível")
@@ -200,5 +197,3 @@ for aviso in termo.panel.get("notices_pt") or []:
 with st.expander("Fonte e metodologia", expanded=False):
     for linha in termeletricas_attribution_lines(termo):
         st.markdown(f'<p class="napi-meta">{linha}</p>', unsafe_allow_html=True)
-
-render_footer()
