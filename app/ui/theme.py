@@ -113,13 +113,12 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
 }
 
 /* ---------- Capa da Home ---------- */
-/* A arte é alta, quase três por dois. Em largura cheia ela tomava a tela
-   inteira e nada mais aparecia sem rolar. Por isso quem manda aqui é a
-   altura: a proporção fica intacta e a página volta a começar logo abaixo. */
+/* A arte entra na faixa da marca, quase três e meio por um. Nessa proporção
+   ela ocupa a largura inteira do conteúdo sem crescer em altura, que foi o
+   que fez a versão anterior tomar a tela. */
 .napi-capa { margin: 0 0 1.2rem 0; }
 .napi-capa img {
-  display: block; width: auto; height: auto;
-  max-width: 100%; max-height: 320px;
+  display: block; width: 100%; height: auto;
   border-radius: 18px;
   box-shadow: 0 18px 38px -26px rgba(31, 60, 36, 0.9);
 }
