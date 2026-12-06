@@ -1,4 +1,4 @@
-"""Domínios temáticos do Napi EZC GeoAI (registro e indicadores-contrato)."""
+"""Domínios temáticos do Napi EZC (registro e indicadores-contrato)."""
 
 from geoai.domains.indicators import (
     INDICATOR_CATALOG,

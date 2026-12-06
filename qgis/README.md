@@ -1,4 +1,4 @@
-# Projetos QGIS — Napi EZC GeoAI
+# Projetos QGIS — Napi EZC
 
 ## `parana_limites.qgz`
 

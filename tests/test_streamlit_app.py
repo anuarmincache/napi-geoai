@@ -63,8 +63,8 @@ def test_home_shows_napi_branding(_streamlit_paths: None) -> None:
     assert not at.exception
     blobs = [str(x.value) for x in at.markdown]
     joined = "\n".join(blobs)
-    assert "Napi EZC GeoAI" in joined or any(
-        "Napi EZC GeoAI" in str(getattr(t, "value", t)) for t in at.title
+    assert "Napi EZC" in joined or any(
+        "Napi EZC" in str(getattr(t, "value", t)) for t in at.title
     )
 
 
@@ -424,7 +424,7 @@ def test_marca_sem_nome_antigo_em_nenhuma_pagina(_streamlit_paths: None) -> None
     """O nome público aparece inteiro na lateral, e o antigo não sobra em lugar nenhum.
 
     O nome na barra lateral é montado em pedaços, com uma tag no meio
-    (``Napi EZC Geo<em>AI</em>``). Uma busca por texto literal não enxerga
+    (``Napi <em>EZC</em>``). Uma busca por texto literal não enxerga
     isso, então uma renomeação pode passar batido ali. Este teste tira as
     tags antes de procurar, e olha a lateral junto com o corpo da página.
     """
@@ -432,7 +432,7 @@ def test_marca_sem_nome_antigo_em_nenhuma_pagina(_streamlit_paths: None) -> None
 
     tag = re.compile(r"<[^>]+>")
     estilo = re.compile(r"<style>.*?</style>", re.S)
-    antigo = re.compile(r"NAPI\s+Geo|Napi\s+Geo(?!AI)")
+    antigo = re.compile(r"NAPI\s+Geo|Napi\s+EZC\s+Geo|Napi\s+Geo")
 
     def visivel(bloco) -> list[str]:
         saida: list[str] = []

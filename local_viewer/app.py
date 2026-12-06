@@ -189,7 +189,7 @@ def _render_downloads(product: ProductView, *, allowed: bool, address: str) -> N
 
 def main() -> None:
     st.set_page_config(
-        page_title="Napi EZC GeoAI — Observatório de Vegetação",
+        page_title="Napi EZC — Observatório de Vegetação",
         layout="wide",
     )
     st.markdown(_CSS, unsafe_allow_html=True)
@@ -197,7 +197,7 @@ def main() -> None:
         """
 <div class="napi-hero">
   <p class="napi-kicker">Ambiente local de testes</p>
-  <h1>Napi EZC GeoAI — Observatório de Vegetação</h1>
+  <h1>Napi EZC — Observatório de Vegetação</h1>
   <p>Análise territorial por imagens de satélite.</p>
 </div>
 """,

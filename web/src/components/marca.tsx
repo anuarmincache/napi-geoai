@@ -1,7 +1,7 @@
 /** Marca do portal em SVG. Não reproduz logotipo de terceiros. */
 export function MarcaNapi({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 64 64" className={className} role="img" aria-label="Napi EZC GeoAI">
+    <svg viewBox="0 0 64 64" className={className} role="img" aria-label="Napi EZC">
       <defs>
         <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#2f4a33" />

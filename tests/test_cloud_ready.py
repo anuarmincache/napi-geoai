@@ -13,7 +13,7 @@ def test_entrypoint_home_exists() -> None:
     home = REPO / "app" / "Home.py"
     assert home.is_file()
     text = home.read_text(encoding="utf-8")
-    assert "Napi EZC GeoAI" in text
+    assert "Napi EZC" in text
     assert "configure_page" in text
 
 

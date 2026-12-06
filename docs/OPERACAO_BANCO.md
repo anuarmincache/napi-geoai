@@ -1,6 +1,6 @@
 # Operação do banco PostGIS (MVP 05 / Issue #16)
 
-Procedimentos de **robustez operacional** do Napi EZC GeoAI. Política: software
+Procedimentos de **robustez operacional** do Napi EZC. Política: software
 gratuito e instalações locais primeiro; **Supabase remoto somente com
 autorização explícita** (fora deste MVP).
 

@@ -2,9 +2,9 @@
 
 ## Liderança inicial / Initial leadership
 
-**Anuar Mincache** — idealizador e responsável pela liderança científica e técnica inicial do Napi EZC GeoAI, desenvolvido em seu repositório pessoal.
+**Anuar Mincache** — idealizador e responsável pela liderança científica e técnica inicial do Napi EZC, desenvolvido em seu repositório pessoal.
 
-**Anuar Mincache** — project initiator and initial scientific and technical lead of Napi EZC GeoAI, developed in his personal repository.
+**Anuar Mincache** — project initiator and initial scientific and technical lead of Napi EZC, developed in his personal repository.
 
 ## Colaboradores científicos / Scientific collaborators
 

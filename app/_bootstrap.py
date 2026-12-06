@@ -35,7 +35,7 @@ from ui.theme import CUSTOM_CSS  # noqa: E402
 #: Versão pública da plataforma. A data acompanha a rodada de trabalho, não a
 #: data de coleta de cada fonte, que fica em Fontes e qualidade.
 VERSAO_PUBLICA = "beta · novembro de 2026"
-NOME_PUBLICO = "Napi EZC GeoAI"
+NOME_PUBLICO = "Napi EZC"
 
 
 def barras_html(
@@ -290,7 +290,7 @@ def sidebar_brand() -> None:
             unsafe_allow_html=True,
         )
     sb.markdown(
-        '<p class="napi-side-brand">Napi EZC Geo<em>AI</em>'
+        '<p class="napi-side-brand">Napi <em>EZC</em>'
         f'<span class="napi-beta" title="{VERSAO_PUBLICA}">beta</span></p>'
         '<p class="napi-side-tag">Inteligência territorial e energética '
         "do Paraná</p>",

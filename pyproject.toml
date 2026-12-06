@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "napi-geoai"
 version = "0.1.0"
-description = "Motor científico Python do Napi EZC GeoAI para análise geoespacial e planejamento energético."
+description = "Motor científico Python do Napi EZC para análise geoespacial e planejamento energético."
 readme = "README.md"
 requires-python = ">=3.12"
 # MIT cobre o código. Os dados de data/derived seguem LICENSE-DADOS.md (ODbL),
