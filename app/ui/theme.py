@@ -113,11 +113,16 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
 }
 
 /* ---------- Capa da Home ---------- */
-.napi-capa {
-  border-radius: 24px; overflow: hidden; margin-bottom: 1.2rem;
-  box-shadow: 0 22px 46px -28px rgba(31, 60, 36, 0.9);
+/* A arte é alta, quase três por dois. Em largura cheia ela tomava a tela
+   inteira e nada mais aparecia sem rolar. Por isso quem manda aqui é a
+   altura: a proporção fica intacta e a página volta a começar logo abaixo. */
+.napi-capa { margin: 0 0 1.2rem 0; }
+.napi-capa img {
+  display: block; width: auto; height: auto;
+  max-width: 100%; max-height: 320px;
+  border-radius: 18px;
+  box-shadow: 0 18px 38px -26px rgba(31, 60, 36, 0.9);
 }
-.napi-capa img { display: block; width: 100%; height: auto; }
 /* Texto que existe para leitor de tela e para a busca, não para a vista.
    Não usa display:none nem visibility:hidden, porque esses dois também
    escondem do leitor de tela, que é justamente quem precisa do texto. */
@@ -293,15 +298,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
   .napi-barras .trilho { grid-column: 1 / -1; }
 }
 
-/* ---------- Rodapé institucional ---------- */
-.napi-footer {
-  margin-top: 2.6rem; padding: 1.3rem 1.5rem; border-radius: 18px;
-  background: #ffffff; border: 1px solid var(--ezc-line);
-  display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem;
-  color: var(--ezc-muted); font-size: 0.88rem; line-height: 1.5;
-}
-.napi-footer img.logo { height: 62px; width: auto; border-radius: 10px; }
-
 /* Faixa das instituições. No corpo da página os três ficam lado a lado e
    alinhados pela altura. Na barra lateral não cabem em linha, então empilham
    e passam a ser alinhados pela largura, que é o que mantém o peso parecido
@@ -318,24 +314,14 @@ section[data-testid="stSidebar"] .napi-apoio {
 section[data-testid="stSidebar"] .napi-apoio img {
   height: auto; width: 100%; max-width: 138px;
 }
-.napi-footer .who { flex: 1 1 22rem; }
-.napi-footer .who strong { color: var(--ezc-forest); }
-.napi-footer .inst {
-  display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;
-}
-.napi-footer .inst span {
-  border: 1px solid var(--ezc-line); border-radius: 999px;
-  padding: 0.18rem 0.75rem; color: var(--ezc-forest); font-weight: 600;
-  background: var(--ezc-paper);
-}
 
 /* ---------- Barra lateral ---------- */
 section[data-testid="stSidebar"] {
   background: #ffffff; border-right: 1px solid var(--ezc-line);
 }
 section[data-testid="stSidebar"] img.side-logo {
-  width: 100%; max-width: 210px; height: auto; display: block;
-  margin: 0.2rem 0 0.6rem 0; border-radius: 10px;
+  width: 100%; max-width: 132px; height: auto; display: block;
+  margin: 0.2rem 0 0.7rem 0;
 }
 section[data-testid="stSidebar"] .napi-side-brand {
   font-family: "Montserrat", sans-serif; font-size: 1.2rem; font-weight: 800;
@@ -364,7 +350,7 @@ section[data-testid="stSidebar"] .napi-side-group {
 }
 
 @media (max-width: 900px) {
-  .napi-capa { border-radius: 16px; }
+  .napi-capa img { border-radius: 14px; }
   .napi-card { min-height: 0; }
   .ezc-header { padding: 1.2rem 1.2rem; }
   .ezc-header img.art { display: none; }

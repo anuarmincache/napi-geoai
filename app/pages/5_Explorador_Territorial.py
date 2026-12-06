@@ -22,7 +22,6 @@ from _bootstrap import (
     cached_municipality_layer,
     configure_page,
     page_header,
-    render_footer,
     render_html_map,
     sidebar_brand,
 )
@@ -60,7 +59,6 @@ if not bundle.validated_for_map:
         bundle.missing_reason_pt
         or "A malha municipal não passou na validação e não será exibida."
     )
-    render_footer()
     st.stop()
 
 all_recs = list_municipalities(bundle)
@@ -275,5 +273,3 @@ else:
         file_name=f"comparacao_{cmp['a']['code']}_{cmp['b']['code']}.json",
         mime="application/json",
     )
-
-render_footer()

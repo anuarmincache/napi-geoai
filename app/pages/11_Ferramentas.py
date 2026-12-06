@@ -11,7 +11,7 @@ from geoai.tools import (
     pv_preliminary_sizing,
 )
 
-from _bootstrap import configure_page, page_header, render_footer, sidebar_brand
+from _bootstrap import configure_page, page_header, sidebar_brand
 
 configure_page("Ferramentas de cálculo", icon="🧮")
 sidebar_brand()
@@ -265,5 +265,3 @@ with tab_fv:
             "- O resultado é uma **simulação**. Um projeto exige "
             "responsável técnico habilitado."
         )
-
-render_footer()

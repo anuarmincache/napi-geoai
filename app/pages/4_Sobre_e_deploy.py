@@ -10,7 +10,6 @@ from _bootstrap import (
     institutional_logos_html,
     page_header,
     page_link,
-    render_footer,
     sidebar_brand,
 )
 
@@ -104,5 +103,3 @@ with st.expander("Detalhes técnicos: arquitetura e publicação"):
     O processo de publicação está descrito na documentação do repositório.
     """
     )
-
-render_footer()

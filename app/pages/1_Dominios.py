@@ -8,7 +8,6 @@ from _bootstrap import (
     cached_domain_cards,
     configure_page,
     page_header,
-    render_footer,
     render_status_badge,
     sidebar_brand,
 )
@@ -73,5 +72,3 @@ else:
             st.markdown("**Limitações:**")
             for lim in ind.limitations_pt:
                 st.markdown(f"- {lim}")
-
-render_footer()

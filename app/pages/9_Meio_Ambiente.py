@@ -30,7 +30,6 @@ from _bootstrap import (
     cached_municipality_layer,
     configure_page,
     page_header,
-    render_footer,
     render_html_map,
     sidebar_brand,
 )
@@ -132,7 +131,6 @@ if lc.available:
 bundle = cached_municipality_layer()
 if not bundle.validated_for_map:
     st.error(atualizar(bundle.missing_reason_pt) or "Malha municipal indisponível.")
-    render_footer()
     st.stop()
 
 records = list_municipalities(bundle)
@@ -394,5 +392,3 @@ else:
         "Próximo dado: estatística municipal oficial de uso do solo, com "
         "código IBGE conferido contra os 399, antes de qualquer percentual."
     )
-
-render_footer()

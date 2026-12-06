@@ -21,7 +21,6 @@ from _bootstrap import (
     date_br,
     page_header,
     page_link,
-    render_footer,
     render_html_map,
     sidebar_brand,
 )
@@ -52,7 +51,6 @@ def _overview() -> dict:
 overview = _overview()
 if not overview["available"]:
     st.error(overview["missing_reason_pt"])
-    render_footer()
     st.stop()
 
 registry = overview["registry"]
@@ -216,4 +214,3 @@ with st.expander("Como o NDVI é calculado e o que ele não diz"):
         "disponível nem aptidão para qualquer empreendimento."
     )
 
-render_footer()

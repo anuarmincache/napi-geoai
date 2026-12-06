@@ -10,7 +10,6 @@ from _bootstrap import (
     cached_parana_layer,
     configure_page,
     page_header,
-    render_footer,
     render_html_map,
     sidebar_brand,
 )
@@ -39,7 +38,6 @@ if not bundle.validated_for_map:
         "O portal só mostra mapas cujo arquivo foi conferido contra a "
         "fonte oficial."
     )
-    render_footer()
     st.stop()
 
 level = st.radio(
@@ -119,4 +117,3 @@ st.info(
     "Controles: nível didático, estilo do contorno e altura do iframe. "
     "Não há filtro temático adicional — só a feição UF."
 )
-render_footer()

@@ -91,8 +91,7 @@ def barras_html(
     )
 REPOSITORIO_URL = "https://github.com/anuarmincache/napi-geoai"
 
-LOGO_PATH = REPO_ROOT / "assets" / "energia-logo.webp"
-INSTITUTIONS = ("Universidade Estadual de Maringá (UEM)", "Fundação Araucária")
+LOGO_PATH = REPO_ROOT / "assets" / "napi-ezc-logo.webp"
 # Logotipos das instituições, na ordem em que aparecem. O arquivo da Fundação
 # Araucária veio na versão para fundo escuro (traço branco); o asset guardado
 # aqui é a versão escura do mesmo desenho, porque o fundo do portal é claro.
@@ -127,7 +126,7 @@ def date_br(iso: object, *, missing: str = "n/d") -> str:
 
 @lru_cache(maxsize=1)
 def logo_data_uri() -> str | None:
-    """Marca EnergIA (arquivo cedido pelo projeto)."""
+    """Selo do NAPI Energia Zero-Carbono (arquivo cedido pelo projeto)."""
 
     try:
         raw = LOGO_PATH.read_bytes()
@@ -298,7 +297,7 @@ def sidebar_brand() -> None:
     logo = logo_data_uri()
     if logo:
         sb.markdown(
-            f'<img class="side-logo" alt="EnergIA" src="{logo}"/>',
+            f'<img class="side-logo" alt="NAPI Energia Zero-Carbono" src="{logo}"/>',
             unsafe_allow_html=True,
         )
     sb.markdown(
@@ -334,33 +333,6 @@ def sidebar_brand() -> None:
     apoio = institutional_logos_html()
     if apoio:
         sb.markdown(apoio, unsafe_allow_html=True)
-
-
-def render_footer() -> None:
-    logo = logo_data_uri()
-    logo_html = (
-        f'<img class="logo" alt="EnergIA" src="{logo}"/>'
-        if logo
-        else ""
-    )
-    chips = "".join(f"<span>{name}</span>" for name in INSTITUTIONS)
-    st.markdown(
-        f"""
-<div class="napi-footer" role="contentinfo">
-  {logo_html}
-  <div class="who">
-    <strong>{NOME_PUBLICO}</strong> é uma iniciativa do NAPI Energia
-    Zero-Carbono.
-    Dados oficiais (IBGE, ANEEL, MapBiomas) em retratos datados, com fonte
-    e data em cada número. Os indicadores apoiam a
-    investigação e não substituem estudos de viabilidade técnica, ambiental
-    ou econômica.
-    <div class="inst">{chips}</div>
-  </div>
-</div>
-""",
-        unsafe_allow_html=True,
-    )
 
 
 @st.cache_resource(show_spinner="Carregando camada territorial…")

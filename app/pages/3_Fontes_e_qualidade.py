@@ -10,7 +10,6 @@ from geoai.portal.relatorios import relatorios_tecnicos
 from _bootstrap import (
     configure_page,
     page_header,
-    render_footer,
     sidebar_brand,
 )
 
@@ -92,5 +91,3 @@ for relatorio in relatorios_tecnicos():
                 mime="application/json",
                 key=f"baixar-{relatorio.nome_do_arquivo}",
             )
-
-render_footer()
