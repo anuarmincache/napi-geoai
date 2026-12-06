@@ -91,7 +91,7 @@ def barras_html(
     )
 REPOSITORIO_URL = "https://github.com/anuarmincache/napi-geoai"
 
-LOGO_PATH = REPO_ROOT / "assets" / "napi-ezc-logo.png"
+LOGO_PATH = REPO_ROOT / "assets" / "energia-logo.webp"
 HERO_PATH = REPO_ROOT / "assets" / "hero-parana.webp"
 INSTITUTIONS = ("Universidade Estadual de Maringá (UEM)", "Fundação Araucária")
 _MAP_HTML_CACHE = Path(tempfile.gettempdir()) / "napi_geoai_streamlit_maps"
@@ -117,13 +117,13 @@ def date_br(iso: object, *, missing: str = "n/d") -> str:
 
 @lru_cache(maxsize=1)
 def logo_data_uri() -> str | None:
-    """Logotipo NAPI Energia Zero-Carbono (arquivo cedido pelo projeto)."""
+    """Marca EnergIA (arquivo cedido pelo projeto)."""
 
     try:
         raw = LOGO_PATH.read_bytes()
     except OSError:
         return None
-    return "data:image/png;base64," + base64.b64encode(raw).decode("ascii")
+    return "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
 
 
 @lru_cache(maxsize=8)
@@ -286,7 +286,7 @@ def sidebar_brand() -> None:
     logo = logo_data_uri()
     if logo:
         sb.markdown(
-            f'<img class="side-logo" alt="NAPI Energia Zero-Carbono" src="{logo}"/>',
+            f'<img class="side-logo" alt="EnergIA" src="{logo}"/>',
             unsafe_allow_html=True,
         )
     sb.markdown(
@@ -324,7 +324,7 @@ def sidebar_brand() -> None:
 def render_footer() -> None:
     logo = logo_data_uri()
     logo_html = (
-        f'<img class="logo" alt="NAPI Energia Zero-Carbono" src="{logo}"/>'
+        f'<img class="logo" alt="EnergIA" src="{logo}"/>'
         if logo
         else ""
     )

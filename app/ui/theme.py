@@ -321,7 +321,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
   display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem;
   color: var(--ezc-muted); font-size: 0.88rem; line-height: 1.5;
 }
-.napi-footer img.logo { height: 62px; width: auto; }
+.napi-footer img.logo { height: 62px; width: auto; border-radius: 10px; }
 .napi-footer .who { flex: 1 1 22rem; }
 .napi-footer .who strong { color: var(--ezc-forest); }
 .napi-footer .inst {
@@ -339,7 +339,7 @@ section[data-testid="stSidebar"] {
 }
 section[data-testid="stSidebar"] img.side-logo {
   width: 100%; max-width: 210px; height: auto; display: block;
-  margin: 0.2rem 0 0.6rem 0;
+  margin: 0.2rem 0 0.6rem 0; border-radius: 10px;
 }
 section[data-testid="stSidebar"] .napi-side-brand {
   font-family: "Montserrat", sans-serif; font-size: 1.2rem; font-weight: 800;
