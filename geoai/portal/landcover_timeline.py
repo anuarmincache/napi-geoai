@@ -104,7 +104,6 @@ _GABARITO = """<!DOCTYPE html>
 <script>
 const D = __DADOS__;
 const NEUTRA = "__NEUTRA__";
-const REALCE = "__REALCE__";
 const SEMDADO = "#cbd5e1";
 
 // zoomSnap 0 deixa o enquadramento usar zoom fracionário: sem isso o
@@ -238,15 +237,8 @@ const camada = L.geoJSON(D.malha, {
     const i = f.properties.i;
     camadas[i] = lay;
     lay.bindTooltip("", { sticky: true });
-    // O município escolhido no menu da página fica com o traço grosso. O
-    // enquadramento não muda: quem abre este mapa veio ver o estado inteiro.
-    const vez = D.nomes[i][0] === REALCE;
-    const normal = vez
-      ? { weight: 2.6, color: "#0ea5e9" }
-      : { weight: 0.5, color: "#475569" };
-    lay.setStyle(normal);
     lay.on("mouseover", () => lay.setStyle({ weight: 2.6, color: "#0ea5e9" }));
-    lay.on("mouseout", () => lay.setStyle(normal));
+    lay.on("mouseout", () => lay.setStyle({ weight: 0.5, color: "#475569" }));
   }
 }).addTo(mapa);
 mapa.fitBounds(camada.getBounds(), { padding: [8, 8] });
@@ -401,7 +393,6 @@ def landcover_timeline_map_html(
     mun_bundle: MunicipalityLayerBundle,
     bundle: LandcoverBundle,
     *,
-    selected_code: str | None = None,
     tolerancia: float = 0.005,
     destaque: int = CLASSES_EM_DESTAQUE,
 ) -> str:
@@ -429,6 +420,5 @@ def landcover_timeline_map_html(
     return (
         _GABARITO.replace("__TITULO__", "Cobertura e uso da terra no Paraná")
         .replace("__NEUTRA__", COR_NEUTRA)
-        .replace("__REALCE__", str(selected_code or ""))
         .replace("__DADOS__", carga)
     )

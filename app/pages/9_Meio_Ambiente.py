@@ -66,6 +66,8 @@ _sources = st.expander(
     "Fontes ambientais e situação de cada uma", expanded=not lc.available
 )
 for item in inventory:
+    if not item.catalogued and not item.local_file:
+        continue
     if item.validated and item.integrated:
         state = (
             "arquivo validado e integrado"
@@ -135,7 +137,7 @@ left, right = st.columns([2.2, 1], gap="medium")
 with right:
     st.markdown("#### Município")
     st.selectbox(
-        "Município no mapa",
+        "Município das tabelas",
         options=options,
         key="env_city",
         on_change=_on_city,
@@ -146,11 +148,7 @@ with left:
     with st.spinner("Renderizando malha municipal…"):
         try:
             if lc.available:
-                html = landcover_timeline_map_html(
-                    bundle,
-                    lc,
-                    selected_code=st.session_state.env_code,
-                )
+                html = landcover_timeline_map_html(bundle, lc)
             else:
                 html = municipality_map_html(
                     bundle,
@@ -175,17 +173,18 @@ with left:
             st.error(f"Falha no mapa: {exc}")
 
 if lc.available:
+    if "env_year" not in st.session_state:
+        st.session_state.env_year = lc.panel["last_year"]
     lc_year = st.select_slider(
         "Ano das tabelas abaixo",
         options=lc.panel["years"],
-        value=lc.panel["last_year"],
         key="env_year",
         help=lc.panel["year_rule_pt"],
     )
     st.caption(
         "Hectares são dado oficial, e o percentual é calculado sobre a área "
-        "mapeada. O mapa acima não depende deste controle: a linha do tempo "
-        "dele é própria."
+        "mapeada. O mapa acima tem linha do tempo própria e não depende "
+        "deste controle."
     )
 
 code = st.session_state.env_code
