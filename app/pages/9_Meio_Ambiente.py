@@ -4,14 +4,12 @@ from __future__ import annotations
 
 import pandas as pd
 import streamlit as st
-from geoai.connectors.ibge import EXPECTED_PR_MUNICIPALITY_COUNT
 from geoai.portal import (
     environment_source_inventory,
     explorer_attribution_lines,
     list_municipalities,
     municipality_label,
     municipality_map_html,
-    search_municipalities,
 )
 from geoai.portal.landcover_panel import (
     landcover_attribution_lines,
@@ -137,14 +135,8 @@ label_to_code = {municipality_label(rec): rec.code for rec in records}
 code_to_label = {code: label for label, code in label_to_code.items()}
 labels = list(label_to_code.keys())
 
-if "env_query" not in st.session_state:
-    st.session_state.env_query = ""
 if "env_code" not in st.session_state:
     st.session_state.env_code = None
-
-
-def _clear_env_search() -> None:
-    st.session_state.env_query = ""
 
 
 def _on_city() -> None:
@@ -155,18 +147,8 @@ def _on_city() -> None:
 
 NONE_SELECTION = "— Mapa geral do Paraná —"
 
-query = str(st.session_state.env_query or "")
-hits = search_municipalities(bundle, query, limit=None)
-hit_labels = [municipality_label(rec) for rec in hits]
-if query.strip():
-    options = hit_labels
-else:
-    options = [NONE_SELECTION, *hit_labels]
-if not options:
-    options = [NONE_SELECTION]
+options = [NONE_SELECTION, *label_to_code]
 current = code_to_label.get(str(st.session_state.env_code or ""))
-if current and current not in options:
-    options = [current, *options]
 if "env_city" not in st.session_state or st.session_state.env_city not in options:
     st.session_state.env_city = current or options[0]
 chosen = st.session_state.env_city
@@ -175,25 +157,13 @@ st.session_state.env_code = label_to_code.get(chosen)
 left, right = st.columns([2.2, 1], gap="medium")
 with right:
     st.markdown("#### Município")
-    st.caption(
-        "A área exibida é o atributo oficial da malha, não um indicador ambiental."
+    st.selectbox(
+        "Município no mapa",
+        options=options,
+        key="env_city",
+        on_change=_on_city,
+        help="Digite para filtrar pelo nome ou pelo código IBGE.",
     )
-    st.text_input(
-        "Nome ou código IBGE",
-        key="env_query",
-        placeholder="Ex.: Maringá ou 4115200",
-    )
-    st.button("Limpar busca", on_click=_clear_env_search)
-    st.markdown(f"**{len(hits)} de {EXPECTED_PR_MUNICIPALITY_COUNT}** municípios")
-    if query.strip() and not hits:
-        st.warning("Nenhum município encontrado para esta busca.")
-    if options:
-        st.selectbox(
-            "Município no mapa",
-            options=options,
-            key="env_city",
-            on_change=_on_city,
-        )
 
 with left:
     with st.spinner("Renderizando malha municipal…"):
