@@ -4,7 +4,7 @@
 
 <img src="assets/energia-logo.webp" alt="EnergIA" width="360"/>
 
-![Napi EZC: inteligência geoespacial para planejamento energético sustentável](assets/napi-geoai-banner.svg)
+![Napi EZC: EnergIA sustentável, território e oportunidades no Paraná](assets/napi-geoai-banner.svg)
 
 [![Status: Em desenvolvimento](https://img.shields.io/badge/Status-Em%20desenvolvimento-F0B429?style=for-the-badge)](ROADMAP.md)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](docs/ARQUITETURA.md)
@@ -21,7 +21,7 @@
 
 **Idioma:** [Português](README.md) | [English](README.en.md)
 
-> **Status em 19/11/2026:** portal Streamlit funcional em execução local, com dados oficiais dos 399 municípios do Paraná em cinco frentes: território, população, energia, agropecuária e cobertura da terra. Ainda não há publicação no Streamlit Community Cloud. O portal não calcula aptidão fotovoltaica e não declara viabilidade econômica.
+> **Status em 08/12/2026:** portal publicado no Streamlit Community Cloud, em [napi-geoai.streamlit.app](https://napi-geoai.streamlit.app), com dados oficiais dos 399 municípios do Paraná em cinco frentes: território, população, energia, agropecuária e cobertura da terra. O portal não calcula aptidão fotovoltaica e não declara viabilidade econômica.
 
 ## Visão geral
 
@@ -41,17 +41,18 @@ O portal ajuda a priorizar investigações. Ele não substitui projeto, licencia
 |---|---|---|---|---|
 | Início | Home | Indicadores do estado, mapa, busca de município e caminhos por público | Artefatos do repositório | Disponível |
 | Território | Ficha do município | Território, população, energia e agropecuária de um município em um só lugar | IBGE, ANEEL | Disponível |
-| Território | Explorar o mapa | Os 399 municípios, busca por nome ou código IBGE, comparação de áreas | IBGE, malha municipal 2025 | Disponível |
+| Território | Explorar o mapa | Os 399 municípios no mapa e comparação de áreas | IBGE, malha municipal 2025 | Disponível |
 | Energia | Solar e geração distribuída | Instalações MMGD e potência instalada por município, tecnologia e classe de consumo | ANEEL MMGD, retrato de 11/2026 | Disponível |
 | Energia | Usinas e geração centralizada | Usinas em operação, potência fiscalizada e outorgada, composição por tecnologia | ANEEL SIGA, coleta de 11/11/2026 | Disponível |
+| Energia | Termelétricas por combustível | Onde cada combustível é queimado no Paraná e quanto gera, separando o que vai para a rede do consumo próprio | ANEEL SIGA e MMGD | Disponível |
 | Energia | Calculadoras | Consumo e custo de equipamentos, dimensionamento fotovoltaico preliminar | Entradas do usuário | Disponível |
 | Território | Agricultura e pecuária | Lavouras, rebanhos e leite por município, com mapa e CSV | IBGE PAM e PPM, 2025 | Disponível |
-| Território | Cobertura da terra | Floresta, agricultura, pastagem e área urbana, de 1985 a 2025 | MapBiomas Coleção 11 | Disponível |
+| Território | Cobertura da terra | Mapa com linha do tempo de 1985 a 2025: cada município na cor da sua maior classe, com botão para percorrer a série | MapBiomas Coleção 11 | Disponível |
 | Território | Municípios parecidos | Os cinco mais próximos do Paraná em sete variáveis, com a conta aberta variável a variável | IBGE, MapBiomas, ANEEL MMGD | Disponível, dentro da ficha |
 | Transparência | Fontes e qualidade | Catálogo de fontes, licenças e situação de cada uma | Catálogo do projeto | Disponível |
 | Transparência | Sobre o projeto | O que é, quem faz e detalhes técnicos | Projeto | Disponível |
 
-Ainda indisponível: unidades de conservação, recursos hídricos, recurso solar e aptidão territorial, biogás, observatório em tempo quase real e radar de oportunidades. Veja o [ROADMAP.md](ROADMAP.md).
+Ainda indisponível: unidades de conservação, recursos hídricos, recurso solar e aptidão territorial, biometano, observatório em tempo quase real e radar de oportunidades. O biogás aparece como combustível na aba de termelétricas, com o que está nos cadastros da ANEEL; biodigestor que queima para calor ou que purifica para uso veicular não entra em nenhum dos dois cadastros. Veja o [ROADMAP.md](ROADMAP.md).
 
 O NDVI por satélite saiu da navegação em 25/11/2026. O motor de cálculo, o plano de ciclo e o piloto medido de Maringá continuam no repositório como artefato de pesquisa, em [`research/ndvi_congelado/`](research/ndvi_congelado/LEIA-ME.md).
 
@@ -77,7 +78,7 @@ migração do front. O motor científico em `geoai/` é o mesmo para as duas.
 
 | Ferramenta | Para que serve |
 |---|---|
-| Streamlit | Interface das 11 páginas |
+| Streamlit | Interface das 11 páginas do menu |
 | Folium e Leaflet | Mapas municipais |
 
 ### Protótipo web (`web/`)
@@ -182,7 +183,7 @@ As duas interfaces, o portal Streamlit em `app/` e o protótipo web em `web/`,
 leem os mesmos artefatos pelos serviços de `geoai/portal` e não contêm regra de
 negócio. PostgreSQL/PostGIS e FastAPI estão preparados para uso futuro e não são necessários para rodar o portal. Detalhes em [docs/ARQUITETURA.md](docs/ARQUITETURA.md) e [docs/ARQUITETURA_MODULAR.md](docs/ARQUITETURA_MODULAR.md).
 
-Identidade visual: paleta e logotipo do NAPI Energia Zero-Carbono, com ilustrações próprias em SVG. Ver [docs/STREAMLIT_UI.md](docs/STREAMLIT_UI.md).
+Identidade visual: selo do NAPI Energia Zero-Carbono no topo do menu, marca EnergIA na capa e logotipos da Fundação Araucária, da Secretaria da Ciência, Tecnologia e Ensino Superior do Paraná e da UEM no fim do menu e na página Sobre o projeto. Ilustrações próprias em SVG. Ver [docs/STREAMLIT_UI.md](docs/STREAMLIT_UI.md).
 
 ## Histórico das entregas
 
@@ -201,10 +202,14 @@ Identidade visual: paleta e logotipo do NAPI Energia Zero-Carbono, com ilustraç
 | Issues #40 e #42 | Jobs geoespaciais e piloto Sentinel-2 em Maringá | [SENTINEL_PILOTO](docs/SENTINEL_PILOTO.md) |
 | NDVI estadual | Lista de 97 municípios e plano otimizado do ciclo | [NDVI_CIDADES](docs/NDVI_CIDADES.md) |
 | Portal | Home nova, ficha integrada e identidade NAPI EZC | [STREAMLIT_UI](docs/STREAMLIT_UI.md) |
+| Termelétricas | Aba por combustível, com mapa, barras e separação entre rede e consumo próprio | [STREAMLIT_UI](docs/STREAMLIT_UI.md) |
+| Publicação | Portal no ar no Streamlit Community Cloud | [MVP08_DEPLOY](docs/MVP08_DEPLOY.md) |
+| Identidade | Renomeação para Napi EZC, capa EnergIA e logotipos das instituições | [STREAMLIT_UI](docs/STREAMLIT_UI.md) |
+| Cobertura da terra | Mapa com linha do tempo no navegador, de 1985 a 2025 | [STREAMLIT_UI](docs/STREAMLIT_UI.md) |
 
 ## Limites conhecidos
 
-- **Sem publicação pública.** O portal roda localmente. A publicação no Streamlit Community Cloud depende de aprovação.
+- **Série de cobertura de cinco em cinco anos.** O painel guarda 1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020 e 2025. O arquivo do MapBiomas tem os 41 anos; os demais continuam na tabela oficial. A cor do mapa caminha devagar entre um ano e o seguinte, mas nenhum valor intermediário é calculado.
 - **NDVI fora do portal.** Saiu da navegação em 25/11/2026. Só Maringá chegou a ter cena medida (73,1% de pixels válidos) e nenhum mapa foi publicado. O motor continua no repositório, congelado, em `research/ndvi_congelado/`.
 - **Cobertura da terra e área IBGE não coincidem exatamente.** Diferença mediana de 0,22% e máxima de 4,82%. Os hectares não são reescalados.
 - **Mudança de cobertura não é desmatamento.** A página mostra diferença de estoque por classe entre dois anos.

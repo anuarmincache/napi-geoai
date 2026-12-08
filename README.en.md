@@ -4,7 +4,7 @@
 
 **Language:** [Português](README.md) | [English](README.en.md)
 
-> **Status:** in development, with no public deployment. The repository already includes territorial artifacts with provenance: IBGE 2025 municipalities (MVP 09), the ANEEL SIGA panel (MVP 10), and IBGE 2026 population estimates (MVP 11). That is in-repository data validation. It is not a production application, not a photovoltaic-suitability result, and not a Streamlit Cloud release.
+> **Status on 8 December 2026:** the portal is live on Streamlit Community Cloud at [napi-geoai.streamlit.app](https://napi-geoai.streamlit.app), with official data for all 399 municipalities of Paraná across five fronts: territory, population, energy, agriculture and land cover. It is not a photovoltaic-suitability result and it does not state economic feasibility.
 
 ## Overview
 
@@ -49,12 +49,13 @@ pytest -q
 
 Delivered MVP status is documented in the [Portuguese README](README.md). This English page does not repeat that history.
 
-**Current state (19 November 2026).** The Streamlit portal runs locally with official data for all 399 municipalities of Paraná:
+**Current state (8 December 2026).** The portal is published and serves official data for all 399 municipalities of Paraná:
 
 - Territory and population: IBGE 2025 municipal mesh and 2026 population estimates.
 - Energy: ANEEL SIGA plants in operation and ANEEL MMGD distributed generation (November 2026 snapshot). MW is not MWh, and the two registries are not added together.
 - Agriculture and livestock: IBGE PAM and PPM, 2025, through the SIDRA API.
-- Land cover: MapBiomas Collection 11, 1985 to 2025. Change between years is a stock difference, not a deforestation rate.
+- Land cover: MapBiomas Collection 11, 1985 to 2025, on a map with a timeline that runs in the browser. Each municipality takes the colour of its largest class. Change between years is a stock difference, not a deforestation rate.
+- Thermal plants by fuel: where each fuel is burned in Paraná and how much it generates, keeping grid-connected capacity separate from self-consumption.
 - Calculators: appliance consumption and preliminary photovoltaic sizing, with user inputs only.
 - Satellite vegetation (NDVI): a list of 97 municipalities and a download plan. Only Maringá has a measured scene and no NDVI map is published.
 
@@ -63,8 +64,10 @@ with TypeScript, Tailwind CSS, shadcn/ui, MapLibre GL JS, deck.gl, Apache
 ECharts and Motion. It reads the same validated artifacts and does not replace
 the Streamlit portal.
 
-The portal is not deployed publicly. It does not compute solar suitability and does not state economic feasibility. Details, tables and examples are in the [Portuguese README](README.md).
+The portal does not compute solar suitability and does not state economic feasibility. Details, tables and examples are in the [Portuguese README](README.md).
 
 ## Scientific integrity and license
 
-Illustrative data must never be presented as measured results. All models must document assumptions, constraints, uncertainty, and sensitivity analyses. **No software license has been selected yet**; public repository access does not imply permission to reuse the code.
+Illustrative data must never be presented as measured results. All models must document assumptions, constraints, uncertainty, and sensitivity analyses.
+
+Code, tests and documentation are released under the MIT license ([`LICENSE`](LICENSE)). Files under `data/derived/` are released under ODbL 1.0 ([`LICENSE-DADOS.md`](LICENSE-DADOS.md)), because ANEEL open data carries a share-alike clause. IBGE requires source citation and MapBiomas requires mandatory citation.

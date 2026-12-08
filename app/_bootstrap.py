@@ -34,7 +34,7 @@ from ui.theme import CUSTOM_CSS  # noqa: E402
 
 #: Versão pública da plataforma. A data acompanha a rodada de trabalho, não a
 #: data de coleta de cada fonte, que fica em Fontes e qualidade.
-VERSAO_PUBLICA = "beta · novembro de 2026"
+VERSAO_PUBLICA = "beta · dezembro de 2026"
 NOME_PUBLICO = "Napi EZC"
 
 
