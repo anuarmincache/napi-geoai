@@ -316,22 +316,22 @@ if lc.available:
         mime="text/csv",
     )
 
-st.subheader("Fonte, referência e método")
-for line in explorer_attribution_lines(bundle):
-    st.caption(line)
-if lc.available:
-    for line in landcover_attribution_lines(lc):
+with st.expander("Fonte, referência e método"):
+    for line in explorer_attribution_lines(bundle):
         st.caption(line)
-    for line in atualizar_lista(lc.panel.get("notices_pt")):
-        st.caption(line)
-    st.caption("CNUC/ICMBio e ANA/IAT ainda não foram integrados.")
-else:
-    st.caption(
-        "Resolução ambiental: não se aplica. A malha municipal não tem "
-        "resolução de sensor. MapBiomas, CNUC/ICMBio e ANA/IAT ainda não "
-        "foram integrados."
-    )
-    st.caption(
-        "Próximo dado: estatística municipal oficial de uso do solo, com "
-        "código IBGE conferido contra os 399, antes de qualquer percentual."
-    )
+    if lc.available:
+        for line in landcover_attribution_lines(lc):
+            st.caption(line)
+        for line in atualizar_lista(lc.panel.get("notices_pt")):
+            st.caption(line)
+        st.caption("CNUC/ICMBio e ANA/IAT ainda não foram integrados.")
+    else:
+        st.caption(
+            "Resolução ambiental: não se aplica. A malha municipal não tem "
+            "resolução de sensor. MapBiomas, CNUC/ICMBio e ANA/IAT ainda não "
+            "foram integrados."
+        )
+        st.caption(
+            "Próximo dado: estatística municipal oficial de uso do solo, com "
+            "código IBGE conferido contra os 399, antes de qualquer percentual."
+        )
