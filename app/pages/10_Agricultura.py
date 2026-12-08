@@ -10,7 +10,6 @@ import pandas as pd
 import streamlit as st
 from geoai.portal import (
     agriculture_source_inventory,
-    compare_municipalities,
     explorer_attribution_lines,
     list_municipalities,
     municipality_label,
@@ -344,42 +343,6 @@ else:
         file_name="napi_geoai_agro_indicador.csv",
         mime="text/csv",
     )
-
-st.subheader("Comparação territorial")
-st.caption(
-    "A comparação usa somente nome, código e área oficial. "
-    "Não compara produção nem produtividade."
-)
-if "agro_cmp_a" not in st.session_state:
-    st.session_state.agro_cmp_a = labels[0]
-if "agro_cmp_b" not in st.session_state:
-    st.session_state.agro_cmp_b = labels[min(1, len(labels) - 1)]
-ca, cb = st.columns(2)
-with ca:
-    a_label = st.selectbox("Município A", labels, key="agro_cmp_a")
-with cb:
-    b_label = st.selectbox("Município B", labels, key="agro_cmp_b")
-compared = compare_municipalities(
-    bundle,
-    label_to_code[a_label],
-    label_to_code[b_label],
-)
-if not compared.get("ok"):
-    st.warning(compared.get("message"))
-else:
-    xa, xb = st.columns(2)
-    with xa:
-        st.markdown(f"**{compared['a']['name']}**")
-        st.write(f"Área oficial: **{br_num(compared['a']['area_km2'], 1)} km²**")
-    with xb:
-        st.markdown(f"**{compared['b']['name']}**")
-        st.write(f"Área oficial: **{br_num(compared['b']['area_km2'], 1)} km²**")
-    delta = compared["area_km2_delta_a_minus_b"]
-    st.write(
-        f"Diferença de área oficial: **{br_num(abs(delta), 1)} km²** "
-        + ("a mais no primeiro" if delta >= 0 else "a mais no segundo")
-    )
-    st.warning(atualizar(compared["disclaimer_pt"]))
 
 st.subheader("Fonte, referência e método")
 for line in explorer_attribution_lines(bundle):
