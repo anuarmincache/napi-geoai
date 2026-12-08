@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import streamlit as st
 from geoai.connectors.catalog import list_sources
-from geoai.portal.formatos import modo_de_acesso, situacao_da_fonte
 from geoai.portal.relatorios import relatorios_tecnicos
 
 from _bootstrap import (
@@ -29,8 +28,9 @@ page_header(
     # Os logos ficam à esquerda da arte: sem isso o recorte da tela estreita
     # corta justamente as instituições que fornecem o dado.
     banner_pos="center left",
-    # As três primeiras alimentam o site hoje. INPE e ONS estão catalogadas e
-    # ainda não foram coletadas, e a tabela desta página diz isso em detalhe.
+    # As três primeiras alimentam o site hoje. O "(previsto)" nas duas últimas
+    # é o que separa fonte em uso de fonte ainda não coletada, desde que a
+    # tabela abaixo deixou de trazer a coluna de situação.
     chips=(
         "IBGE",
         "ANEEL",
@@ -40,11 +40,8 @@ page_header(
     ),
 )
 st.caption(
-    "Catálogo das fontes oficiais usadas ou previstas, com licença, "
-    "periodicidade e situação de cada uma. As fontes são conferidas na "
-    "preparação dos dados, não a cada visita. Em uso no site significa que a "
-    "fonte alimenta alguma página hoje; catalogada significa que ela está "
-    "prevista e ainda não foi coletada."
+    "Catálogo das fontes oficiais usadas ou previstas no projeto. As fontes "
+    "são conferidas na preparação dos dados, não a cada visita."
 )
 
 sources = list_sources()
@@ -52,9 +49,6 @@ rows = [
     {
         "Organização": s.organization,
         "Produto": s.product,
-        "Situação": situacao_da_fonte(s.status.value),
-        "Como é obtida": modo_de_acesso(s.access_mode.value),
-        "Cobertura": s.spatial_coverage,
     }
     for s in sources
 ]
