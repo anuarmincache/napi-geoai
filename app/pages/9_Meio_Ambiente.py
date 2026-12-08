@@ -15,10 +15,10 @@ from geoai.portal.landcover_panel import (
     landcover_attribution_lines,
     landcover_change,
     landcover_composition,
-    landcover_map_html,
     landcover_ranked,
     landcover_share,
 )
+from geoai.portal.landcover_timeline import landcover_timeline_map_html
 from geoai.portal.textos_legados import atualizar, atualizar_lista
 
 from _bootstrap import (
@@ -106,23 +106,24 @@ if lc.available:
     g1, g2 = st.columns([1.6, 1])
     with g1:
         lc_group = st.selectbox(
-            "Classe no mapa",
+            "Classe nas tabelas",
             options=list(group_labels),
             format_func=lambda k: group_labels[k],
             key="env_group",
         )
     with g2:
         lc_year = st.select_slider(
-            "Ano",
+            "Ano das tabelas",
             options=lc.panel["years"],
             value=lc.panel["last_year"],
             key="env_year",
             help=lc.panel["year_rule_pt"],
         )
     st.caption(
-        f"No mapa: **{group_labels[lc_group]}** como percentual da área "
-        f"mapeada de cada município em **{lc_year}**. Hectares são dado "
-        "oficial, e o percentual é calculado sobre a área mapeada."
+        f"Nas tabelas e no ranking abaixo: **{group_labels[lc_group]}** em "
+        f"**{lc_year}**. O mapa tem linha do tempo própria, com os controles "
+        "dentro dele. Hectares são dado oficial, e o percentual é calculado "
+        "sobre a área mapeada."
     )
 
 bundle = cached_municipality_layer()
@@ -169,11 +170,9 @@ with left:
     with st.spinner("Renderizando malha municipal…"):
         try:
             if lc.available:
-                html = landcover_map_html(
+                html = landcover_timeline_map_html(
                     bundle,
                     lc,
-                    lc_group,
-                    int(lc_year),
                     selected_code=st.session_state.env_code,
                 )
             else:
@@ -181,7 +180,19 @@ with left:
                     bundle,
                     selected_code=st.session_state.env_code,
                 )
-            render_html_map(html, height=560)
+            render_html_map(html, height=640)
+            if lc.available:
+                st.caption(
+                    "O mapa tem os nove anos do painel dentro dele. **Classe "
+                    "dominante** pinta cada município com a cor da classe "
+                    "maior; **Uma classe** mostra uma só, do claro ao escuro. "
+                    "O botão de play percorre 1985 a 2025. A cor caminha "
+                    "devagar entre um ano e o seguinte, mas nenhum número é "
+                    "interpolado: só existem os anos oficiais do painel. No "
+                    "modo Uma classe a escala é a mesma para a série inteira, "
+                    "senão a mesma cor diria coisas diferentes em 1985 e em "
+                    "2025."
+                )
         except Exception as exc:  # noqa: BLE001
             st.error(f"Falha no mapa: {exc}")
 

@@ -39,6 +39,31 @@ Não exige Supabase nem `DATABASE_URL` para a demonstração do mapa.
 
 SHA divergente / CRS ausente → erro claro, **sem** exibir mapa como validado.
 
+## Mapa com linha do tempo (cobertura da terra)
+
+`geoai/portal/landcover_timeline.py` monta um mapa Leaflet que carrega a série
+inteira de uma vez: geometria simplificada mais os percentuais dos 399
+municípios nos 9 anos e 9 classes, cerca de 810 KB. Trocar o ano repinta
+polígono que já está na tela, sem voltar ao servidor. O construtor antigo
+refazia o mapa inteiro a cada ano, 1,6 MB por passo, e o mapa recarregava do
+zero perdendo o zoom.
+
+Três regras que o módulo guarda, e que os testes em
+`tests/test_landcover_timeline.py` cobram:
+
+1. Só existem os anos oficiais do painel. A transição suave entre um ano e o
+   seguinte é de cor, em CSS. Nenhum valor é interpolado.
+2. A escala do modo "uma classe" é a da série inteira, não a do ano. Com teto
+   por ano, a mesma cor significaria percentuais diferentes em 1985 e em 2025.
+3. O modo "classe dominante" dá cor própria a três classes e joga o resto num
+   neutro. As nove cores oficiais do MapBiomas num mapa só não se separam: as
+   duas vermelhas ficam a ΔE 6,4 mesmo na visão normal, e urbana contra
+   silvicultura cai a ΔE 2,1 no daltonismo protan.
+
+A geometria vai simplificada (tolerância 0,005°) para caber na página. Ela
+serve para desenhar, nunca para medir: toda área exibida vem do atributo
+oficial da malha.
+
 ## UX / acessibilidade (MVP 08)
 
 - Tema institucional em `.streamlit/config.toml` (navy `#1f4e79`)
