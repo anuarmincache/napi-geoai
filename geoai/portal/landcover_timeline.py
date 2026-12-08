@@ -58,8 +58,9 @@ _GABARITO = """<!DOCTYPE html>
   #tudo { display: flex; flex-direction: column; height: 100%; background: #fff; }
   #mapa { flex: 1; min-height: 0; }
   /* A cor caminha entre um ano oficial e o seguinte. O valor nunca é
-     interpolado: o que muda devagar é só a tinta. */
-  .mun { transition: fill 800ms ease, fill-opacity 800ms ease; }
+     interpolado: o que muda devagar é só a tinta. A duração fica abaixo do
+     passo do play, senão a cor não assenta antes do próximo ano chegar. */
+  .mun { transition: fill 400ms ease, fill-opacity 400ms ease; }
   #painel { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap;
             padding: .55rem .7rem; border-top: 1px solid #e3e9df; background: #fbfdfa; }
   #painel button, #painel select {
@@ -182,7 +183,7 @@ document.getElementById("tocar").addEventListener("click", () => {
     iAno = (iAno + 1) % D.anos.length;
     barra.value = iAno;
     pintar();
-  }, 1100);
+  }, 550);
 });
 
 legenda();
