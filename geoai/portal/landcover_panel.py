@@ -9,7 +9,6 @@ from typing import Any
 
 from geoai.connectors.ibge import EXPECTED_PR_MUNICIPALITY_COUNT
 from geoai.landcover.mapbiomas_col11 import CONTENT_SHA256
-from geoai.portal.municipal_explorer import MunicipalityLayerBundle
 from geoai.portal.paths import (
     landcover_panel_path,
     landcover_provenance_path,
@@ -23,7 +22,6 @@ __all__ = [
     "landcover_attribution_lines",
     "landcover_change",
     "landcover_composition",
-    "landcover_map_html",
     "landcover_ranked",
     "landcover_share",
     "load_landcover_bundle",
@@ -178,78 +176,3 @@ def landcover_attribution_lines(bundle: LandcoverBundle) -> tuple[str, ...]:
         str(prov.get("license_note") or ""),
         str(bundle.panel.get("year_rule_pt") or ""),
     )))
-
-def landcover_map_html(
-    mun_bundle: MunicipalityLayerBundle,
-    bundle: LandcoverBundle,
-    group: str,
-    year: int,
-    *,
-    selected_code: str | None = None,
-    fill_opacity: float = 0.72,
-) -> str:
-    try:
-        import folium
-        from branca.colormap import LinearColormap
-    except ImportError as exc:  # pragma: no cover
-        raise RuntimeError("folium necessário: pip install 'napi-geoai[ui]'") from exc
-    if not mun_bundle.available or not bundle.available:
-        raise FileNotFoundError("malha ou painel MapBiomas indisponível")
-    meta = next(g for g in bundle.panel["groups"] if g["key"] == group)
-    gdf = mun_bundle.gdf.to_crs(epsg=4326).copy()
-    shares = [
-        landcover_share(bundle, code, group, year) for code in gdf["CD_MUN"].astype(str)
-    ]
-    gdf["lc_value"] = [s if s is not None else 0.0 for s in shares]
-    gdf["lc_has"] = [s is not None for s in shares]
-    gdf["lc_text"] = [
-        f"{s:.1f}%".replace(".", ",") if s is not None else "sem dado" for s in shares
-    ]
-    known = [s for s in shares if s is not None]
-    vmax = max(known) if known else 1.0
-    cmap = LinearColormap(
-        colors=["#f8fafc", meta["color"]],
-        vmin=0.0,
-        vmax=vmax if vmax > 0 else 1.0,
-        caption=f"{meta['label_pt']}: % da área mapeada do município, {year}",
-    )
-    minx, miny, maxx, maxy = gdf.total_bounds
-    fmap = folium.Map(
-        location=[(miny + maxy) / 2, (minx + maxx) / 2],
-        zoom_start=7,
-        tiles="OpenStreetMap",
-        control_scale=True,
-    )
-
-    def style_fn(feat: dict[str, Any]) -> dict[str, Any]:
-        props = feat.get("properties") or {}
-        base = {
-            "fillColor": cmap(float(props.get("lc_value") or 0.0))
-            if props.get("lc_has")
-            else "#cbd5e1",
-            "color": "#475569",
-            "weight": 0.5,
-            "fillOpacity": fill_opacity if props.get("lc_has") else 0.3,
-        }
-        if selected_code and str(props.get("CD_MUN")) == str(selected_code):
-            base.update({"color": "#0ea5e9", "weight": 2.8})
-        return base
-
-    folium.GeoJson(
-        data=json.loads(gdf.to_json()),
-        name=meta["label_pt"],
-        style_function=style_fn,
-        tooltip=folium.GeoJsonTooltip(
-            fields=["NM_MUN", "CD_MUN", "lc_text"],
-            aliases=["Município", "Código IBGE", f"{meta['label_pt']} ({year})"],
-        ),
-    ).add_to(fmap)
-    cmap.add_to(fmap)
-    bounds = [[miny, minx], [maxy, maxx]]
-    if selected_code:
-        hit = gdf[gdf["CD_MUN"].astype(str) == str(selected_code)]
-        if not hit.empty:
-            b = hit.total_bounds
-            bounds = [[b[1], b[0]], [b[3], b[2]]]
-    fmap.fit_bounds(bounds, padding=(20, 20))
-    return fmap.get_root().render()
