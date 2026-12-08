@@ -344,17 +344,17 @@ else:
         mime="text/csv",
     )
 
-st.subheader("Fonte, referência e método")
-for line in explorer_attribution_lines(bundle):
-    st.caption(line)
-if agro.available:
-    for line in agro_attribution_lines(agro):
+with st.expander("Fonte, referência e método"):
+    for line in explorer_attribution_lines(bundle):
         st.caption(line)
-    for line in atualizar_lista(agro.panel.get("notices_pt")):
-        st.caption(line)
-else:
-    st.caption(
-        "Próximo dado: tabela PAM municipal, com código IBGE conferido contra "
-        "os 399. Cultura sem registro permanece sem registro. Série temporal "
-        "só depois de dois anos validados no arquivo."
-    )
+    if agro.available:
+        for line in agro_attribution_lines(agro):
+            st.caption(line)
+        for line in atualizar_lista(agro.panel.get("notices_pt")):
+            st.caption(line)
+    else:
+        st.caption(
+            "Próximo dado: tabela PAM municipal, com código IBGE conferido contra "
+            "os 399. Cultura sem registro permanece sem registro. Série temporal "
+            "só depois de dois anos validados no arquivo."
+        )

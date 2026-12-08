@@ -515,10 +515,6 @@ def explorer_attribution_lines(bundle: MunicipalityLayerBundle) -> tuple[str, ..
     lines = [
         "Fonte: IBGE, Malhas Territoriais Municipais",
         f"Edição: {edicao_da_malha(bundle.provenance.get('edition'))}",
-        (
-            f"Municípios no arquivo: {bundle.feature_count} de "
-            f"{EXPECTED_PR_MUNICIPALITY_COUNT} esperados"
-        ),
         f"Arquivo baixado em {data_br(bundle.provenance.get('retrieved_at'))}",
     ]
     if bundle.provenance.get("presentation_simplify_tolerance_deg") is not None:
