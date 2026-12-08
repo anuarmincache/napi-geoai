@@ -66,6 +66,8 @@ _sources = st.expander(
     "Fontes ambientais e situação de cada uma", expanded=not lc.available
 )
 for item in inventory:
+    if not item.catalogued and not item.local_file:
+        continue
     if item.validated and item.integrated:
         state = (
             "arquivo validado e integrado"
@@ -135,7 +137,7 @@ left, right = st.columns([2.2, 1], gap="medium")
 with right:
     st.markdown("#### Município")
     st.selectbox(
-        "Município no mapa",
+        "Município das tabelas",
         options=options,
         key="env_city",
         on_change=_on_city,
@@ -146,11 +148,7 @@ with left:
     with st.spinner("Renderizando malha municipal…"):
         try:
             if lc.available:
-                html = landcover_timeline_map_html(
-                    bundle,
-                    lc,
-                    selected_code=st.session_state.env_code,
-                )
+                html = landcover_timeline_map_html(bundle, lc)
             else:
                 html = municipality_map_html(
                     bundle,
@@ -159,33 +157,31 @@ with left:
             render_html_map(html, height=640)
             if lc.available:
                 st.caption(
-                    "O mapa tem os nove anos do painel dentro dele. **Classe "
-                    "dominante** pinta cada município com a cor da classe "
-                    "maior; **Uma classe** mostra uma só, repartida em "
-                    "faixas de percentual. O botão de play percorre 1985 a "
-                    "2025. A cor caminha devagar entre um ano e o seguinte, "
-                    "mas nenhum número é interpolado: só existem os anos "
-                    "oficiais do painel. As faixas são as mesmas em todos os "
-                    "anos, senão a mesma cor diria coisas diferentes em 1985 "
-                    "e em 2025. As cores são as do MapBiomas em versão mais "
-                    "forte: as oficiais foram feitas para mapa de pixel e "
-                    "somem quando viram polígono de município."
+                    "O mapa tem os nove anos do painel dentro dele. Cada "
+                    "município fica com a cor da sua maior classe, e o botão "
+                    "de play percorre 1985 a 2025. A cor caminha devagar "
+                    "entre um ano e o seguinte, mas nenhum número é "
+                    "interpolado: só existem os anos oficiais do painel. As "
+                    "cores são as do MapBiomas em versão mais forte, porque "
+                    "as oficiais foram feitas para mapa de pixel e somem "
+                    "quando viram polígono de município."
                 )
         except Exception as exc:  # noqa: BLE001
             st.error(f"Falha no mapa: {exc}")
 
 if lc.available:
+    if "env_year" not in st.session_state:
+        st.session_state.env_year = lc.panel["last_year"]
     lc_year = st.select_slider(
         "Ano das tabelas abaixo",
         options=lc.panel["years"],
-        value=lc.panel["last_year"],
         key="env_year",
         help=lc.panel["year_rule_pt"],
     )
     st.caption(
         "Hectares são dado oficial, e o percentual é calculado sobre a área "
-        "mapeada. O mapa acima não depende deste controle: a linha do tempo "
-        "dele é própria."
+        "mapeada. O mapa acima tem linha do tempo própria e não depende "
+        "deste controle."
     )
 
 code = st.session_state.env_code

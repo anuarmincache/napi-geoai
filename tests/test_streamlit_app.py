@@ -310,9 +310,12 @@ def test_environment_page_withholds_invented_indicators(
         ]
     )
     assert "MapBiomas" in text
-    assert "não catalogada" in text
     assert "indisponíveis" in text
     assert "desmatamento" in text.lower()
+    # A ausência de UC e de recursos hídricos continua declarada na página,
+    # mesmo sem as linhas delas no expansor de fontes.
+    assert "unidades de conservação" in text.lower()
+    assert "recursos hídricos" in text.lower()
     if load_landcover_bundle(REPO).available:
         # Com a Coleção 11 validada: citação, limites e nada de UC/água.
         assert "Coleção 11" in text
