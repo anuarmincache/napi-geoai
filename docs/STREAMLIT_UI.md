@@ -53,12 +53,21 @@ Três regras que o módulo guarda, e que os testes em
 
 1. Só existem os anos oficiais do painel. A transição suave entre um ano e o
    seguinte é de cor, em CSS. Nenhum valor é interpolado.
-2. A escala do modo "uma classe" é a da série inteira, não a do ano. Com teto
-   por ano, a mesma cor significaria percentuais diferentes em 1985 e em 2025.
+2. O modo "uma classe" reparte a série em faixas de quantil, iguais em todos
+   os anos. Teto simples não servia: em classe de cauda longa, como área
+   urbanizada, um município puxava o máximo para 76% e deixava os outros 398
+   quase brancos, então mover o ano não mudava cor nenhuma. Com faixas, 349
+   dos 399 municípios trocam de cor entre 1985 e 2025 nessa classe.
 3. O modo "classe dominante" dá cor própria a três classes e joga o resto num
    neutro. As nove cores oficiais do MapBiomas num mapa só não se separam: as
    duas vermelhas ficam a ΔE 6,4 mesmo na visão normal, e urbana contra
    silvicultura cai a ΔE 2,1 no daltonismo protan.
+
+As cores do modo dominante são as do MapBiomas reforçadas (`REFORCO` no
+módulo). As oficiais foram pensadas para mapa de pixel, onde a classe aparece
+em mancha grande; em polígono municipal as claras somem. O par mais próximo do
+conjunto reforçado fica em ΔE 16,1 no daltonismo deutan e 15,9 na visão
+normal, contra 6,4 das nove oficiais usadas juntas.
 
 A geometria vai simplificada (tolerância 0,005°) para caber na página. Ela
 serve para desenhar, nunca para medir: toda área exibida vem do atributo

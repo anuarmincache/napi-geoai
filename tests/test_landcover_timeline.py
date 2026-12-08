@@ -71,20 +71,46 @@ def test_valores_batem_com_a_fonte(mapa: tuple[str, dict]) -> None:
                 assert d["valores"][i][a][g] == round(esperado or 0.0, 1)
 
 
-def test_escala_de_uma_classe_vale_para_a_serie_inteira(mapa: tuple[str, dict]) -> None:
-    """O teto é o da série, não o do ano.
+def test_faixas_de_uma_classe_valem_para_a_serie_inteira(
+    mapa: tuple[str, dict],
+) -> None:
+    """Os cortes são uma lista por classe, não uma por ano.
 
-    Com teto por ano, a mesma cor significaria percentuais diferentes em 1985 e
-    em 2025, e a animação passaria a mentir sobre a mudança.
+    Se fossem recalculados a cada ano, a mesma cor significaria percentuais
+    diferentes em 1985 e em 2025, e o play passaria a mentir justamente sobre
+    a mudança que ele existe para mostrar.
     """
     _, d = mapa
-    for g in range(len(d["grupos"])):
-        da_serie = max(
-            linha[a][g]
-            for linha in d["valores"]
-            for a in range(len(d["anos"]))
+    assert len(d["cortes"]) == len(d["grupos"])
+    for g, cortes in enumerate(d["cortes"]):
+        assert all(isinstance(c, int | float) for c in cortes)
+        assert cortes == sorted(set(cortes)), "corte repetido ou fora de ordem"
+        maximo = max(
+            linha[a][g] for linha in d["valores"] for a in range(len(d["anos"]))
         )
-        assert d["maximos"][g] == pytest.approx(round(da_serie, 1))
+        assert all(c <= maximo for c in cortes)
+
+
+def test_faixas_repartem_a_serie(mapa: tuple[str, dict]) -> None:
+    """Nenhuma faixa engole quase tudo.
+
+    Era o defeito do teto simples: em área urbanizada um município puxava o
+    máximo para 76% e deixava os outros 398 na mesma cor, então mover o ano
+    não mudava nada na tela.
+    """
+    _, d = mapa
+    for g, cortes in enumerate(d["cortes"]):
+        if len(cortes) < 4:
+            continue  # classe concentrada no zero, com menos faixas possíveis
+        pool = [linha[a][g] for linha in d["valores"] for a in range(len(d["anos"]))]
+        for b in range(len(cortes) + 1):
+            baixo = cortes[b - 1] if b else float("-inf")
+            alto = cortes[b] if b < len(cortes) else float("inf")
+            fatia = sum(1 for v in pool if baixo < v <= alto or (b == 0 and v <= alto))
+            assert fatia / len(pool) < 0.6, (
+                f"faixa {b} da classe {d['grupos'][g]['rotulo']} tem "
+                f"{100 * fatia / len(pool):.0f}% dos valores"
+            )
 
 
 def test_classe_dominante_usa_poucas_cores(mapa: tuple[str, dict]) -> None:
