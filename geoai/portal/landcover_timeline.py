@@ -41,9 +41,6 @@ REFORCO: dict[str, str] = {
     "agricultura": "#d940de",
 }
 
-#: Em quantas faixas o modo de uma classe divide a série.
-FAIXAS = 6
-
 #: Quantas classes ganham cor própria nesse modo. Três passam na separação para
 #: daltonismo; nove, que é o total, reprovam entre si.
 CLASSES_EM_DESTAQUE = 3
@@ -89,11 +86,6 @@ _GABARITO = """<!DOCTYPE html>
 <div id="tudo">
   <div id="mapa"></div>
   <div id="painel">
-    <span class="grupo">
-      <button id="btn-dominante" class="ativo">Classe dominante</button>
-      <button id="btn-unica">Uma classe</button>
-    </span>
-    <select id="classe" title="Classe mostrada no modo Uma classe"></select>
     <button id="tocar" title="Percorrer a série">&#9654;</button>
     <input type="range" id="ano" min="0" step="1"/>
     <span id="rotulo"></span>
@@ -115,9 +107,7 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
   attribution: "&copy; OpenStreetMap", maxZoom: 18
 }).addTo(mapa);
 
-let modo = "dominante";
 let iAno = D.anos.length - 1;
-let iClasse = 0;
 let tocando = null;
 const camadas = [];
 
@@ -128,60 +118,15 @@ function dominante(i, a) {
   return linha[melhor] > 0 ? melhor : -1;
 }
 
-// Faixa do valor dentro dos cortes da classe. Os cortes são os mesmos em
-// todos os anos, então a cor quer dizer a mesma coisa em 1985 e em 2025.
-function faixaDe(v, cortes) {
-  let b = 0;
-  while (b < cortes.length && v > cortes[b]) b++;
-  return b;
-}
-
-function tomDe(b, n) {
-  return n > 0 ? b / n : 0;
-}
-
 function corDe(i) {
-  if (modo === "unica") {
-    const cortes = D.cortes[iClasse];
-    const b = faixaDe(D.valores[i][iAno][iClasse], cortes);
-    return rampa(D.grupos[iClasse].cor, tomDe(b, cortes.length));
-  }
   const g = dominante(i, iAno);
   if (g < 0) return SEMDADO;
   return D.destaque.includes(g) ? D.grupos[g].cor : NEUTRA;
 }
 
-const RAMPA_INICIO = 0.20;
-const RAMPA_ESCURO = 0.38;
-
-function escurece(cor, k) {
-  const p = [1, 3, 5].map(i => parseInt(cor.substr(i, 2), 16));
-  const e = p.map(v => Math.round(v * (1 - k)).toString(16).padStart(2, "0"));
-  return "#" + e.join("");
-}
-
-function rampa(cor, t) {
-  const claro = mistura("#ffffff", cor, RAMPA_INICIO);
-  return mistura(claro, escurece(cor, RAMPA_ESCURO), t);
-}
-
-function mistura(a, b, t) {
-  const pa = [1, 3, 5].map(k => parseInt(a.substr(k, 2), 16));
-  const pb = [1, 3, 5].map(k => parseInt(b.substr(k, 2), 16));
-  const c = pa.map((v, k) => Math.round(v + (pb[k] - v) * t));
-  return "#" + c.map(v => v.toString(16).padStart(2, "0")).join("");
-}
-
-function pt(v) { return v.toFixed(1).replace(".", ",") + "%"; }
-
 function dica(i) {
   const nome = D.nomes[i][1];
   const ano = D.anos[iAno];
-  if (modo === "unica") {
-    const v = D.valores[i][iAno][iClasse];
-    return "<b>" + nome + "</b><br>" + D.grupos[iClasse].rotulo + " em " + ano
-         + ": " + v.toFixed(1).replace(".", ",") + "% da área mapeada";
-  }
   const g = dominante(i, iAno);
   if (g < 0) return "<b>" + nome + "</b><br>sem dado em " + ano;
   const v = D.valores[i][iAno][g];
@@ -195,31 +140,9 @@ function pintar() {
     camadas[i].setTooltipContent(dica(i));
   }
   document.getElementById("rotulo").textContent = D.anos[iAno];
-  legenda();
 }
 
 function legenda() {
-  const alvo = document.getElementById("legenda");
-  if (modo === "unica") {
-    const g = D.grupos[iClasse];
-    const cortes = D.cortes[iClasse];
-    const n = cortes.length;
-    let html = '<span class="chave">' + g.rotulo + ", % da área mapeada:</span>";
-    for (let b = 0; b <= n; b++) {
-      const cor = rampa(g.cor, tomDe(b, n));
-      let texto;
-      if (n === 0) texto = "sem variação";
-      else if (b === 0) texto = "até " + pt(cortes[0]);
-      else if (b === n) texto = "acima de " + pt(cortes[n - 1]);
-      else texto = pt(cortes[b - 1]) + " a " + pt(cortes[b]);
-      html += '<span class="chave"><span class="bolinha" style="background:'
-            + cor + '"></span>' + texto + "</span>";
-    }
-    html += '<span class="chave"><span class="bolinha" style="background:'
-          + SEMDADO + '"></span>sem dado</span>';
-    alvo.innerHTML = html;
-    return;
-  }
   let html = "";
   for (const g of D.destaque) {
     html += '<span class="chave"><span class="bolinha" style="background:'
@@ -227,7 +150,7 @@ function legenda() {
   }
   html += '<span class="chave"><span class="bolinha" style="background:' + NEUTRA
         + '"></span>outra classe</span>';
-  alvo.innerHTML = html;
+  document.getElementById("legenda").innerHTML = html;
 }
 
 const camada = L.geoJSON(D.malha, {
@@ -248,26 +171,6 @@ barra.max = D.anos.length - 1;
 barra.value = iAno;
 barra.addEventListener("input", e => { parar(); iAno = +e.target.value; pintar(); });
 
-const seletor = document.getElementById("classe");
-D.grupos.forEach((g, k) => {
-  const o = document.createElement("option");
-  o.value = k; o.textContent = g.rotulo; seletor.appendChild(o);
-});
-seletor.addEventListener("change", e => { iClasse = +e.target.value; pintar(); });
-
-function trocaModo(novo) {
-  modo = novo;
-  const bd = document.getElementById("btn-dominante");
-  bd.classList.toggle("ativo", novo === "dominante");
-  document.getElementById("btn-unica").classList.toggle("ativo", novo === "unica");
-  seletor.style.display = novo === "unica" ? "" : "none";
-  pintar();
-}
-document.getElementById("btn-dominante")
-  .addEventListener("click", () => trocaModo("dominante"));
-document.getElementById("btn-unica")
-  .addEventListener("click", () => trocaModo("unica"));
-
 function parar() {
   if (tocando) { clearInterval(tocando); tocando = null; }
   document.getElementById("tocar").innerHTML = "&#9654;";
@@ -282,37 +185,14 @@ document.getElementById("tocar").addEventListener("click", () => {
   }, 1100);
 });
 
-trocaModo("dominante");
+legenda();
+pintar();
 </script>
 </body>
 </html>
 """
 
 _memoria: dict[tuple[str, str, float, int], str] = {}
-
-
-def _cortes(valores: list[float], faixas: int = FAIXAS) -> list[float]:
-    """Cortes de quantil da série inteira, sem repetição.
-
-    Classe concentrada perto do zero colapsa quantis vizinhos no mesmo valor.
-    Repetir o corte criaria faixa vazia, então o repetido sai e a classe fica
-    com menos faixas, que é o que o dado dela comporta.
-    """
-
-    ordenados = sorted(valores)
-    total = len(ordenados)
-    if total == 0:
-        return []
-    brutos = [
-        ordenados[min(total - 1, round(q * total / faixas))]
-        for q in range(1, faixas)
-    ]
-    saida: list[float] = []
-    for bruto in brutos:
-        valor = round(float(bruto), 1)
-        if valor not in saida:
-            saida.append(valor)
-    return saida
 
 
 def _carga(
@@ -350,18 +230,6 @@ def _carga(
         for code in codigos
     ]
 
-    # Faixas por classe, tiradas dos quantis da série inteira. Teto simples não
-    # servia: em classe de cauda longa, como área urbanizada, um único
-    # município puxava o máximo para 76% e deixava os outros 398 quase brancos,
-    # então mover o ano não mudava cor nenhuma. Com faixas, 349 dos 399
-    # municípios trocam de cor entre 1985 e 2025 nessa classe.
-    # Os cortes são os mesmos em todos os anos: é isso que mantém a cor
-    # querendo dizer a mesma coisa em 1985 e em 2025.
-    cortes = [
-        _cortes([linha[a][g] for linha in valores for a in range(len(anos))])
-        for g in range(len(chaves))
-    ]
-
     # Quem chega a ser a maior classe em mais pares município-ano leva cor
     # própria; o resto cai no neutro.
     placar = dict.fromkeys(range(len(chaves)), 0)
@@ -382,7 +250,6 @@ def _carga(
         "grupos": grupos,
         "nomes": nomes,
         "valores": valores,
-        "cortes": cortes,
         "destaque": em_destaque,
         "malha": malha,
     }

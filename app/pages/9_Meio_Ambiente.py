@@ -157,17 +157,14 @@ with left:
             render_html_map(html, height=640)
             if lc.available:
                 st.caption(
-                    "O mapa tem os nove anos do painel dentro dele. **Classe "
-                    "dominante** pinta cada município com a cor da classe "
-                    "maior; **Uma classe** mostra uma só, repartida em "
-                    "faixas de percentual. O botão de play percorre 1985 a "
-                    "2025. A cor caminha devagar entre um ano e o seguinte, "
-                    "mas nenhum número é interpolado: só existem os anos "
-                    "oficiais do painel. As faixas são as mesmas em todos os "
-                    "anos, senão a mesma cor diria coisas diferentes em 1985 "
-                    "e em 2025. As cores são as do MapBiomas em versão mais "
-                    "forte: as oficiais foram feitas para mapa de pixel e "
-                    "somem quando viram polígono de município."
+                    "O mapa tem os nove anos do painel dentro dele. Cada "
+                    "município fica com a cor da sua maior classe, e o botão "
+                    "de play percorre 1985 a 2025. A cor caminha devagar "
+                    "entre um ano e o seguinte, mas nenhum número é "
+                    "interpolado: só existem os anos oficiais do painel. As "
+                    "cores são as do MapBiomas em versão mais forte, porque "
+                    "as oficiais foram feitas para mapa de pixel e somem "
+                    "quando viram polígono de município."
                 )
         except Exception as exc:  # noqa: BLE001
             st.error(f"Falha no mapa: {exc}")
