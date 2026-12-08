@@ -16,7 +16,6 @@ from geoai.portal.landcover_panel import (
     landcover_change,
     landcover_composition,
     landcover_ranked,
-    landcover_share,
 )
 from geoai.portal.landcover_timeline import landcover_timeline_map_html
 from geoai.portal.textos_legados import atualizar, atualizar_lista
@@ -98,33 +97,10 @@ else:
         "de estatísticas (1985–2025, hectares). " + (lc.missing_reason_pt or "")
     )
 
-lc_group = None
 lc_year = None
 group_labels: dict[str, str] = {}
 if lc.available:
     group_labels = {g["key"]: g["label_pt"] for g in lc.panel["groups"]}
-    g1, g2 = st.columns([1.6, 1])
-    with g1:
-        lc_group = st.selectbox(
-            "Classe nas tabelas",
-            options=list(group_labels),
-            format_func=lambda k: group_labels[k],
-            key="env_group",
-        )
-    with g2:
-        lc_year = st.select_slider(
-            "Ano das tabelas",
-            options=lc.panel["years"],
-            value=lc.panel["last_year"],
-            key="env_year",
-            help=lc.panel["year_rule_pt"],
-        )
-    st.caption(
-        f"Nas tabelas e no ranking abaixo: **{group_labels[lc_group]}** em "
-        f"**{lc_year}**. O mapa tem linha do tempo própria, com os controles "
-        "dentro dele. Hectares são dado oficial, e o percentual é calculado "
-        "sobre a área mapeada."
-    )
 
 bundle = cached_municipality_layer()
 if not bundle.validated_for_map:
@@ -185,16 +161,32 @@ with left:
                 st.caption(
                     "O mapa tem os nove anos do painel dentro dele. **Classe "
                     "dominante** pinta cada município com a cor da classe "
-                    "maior; **Uma classe** mostra uma só, do claro ao escuro. "
-                    "O botão de play percorre 1985 a 2025. A cor caminha "
-                    "devagar entre um ano e o seguinte, mas nenhum número é "
-                    "interpolado: só existem os anos oficiais do painel. No "
-                    "modo Uma classe a escala é a mesma para a série inteira, "
-                    "senão a mesma cor diria coisas diferentes em 1985 e em "
-                    "2025."
+                    "maior; **Uma classe** mostra uma só, repartida em "
+                    "faixas de percentual. O botão de play percorre 1985 a "
+                    "2025. A cor caminha devagar entre um ano e o seguinte, "
+                    "mas nenhum número é interpolado: só existem os anos "
+                    "oficiais do painel. As faixas são as mesmas em todos os "
+                    "anos, senão a mesma cor diria coisas diferentes em 1985 "
+                    "e em 2025. As cores são as do MapBiomas em versão mais "
+                    "forte: as oficiais foram feitas para mapa de pixel e "
+                    "somem quando viram polígono de município."
                 )
         except Exception as exc:  # noqa: BLE001
             st.error(f"Falha no mapa: {exc}")
+
+if lc.available:
+    lc_year = st.select_slider(
+        "Ano das tabelas abaixo",
+        options=lc.panel["years"],
+        value=lc.panel["last_year"],
+        key="env_year",
+        help=lc.panel["year_rule_pt"],
+    )
+    st.caption(
+        "Hectares são dado oficial, e o percentual é calculado sobre a área "
+        "mapeada. O mapa acima não depende deste controle: a linha do tempo "
+        "dele é própria."
+    )
 
 code = st.session_state.env_code
 selected = next((rec for rec in records if rec.code == code), None)
@@ -207,11 +199,15 @@ else:
     c1.metric("Código IBGE", selected.code)
     c2.metric("Área oficial (km²)", f"{br_num(selected.area_km2, 1)}")
     if lc.available:
-        share = landcover_share(lc, selected.code, lc_group, int(lc_year))
+        maior = max(
+            landcover_composition(lc, selected.code, int(lc_year)),
+            key=lambda r: r["hectares"],
+        )
+        tem = maior["percent"] is not None and maior["hectares"] > 0
         c3.metric(
-            f"{group_labels[lc_group]} em {lc_year}",
-            f"{br_num(share, 1)}%" if share is not None else "sem dado",
-            help=f"{group_labels[lc_group]}: % da área mapeada em {lc_year}.",
+            f"{maior['label_pt']} em {lc_year}" if tem else f"Cobertura em {lc_year}",
+            f"{br_num(maior['percent'], 1)}%" if tem else "sem dado",
+            help="Maior classe do município nesse ano, em % da área mapeada.",
         )
     else:
         c3.metric("Indicador ambiental", "indisponível")
@@ -280,9 +276,16 @@ if lc.available:
         "conversão de regeneração."
     )
 
-    st.subheader(f"Maiores percentuais: {group_labels[lc_group]}, {lc_year}")
+    st.subheader("Maiores percentuais por classe")
+    rank_group = st.selectbox(
+        "Classe do ranking",
+        options=list(group_labels),
+        format_func=lambda k: group_labels[k],
+        key="env_group",
+    )
+    st.caption(f"Dez maiores em {group_labels[rank_group]}, {lc_year}.")
     names_by_code = {rec.code: rec.name for rec in records}
-    top = landcover_ranked(lc, lc_group, int(lc_year), names_by_code, limit=10)
+    top = landcover_ranked(lc, rank_group, int(lc_year), names_by_code, limit=10)
     st.dataframe(
         pd.DataFrame(
             [

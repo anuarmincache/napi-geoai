@@ -29,7 +29,20 @@ from geoai.portal.municipal_explorer import MunicipalityLayerBundle
 __all__ = ["landcover_timeline_map_html"]
 
 #: Cor das classes que não entram no destaque do modo "classe dominante".
-COR_NEUTRA = "#8a9a92"
+COR_NEUTRA = "#aeb6bd"
+
+#: Reforço de cor para a tela. As cores oficiais do MapBiomas foram pensadas
+#: para mapa de pixel, onde a classe aparece em mancha grande; em polígono
+#: municipal as claras somem. Estas são as mesmas matizes, mais fortes. O par
+#: mais próximo fica em ΔE 16,1 no daltonismo deutan e 15,9 na visão normal,
+#: contra 6,4 das nove cores oficiais usadas juntas.
+REFORCO: dict[str, str] = {
+    "pastagem": "#d8bf3f",
+    "agricultura": "#d940de",
+}
+
+#: Em quantas faixas o modo de uma classe divide a série.
+FAIXAS = 6
 
 #: Quantas classes ganham cor própria nesse modo. Três passam na separação para
 #: daltonismo; nove, que é o total, reprovam entre si.
@@ -116,15 +129,41 @@ function dominante(i, a) {
   return linha[melhor] > 0 ? melhor : -1;
 }
 
+// Faixa do valor dentro dos cortes da classe. Os cortes são os mesmos em
+// todos os anos, então a cor quer dizer a mesma coisa em 1985 e em 2025.
+function faixaDe(v, cortes) {
+  let b = 0;
+  while (b < cortes.length && v > cortes[b]) b++;
+  return b;
+}
+
+function tomDe(b, n) {
+  return n > 0 ? b / n : 0;
+}
+
 function corDe(i) {
   if (modo === "unica") {
-    const v = D.valores[i][iAno][iClasse];
-    const t = D.maximos[iClasse] > 0 ? Math.min(1, v / D.maximos[iClasse]) : 0;
-    return mistura("#f8fafc", D.grupos[iClasse].cor, t);
+    const cortes = D.cortes[iClasse];
+    const b = faixaDe(D.valores[i][iAno][iClasse], cortes);
+    return rampa(D.grupos[iClasse].cor, tomDe(b, cortes.length));
   }
   const g = dominante(i, iAno);
   if (g < 0) return SEMDADO;
   return D.destaque.includes(g) ? D.grupos[g].cor : NEUTRA;
+}
+
+const RAMPA_INICIO = 0.20;
+const RAMPA_ESCURO = 0.38;
+
+function escurece(cor, k) {
+  const p = [1, 3, 5].map(i => parseInt(cor.substr(i, 2), 16));
+  const e = p.map(v => Math.round(v * (1 - k)).toString(16).padStart(2, "0"));
+  return "#" + e.join("");
+}
+
+function rampa(cor, t) {
+  const claro = mistura("#ffffff", cor, RAMPA_INICIO);
+  return mistura(claro, escurece(cor, RAMPA_ESCURO), t);
 }
 
 function mistura(a, b, t) {
@@ -133,6 +172,8 @@ function mistura(a, b, t) {
   const c = pa.map((v, k) => Math.round(v + (pb[k] - v) * t));
   return "#" + c.map(v => v.toString(16).padStart(2, "0")).join("");
 }
+
+function pt(v) { return v.toFixed(1).replace(".", ",") + "%"; }
 
 function dica(i) {
   const nome = D.nomes[i][1];
@@ -162,13 +203,22 @@ function legenda() {
   const alvo = document.getElementById("legenda");
   if (modo === "unica") {
     const g = D.grupos[iClasse];
-    const faixa = "linear-gradient(90deg, #f8fafc, " + g.cor + ")";
-    alvo.innerHTML = '<span class="chave"><span class="faixa" style="background:'
-      + faixa + '"></span>0% a ' + D.maximos[iClasse].toFixed(1).replace(".", ",")
-      + "% de " + g.rotulo.toLowerCase()
-      + ' na área mapeada do município</span><span class="chave">'
-      + '<span class="bolinha" style="background:' + SEMDADO
-      + '"></span>sem dado</span>';
+    const cortes = D.cortes[iClasse];
+    const n = cortes.length;
+    let html = '<span class="chave">' + g.rotulo + ", % da área mapeada:</span>";
+    for (let b = 0; b <= n; b++) {
+      const cor = rampa(g.cor, tomDe(b, n));
+      let texto;
+      if (n === 0) texto = "sem variação";
+      else if (b === 0) texto = "até " + pt(cortes[0]);
+      else if (b === n) texto = "acima de " + pt(cortes[n - 1]);
+      else texto = pt(cortes[b - 1]) + " a " + pt(cortes[b]);
+      html += '<span class="chave"><span class="bolinha" style="background:'
+            + cor + '"></span>' + texto + "</span>";
+    }
+    html += '<span class="chave"><span class="bolinha" style="background:'
+          + SEMDADO + '"></span>sem dado</span>';
+    alvo.innerHTML = html;
     return;
   }
   let html = "";
@@ -249,6 +299,30 @@ trocaModo("dominante");
 _memoria: dict[tuple[str, str, float, int], str] = {}
 
 
+def _cortes(valores: list[float], faixas: int = FAIXAS) -> list[float]:
+    """Cortes de quantil da série inteira, sem repetição.
+
+    Classe concentrada perto do zero colapsa quantis vizinhos no mesmo valor.
+    Repetir o corte criaria faixa vazia, então o repetido sai e a classe fica
+    com menos faixas, que é o que o dado dela comporta.
+    """
+
+    ordenados = sorted(valores)
+    total = len(ordenados)
+    if total == 0:
+        return []
+    brutos = [
+        ordenados[min(total - 1, round(q * total / faixas))]
+        for q in range(1, faixas)
+    ]
+    saida: list[float] = []
+    for bruto in brutos:
+        valor = round(float(bruto), 1)
+        if valor not in saida:
+            saida.append(valor)
+    return saida
+
+
 def _carga(
     mun_bundle: MunicipalityLayerBundle,
     bundle: LandcoverBundle,
@@ -264,7 +338,11 @@ def _carga(
 
     anos = [int(a) for a in bundle.panel["years"]]
     grupos = [
-        {"chave": g["key"], "rotulo": g["label_pt"], "cor": g["color"]}
+        {
+            "chave": g["key"],
+            "rotulo": g["label_pt"],
+            "cor": REFORCO.get(g["key"], g["color"]),
+        }
         for g in bundle.panel["groups"]
     ]
     chaves = [g["chave"] for g in grupos]
@@ -280,10 +358,15 @@ def _carga(
         for code in codigos
     ]
 
-    # Teto por classe sobre a série inteira, para a cor querer dizer a mesma
-    # coisa em qualquer ano.
-    maximos = [
-        max((linha[a][g] for linha in valores for a in range(len(anos))), default=0.0)
+    # Faixas por classe, tiradas dos quantis da série inteira. Teto simples não
+    # servia: em classe de cauda longa, como área urbanizada, um único
+    # município puxava o máximo para 76% e deixava os outros 398 quase brancos,
+    # então mover o ano não mudava cor nenhuma. Com faixas, 349 dos 399
+    # municípios trocam de cor entre 1985 e 2025 nessa classe.
+    # Os cortes são os mesmos em todos os anos: é isso que mantém a cor
+    # querendo dizer a mesma coisa em 1985 e em 2025.
+    cortes = [
+        _cortes([linha[a][g] for linha in valores for a in range(len(anos))])
         for g in range(len(chaves))
     ]
 
@@ -307,7 +390,7 @@ def _carga(
         "grupos": grupos,
         "nomes": nomes,
         "valores": valores,
-        "maximos": [round(v, 1) for v in maximos],
+        "cortes": cortes,
         "destaque": em_destaque,
         "malha": malha,
     }
